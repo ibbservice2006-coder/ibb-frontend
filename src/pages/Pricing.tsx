@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import PublicNavigation from "@/components/PublicNavigation";
 import Footer from "@/components/Footer";
 import StaticPricingAccordion from "@/components/pricing/StaticPricingAccordion";
+import PricingReferenceBody from "@/components/pricing/PricingReferenceBody";
 
 import { allTables, currencies, PriceRow } from "@/data/pricingDataComplete";
 import { cn } from "@/lib/utils";
@@ -265,7 +266,7 @@ const PricingPage = () => {
       </section>
 
       {/* Pricing Section */}
-      <section style={{ backgroundColor: '#0e3b30' }} className="flex-1 px-3 py-3 sm:px-5 sm:py-3">
+      <section style={{ backgroundColor: '#0e3b30' }} className="xl:hidden flex-1 px-3 py-3 sm:px-5 sm:py-3">
         <div className="max-w-[1200px] mx-auto">
           <h2 className="text-center text-xl sm:text-2xl md:text-[2rem] text-[#bfa15b] mb-3 sm:mb-4">
             {t('pricingPage.pageTitle', 'IBB Shuttle Service Price List')}
@@ -340,6 +341,21 @@ const PricingPage = () => {
           </PricingErrorBoundary>
         </div>
       </section>
+
+      <div className="hidden xl:block flex-1">
+        <PricingReferenceBody
+          vehicle={selectedVehicle}
+          onVehicleChange={selectDesktopVehicle}
+          formatPrice={formatPrice}
+          currency={selectedCurrency}
+          onCurrencyChange={setSelectedCurrency}
+          originalTables={
+            <PricingErrorBoundary>
+              <PricingTables vehicle={tableVehicle} language={language} t={t} formatPrice={formatPrice} />
+            </PricingErrorBoundary>
+          }
+        />
+      </div>
 
       <Footer />
     </div>
