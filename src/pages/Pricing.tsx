@@ -4,7 +4,6 @@ import Header from "@/components/Header";
 import PublicNavigation from "@/components/PublicNavigation";
 import Footer from "@/components/Footer";
 import StaticPricingAccordion from "@/components/pricing/StaticPricingAccordion";
-import PricingReferenceBody from "@/components/pricing/PricingReferenceBody";
 
 import { allTables, currencies, PriceRow } from "@/data/pricingDataComplete";
 import { cn } from "@/lib/utils";
@@ -266,18 +265,81 @@ const PricingPage = () => {
       </section>
 
       {/* Pricing Section */}
-      <PricingReferenceBody
-        vehicle={selectedVehicle}
-        onVehicleChange={selectDesktopVehicle}
-        formatPrice={formatPrice}
-        currency={selectedCurrency}
-        onCurrencyChange={setSelectedCurrency}
-        originalTables={
+      <section style={{ backgroundColor: '#0e3b30' }} className="flex-1 px-3 py-3 sm:px-5 sm:py-3">
+        <div className="max-w-[1200px] mx-auto">
+          <h2 className="text-center text-xl sm:text-2xl md:text-[2rem] text-[#bfa15b] mb-3 sm:mb-4">
+            {t('pricingPage.pageTitle', 'IBB Shuttle Service Price List')}
+          </h2>
+
+          {/* Filters */}
+          <div className="flex flex-col sm:flex-row sm:justify-between gap-3 sm:gap-0 mb-6 sm:mb-[50px]">
+            {/* Original mobile/tablet vehicle selector. */}
+            <div className="flex gap-2 xl:hidden">
+              {(["car", "van", "bus"] as VehicleType[]).map((vehicle) => (
+                <button
+                  key={vehicle}
+                  onClick={() => {
+                    setSelectedVehicle(vehicle);
+                    setTableVehicle(vehicle);
+                  }}
+                  className={cn(
+                    "px-3 py-1.5 sm:px-4 sm:py-2 text-sm sm:text-base border border-gray-300 rounded transition-transform",
+                    selectedVehicle === vehicle
+                      ? "bg-[#007BFF] text-[#bfa15b] scale-95"
+                      : "bg-white text-gray-800 hover:bg-gray-300"
+                  )}
+                >
+                  {vehicle === "car" ? t('pricing.car', 'Car') : vehicle === "van" ? t('pricing.van', 'Van') : t('pricing.bus', 'Bus')}
+                </button>
+              ))}
+            </div>
+
+            {/* Home's vehicle toggle, retaining Pricing's larger size and existing typography. */}
+            <div className="hidden xl:flex gap-2" data-pricing-vehicle-toggle="desktop">
+              {(["car", "van", "bus"] as VehicleType[]).map((v) => (
+                <button
+                  key={v}
+                  onClick={() => selectDesktopVehicle(v)}
+                  className={cn(
+                    "px-4 py-2 rounded-full text-base transition-all border-transparent",
+                    selectedVehicle === v
+                      ? "bg-primary text-primary-foreground shadow-soft"
+                      : "bg-card text-muted-foreground hover:bg-card/80 hover:text-foreground border"
+                  )}
+                >
+                  {v === "car" ? t('pricing.car', 'Car') : v === "van" ? t('pricing.van', 'Van') : t('pricing.bus', 'Bus')}
+                </button>
+              ))}
+            </div>
+
+            {/* Currency Selector — functional L3 */}
+            <div className="flex items-center gap-2">
+              <span className="text-sm text-[#bfa15b]/70">{t('pricingPage.currency', 'Currency')}:</span>
+              <select
+                value={selectedCurrency}
+                onChange={(e) => setSelectedCurrency(e.target.value)}
+                className="w-full sm:w-auto px-3 py-2 text-sm sm:text-base border border-gray-300 rounded bg-white text-black"
+              >
+                {currencies.map((currency) => (
+                  <option key={currency.code} value={currency.code} style={{ color: '#000000' }}>
+                    {currency.country} {currency.symbol} {currency.code} - {currency.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          {/* Route Heading */}
+          <h2 className="text-left text-xl sm:text-2xl md:text-[2rem] text-[#bfa15b] mb-3 sm:mb-4 -mt-2 sm:-mt-8 ml-1 sm:ml-2">
+            {t('pricingPage.route', 'Route')}
+          </h2>
+
+          {/* All Tables */}
           <PricingErrorBoundary>
             <PricingTables vehicle={tableVehicle} language={language} t={t} formatPrice={formatPrice} />
           </PricingErrorBoundary>
-        }
-      />
+        </div>
+      </section>
 
       <Footer />
     </div>
