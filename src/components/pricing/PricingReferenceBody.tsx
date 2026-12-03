@@ -35,14 +35,14 @@ interface PopularRoute {
   previewPrice?: number;
 }
 const popularRoutes: PopularRoute[] = [
-  { destination: 'Airports', priceDestination: 'Bangkok - Suvarnabhumi Airport', image: 'popular-airports', airports: ['Suvarnabhumi (BKK)', 'Don Mueang (DMK)'] },
-  { destination: 'Pattaya', priceDestination: 'Bangkok - Pattaya', image: 'pattaya', duration: '≈ 2 hrs' },
-  { destination: 'Ban Phe', priceDestination: 'Bangkok - Ban Phe', image: 'popular-ban-phe', province: 'Rayong', previewPrice: 3200 },
-  { destination: 'Hua Hin', priceDestination: 'Bangkok - Hua Hin', image: 'popular-hua-hin', duration: '≈ 2.5 hrs' },
-  { destination: 'Koh Chang', priceDestination: 'Bangkok - Koh Chang', image: 'popular-koh-chang', province: 'Trat' },
-  { destination: 'Khao Yai', priceDestination: 'Bangkok - Khao Yai', image: 'khao-yai' },
-  { destination: 'Ayutthaya', priceDestination: 'Bangkok - Ayutthaya', image: 'ayutthaya' },
-  { destination: 'River Kwai', priceDestination: 'Bangkok - Kanchanaburi', image: 'kanchanaburi', province: 'Kanchanaburi' },
+  { destination: 'Airports', priceDestination: 'Bangkok - Suvarnabhumi Airport', image: 'airport-card-218x100.png', airports: ['Suvarnabhumi (BKK)', 'Don Mueang (DMK)'] },
+  { destination: 'Pattaya', priceDestination: 'Bangkok - Pattaya', image: 'new-pattaya.jpg', duration: '≈ 2 hrs' },
+  { destination: 'Ban Phe', priceDestination: 'Bangkok - Ban Phe', image: 'new-ban-phe.jpg', province: 'Rayong', previewPrice: 3200 },
+  { destination: 'Hua Hin', priceDestination: 'Bangkok - Hua Hin', image: 'new-hua-hin.jpg', duration: '≈ 2.5 hrs' },
+  { destination: 'Koh Chang', priceDestination: 'Bangkok - Koh Chang', image: 'new-koh-chang.jpg', province: 'Trat' },
+  { destination: 'Khao Yai', priceDestination: 'Bangkok - Khao Yai', image: 'new-khao-yai.jpg' },
+  { destination: 'Ayutthaya', priceDestination: 'Bangkok - Ayutthaya', image: 'new-ayutthaya.jpg' },
+  { destination: 'River Kwai', priceDestination: 'Bangkok - Kanchanaburi', image: 'new-river-kwai.jpg', province: 'Kanchanaburi' },
 ];
 const vehicleMenu = [
   { id: 'car' as const, label: 'Car', Icon: CarFront },
@@ -54,7 +54,7 @@ const vehicleSubtypes: Record<VehicleType, string[]> = {
   van: ['Standard Van', 'Executive Van', 'Premium MPV', 'Luxury MPV'],
   bus: ['Minibus', 'Medium Bus'],
 };
-const photo = (name: string) => `/pricing-reference/${name}.webp`;
+const photo = (name: string) => `/pricing-reference/${name.includes('.') ? name : `${name}.webp`}`;
 
 // Visual-only sandbox preview. Controls intentionally have no booking/search/catalog actions.
 export default function PricingReferenceBody({ vehicle, onVehicleChange, formatPrice }: Props) {
@@ -98,13 +98,13 @@ export default function PricingReferenceBody({ vehicle, onVehicleChange, formatP
             </div>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 lg:gap-8 prb-route-frames-grid">
-            {popularRoutes.map(route => {
+            {popularRoutes.map((route, index) => {
               const priceRow = rows.find(row => row.destination === route.priceDestination);
               const price = route.previewPrice ?? priceRow?.standard ?? 'N/A';
               const detail = route.duration ?? priceRow?.distance;
               const DetailIcon = route.duration ? Clock3 : MapPin;
               return <div key={route.destination} className="prb-route-frame prb-route-frame-light-trial p-5">
-                <button type="button" className="prb-route-card prb-route-card-light-trial">
+                <button type="button" className={`prb-route-card prb-route-card-light-trial${index === 0 ? ' prb-route-card-short-trial' : ''}`}>
                   <img src={photo(route.image)} alt={`${route.destination} route destination`} width="264" height="110" />
                   <div className="prb-route-card-info">
                     {route.airports ? (

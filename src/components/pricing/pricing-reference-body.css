@@ -19,12 +19,13 @@
 .pricing-reference-body .prb-content.prb-vehicle-content { padding-bottom: 0; }
 .pricing-reference-body .prb-content.prb-area-content { padding-top: 0; }
 .pricing-reference-body .prb-vehicle-controls { position: relative; margin-bottom: 112px; }
-.pricing-reference-body .prb-vehicle-selector { display: flex; gap: 6px; width: 436px; max-width: 100%; margin: 0 auto; padding: 8px; border: 1px solid #a78343; border-radius: 50px; background: linear-gradient(180deg, #f0e2b5 0%, #dfce9d 18%, #ceb781 52%, #b99a58 82%, #97753a 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.88), inset 0 -1px 0 rgba(103,75,29,.32), 0 5px 15px #0e3b3010; }
-.pricing-reference-body .prb-vehicle-selector button { flex: 1; height: 54px; display: flex; align-items: center; justify-content: center; gap: 13px; border: 1px solid #e4e3d9; border-radius: 32px; background: #f5f4ef; color: #173b31; font-size: 20px; font-weight: 600; transition: background .18s ease, box-shadow .18s ease; }
+.pricing-reference-body .prb-vehicle-selector { display: flex; gap: 4px; width: 305px; max-width: 100%; margin: 0 auto; padding: 6px; border: 1px solid #b38728; border-radius: 50px; background: linear-gradient(135deg, #c0a052 0%, #e9d28e 40%, #cdb06a 58%, #cdb06a 62%, #f2dda4 70%, #dbbe78 86%, #e8c992 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -3px 0 rgba(0,0,0,.2), 0 5px 15px #0e3b3010; }
+.pricing-reference-body .prb-vehicle-selector button { flex: 1; height: 38px; display: flex; align-items: center; justify-content: center; gap: 9px; border: 1px solid #e4e3d9; border-radius: 32px; background: #f5f4ef; color: #173b31; font-size: 14px; font-weight: 600; transition: background .18s ease, box-shadow .18s ease; }
+.pricing-reference-body .prb-vehicle-selector button svg { width: 20px; height: 20px; }
 .pricing-reference-body .prb-vehicle-selector button.is-active { background: #0e3b30; border-color: #0e3b30; color: #f8f5ec; box-shadow: inset 0 1px 0 #ffffff12, 0 2px 5px #0e3b3020; }
 .pricing-reference-body .prb-vehicle-selector button.is-active svg { color: #ceb781; }
-.pricing-reference-body .prb-subtype-selector { position: absolute; top: calc(100% + 18px); left: 0; right: 0; display: flex; align-items: center; justify-content: safe center; gap: 10px; overflow-x: auto; padding: 4px 6px 10px; }
-.pricing-reference-body .prb-subtype-selector button { flex-shrink: 0; min-height: 46px; padding: 11px 20px; border: 1px solid var(--prb-gold); border-radius: 28px; background: #fff; color: var(--prb-green); font-size: 16px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+.pricing-reference-body .prb-subtype-selector { position: absolute; top: calc(100% + 14px); left: 0; right: 0; display: flex; align-items: center; justify-content: safe center; gap: 8px; overflow-x: auto; padding: 3px 4px 7px; }
+.pricing-reference-body .prb-subtype-selector button { flex-shrink: 0; min-height: 34px; padding: 8.5px 15px; border: 1px solid var(--prb-gold); border-radius: 28px; background: #fff; color: var(--prb-green); font-size: 15px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
 .pricing-reference-body .prb-subtype-selector button:hover { background: var(--prb-cream); }
 .pricing-reference-body .prb-subtype-selector button.is-active { background: var(--prb-green); color: var(--prb-gold); border-color: var(--prb-gold); box-shadow: 0 2px 8px #0e3b3015; }
 .pricing-reference-body > section.bg-secondary { transform: translateY(-5px); }
@@ -75,17 +76,30 @@
 .pricing-reference-body .prb-route-frame-light-trial { background: transparent; border: 1px solid transparent; overflow: visible; }
 .pricing-reference-body .prb-route-card-light-trial { position: relative; overflow: visible; box-shadow: none; transition: border-color .25s ease; }
 .pricing-reference-body .prb-route-frame-light-trial { padding: 8px !important; }
-.pricing-reference-body .prb-route-frame .prb-route-card-light-trial { display: flex; flex-direction: column; width: calc(100% + 10px); height: 100%; margin-inline: auto; transform: scale(.95); transform-origin: center; }
+.pricing-reference-body .prb-route-frame .prb-route-card-light-trial { display: flex; flex-direction: column; width: calc(100% + 10px); height: 100%; min-height: 0; margin-inline: auto; transform: scale(.8); transform-origin: center; }
+.pricing-reference-body .prb-route-frame .prb-route-card-light-trial.prb-route-card-short-trial { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); height: 100%; min-height: 0; align-self: stretch; transform: scale(.8); transform-origin: center; }
+.pricing-reference-body .prb-route-frame .prb-route-card-light-trial:not(.prb-route-card-short-trial) { display: grid; grid-template-rows: 100px 100px; height: 200px !important; min-height: 200px; max-height: 200px; }
 .pricing-reference-body .prb-route-card-light-trial > img { aspect-ratio: 2.66; }
+.pricing-reference-body .prb-route-card-light-trial.prb-route-card-short-trial > img { grid-row: 1; width: 100%; height: 100%; min-height: 0; aspect-ratio: auto; object-fit: cover; }
+.pricing-reference-body .prb-route-card-light-trial.prb-route-card-short-trial .prb-route-card-info { grid-row: 2; width: 100%; height: 100%; min-height: 0; padding: 12px 13px 11px; overflow: hidden; }
+.pricing-reference-body .prb-route-card-light-trial.prb-route-card-short-trial .prb-route-card-bottom > strong { font-size: 20px; }
+.pricing-reference-body .prb-route-card-light-trial.prb-route-card-short-trial .prb-route-card-bottom > strong { transform: translateY(-9px); }
+.pricing-reference-body .prb-route-card-light-trial.prb-route-card-short-trial .prb-route-card-bottom > .prb-card-arrow { transform: translateY(-11px); }
+.pricing-reference-body .prb-route-frame .prb-route-card-light-trial.prb-route-card-short-trial { height: 200px !important; min-height: 200px; max-height: 200px; grid-template-rows: 100px 100px; }
+.pricing-reference-body .prb-route-card-light-trial.prb-route-card-short-trial > img { height: 100px; }
+.pricing-reference-body .prb-route-card-light-trial.prb-route-card-short-trial .prb-route-card-info { height: 100px; }
+.pricing-reference-body .prb-route-card-light-trial:not(.prb-route-card-short-trial) > img { height: 100px; }
+.pricing-reference-body .prb-route-card-light-trial:not(.prb-route-card-short-trial) .prb-route-card-info { height: 100px; }
 .pricing-reference-body .prb-route-card-light-trial > img { border-radius: 13px 13px 0 0; }
 .pricing-reference-body .prb-route-card-light-trial > img { flex-shrink: 0; }
 .pricing-reference-body .prb-route-card-light-trial .prb-route-card-info { display: flex; flex-direction: column; flex: 1; border-radius: 0 0 13px 13px; }
 .pricing-reference-body .prb-route-card-light-trial h3 { white-space: normal; }
 .pricing-reference-body .prb-route-province { font-size: 12px; font-weight: 600; }
 .pricing-reference-body .prb-route-card-light-trial .prb-route-card-bottom { margin-top: auto; }
-.pricing-reference-body .prb-airport-heading { display: flex; align-items: center; gap: 8px; }
+.pricing-reference-body .prb-airport-heading { display: flex; align-items: center; gap: 7px; }
 .pricing-reference-body .prb-airport-origin { flex-shrink: 0; }
-.pricing-reference-body .prb-airport-destinations { display: flex; flex-direction: column; font-size: 12px; line-height: 1.6; white-space: nowrap; }
+.pricing-reference-body .prb-route-card-light-trial.prb-route-card-short-trial .prb-airport-origin { font-size: 19px; }
+.pricing-reference-body .prb-airport-destinations { display: flex; flex-direction: column; font-size: 17px; line-height: 1.6; white-space: nowrap; }
 .pricing-reference-body .prb-route-card-light-trial::after {
   content: "";
   position: absolute;

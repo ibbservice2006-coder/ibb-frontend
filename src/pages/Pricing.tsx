@@ -230,38 +230,41 @@ const PricingPage = () => {
   };
 
   return (
-    <div className="luxury-preview min-h-screen flex flex-col">
+    <div className="luxury-preview pricing-page-shell min-h-screen flex flex-col">
       <Header matchHomeOnDesktop />
       <PublicNavigation />
 
       {/* Static Hero */}
       <section
         id="home"
-        className="relative h-[329px] flex items-center justify-center overflow-hidden"
+        className="relative h-[329px] xl:h-[250px] flex items-center justify-center overflow-hidden"
       >
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: `url('/seo/hero-bangkok.jpg')` }}
+          style={{
+            backgroundImage: `url('/seo/TwilightAirportTerminalandFortunerNaturalPlate.png')`,
+            backgroundPosition: 'center 76%',
+          }}
         />
-        {/* Full-width gradient overlay for premium readability — no visible edges */}
-        <div
-          className="absolute inset-0 z-[1]"
-          style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.32) 0%, rgba(0,0,0,0.25) 35%, rgba(0,0,0,0.10) 65%, rgba(0,0,0,0.02) 100%)' }}
-        />
-        <div className="absolute z-10 top-[12%] left-0 right-0 text-center">
-          <h1 className="font-heading text-xl sm:text-2xl md:text-4xl lg:text-[49px] font-light md:font-normal lg:font-medium leading-tight text-[#bfa15b] [text-shadow:0_4px_20px_rgba(0,0,0,0.6),0_2px_8px_rgba(0,0,0,0.5)]">
-            {t('pricingPage.heroTitle', 'Transparent Fixed Pricing')}
-          </h1>
-          <p className="mt-6 text-lg sm:text-xl md:text-2xl lg:text-3xl font-light tracking-wider text-[#bfa15b]/[0.92] [text-shadow:0_4px_20px_rgba(0,0,0,0.6),0_2px_8px_rgba(0,0,0,0.5)]">
-            {t('pricingPage.heroSubtitle', 'Premium Service. No Hidden Fees.')}
-          </p>
-        </div>
-        <div className="absolute z-10 bottom-[26%] left-0 right-0 text-center">
-          <Link to={`/${language}/shuttle#booking`}>
-            <Button variant="cta" size="lg" className="h-14 px-[1.825rem] border-0">
-              {t('hero.bookNow', 'Book Now')}
-            </Button>
-          </Link>
+        <div className="absolute inset-0 z-10 flex items-center">
+          <div className="ml-[6%] max-w-[54%] text-left text-white">
+            <div className="mb-3 flex items-center gap-4 text-xs sm:text-sm md:text-base font-medium tracking-wide [text-shadow:0_2px_7px_rgba(0,0,0,0.95)]">
+              <span className="h-px w-10 bg-[#e5c878] sm:w-14" />
+              <span>IBB Shuttle Service</span>
+              <span className="h-px w-10 bg-[#e5c878] sm:w-14" />
+            </div>
+            <h1 className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-[43px] font-semibold leading-tight [text-shadow:0_3px_12px_rgba(0,0,0,0.7)]">
+              Trusted Premium <span className="text-[#e5c878]">Shuttle Service</span>
+            </h1>
+            <p className="mt-2 text-sm sm:text-base md:text-lg text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.7)]">
+              Comfortable and Reliable Travel Experience
+            </p>
+            <Link to={`/${language}/shuttle#booking`} className="mt-5 inline-block">
+              <Button variant="cta" size="lg" className="h-11 rounded-full border-0 px-7 text-sm sm:h-12 sm:px-8 sm:text-base">
+                Book Now <span className="ml-2 text-lg">→</span>
+              </Button>
+            </Link>
+          </div>
         </div>
       </section>
 
