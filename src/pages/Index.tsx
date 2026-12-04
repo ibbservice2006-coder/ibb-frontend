@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import { useLocation, Link } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
+import { useLocation } from "react-router-dom";
 import Header from "@/components/Header";
 import PublicNavigation from "@/components/PublicNavigation";
 import Hero from "@/components/Hero";
@@ -8,6 +7,7 @@ import About from "@/components/About";
 import Services from "@/components/Services";
 import ImpressiveService from "@/components/ImpressiveService";
 import Features from "@/components/Features";
+import FeaturesHomeCopy from "@/components/FeaturesHomeCopy";
 import Pricing, { type VehicleType } from "@/components/Pricing";
 import BookingSection from "@/components/BookingSection";
 import Footer from "@/components/Footer";
@@ -43,9 +43,10 @@ const Index = () => {
   return (
     <div className="luxury-preview min-h-screen flex flex-col">
       <Header restoreOriginalOnSmallScreens />
-      <PublicNavigation />
+        <PublicNavigation />
       <main className="flex-1">
         <Hero />
+        <FeaturesHomeCopy />
         <About />
         <Services />
         <ImpressiveService />
@@ -57,15 +58,6 @@ const Index = () => {
         <BookingSection selectedVehicle={selectedVehicle} />
       </main>
       <Footer />
-
-      {/* Floating Back to Portal button */}
-      <Link
-        to="/"
-        className="fixed bottom-6 xl:bottom-[100px] left-6 z-50 flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-primary-foreground text-sm font-medium shadow-lg hover:bg-primary/90 transition-all hover:scale-105"
-      >
-        <ArrowLeft className="w-4 h-4" />
-        Portal
-      </Link>
     </div>
   );
 };

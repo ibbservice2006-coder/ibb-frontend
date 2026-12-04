@@ -324,6 +324,294 @@
     color: #f5f1e8;
   }
 
+  .luxury-preview > main > section.features-home-copy-section {
+    margin-top: 0;
+    background: transparent;
+  }
+
+  .features-home-copy-section .features-popular-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .features-home-copy-section .prb-area-card {
+    width: 100%;
+    max-width: 218px;
+    justify-self: center;
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .prb-area-card {
+    max-width: 240px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0;
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card {
+    display: grid;
+    grid-template-rows: 100px 100px;
+    width: 300px;
+    max-width: 300px;
+    height: 200px;
+    min-height: 200px;
+    margin-inline: auto;
+    transform: scale(.8);
+    transform-origin: top center;
+    transition: border-color .25s ease, box-shadow .25s ease;
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:hover {
+    border-color: #8ed9e0;
+    box-shadow:
+      0 0 0 1px rgba(142, 217, 224, 0.55),
+      0 0 12px rgba(97, 190, 201, 0.38);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:hover .prb-card-arrow {
+    border-color: #8ed9e0;
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card > img {
+    height: 100px !important;
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-route-info {
+    width: 100%;
+    height: 100px;
+    min-height: 100px;
+    box-sizing: border-box;
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-route-info .prb-airport-origin {
+    font-size: 19px;
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-route-info,
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-route-info span,
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-route-info strong {
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 700;
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-route-info .prb-route-card-bottom > strong {
+    font-size: 20px;
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-route-info .prb-airport-destinations {
+    font-size: 16.5px;
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-route-info h3 {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0e3b30;
+    margin: 0 0 11px;
+    line-height: 1.3;
+    letter-spacing: -.45px;
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-route-info .prb-airport-heading {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-route-info .prb-airport-destinations {
+    display: flex;
+    flex-direction: column;
+    font-size: 17px;
+    line-height: 1.6;
+    white-space: nowrap;
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-route-info .prb-route-card-bottom {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: auto;
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-route-info .features-browse-airport-duration {
+    font-size: 15px;
+    gap: 5px;
+    transform: translateY(-6px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-route-info .features-browse-airport-duration svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-route-info .prb-route-card-bottom > strong {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-left: auto;
+    color: #0e3b30;
+    line-height: 1.3;
+    white-space: nowrap;
+    letter-spacing: -.5px;
+    transform: translateY(-9px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-route-info .prb-card-arrow {
+    transform: translateY(-11px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .prb-area-card > img {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    vertical-align: top;
+    height: 80px;
+    aspect-ratio: auto;
+    object-fit: cover;
+  }
+
+  .features-home-copy-section .features-browse-detail-text {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1px;
+    min-height: 76px;
+    padding: 7px 12px 8px;
+    font-size: 13px;
+    line-height: 1.15;
+    text-align: left;
+  }
+
+  .features-home-copy-section .features-browse-airport-text {
+    display: block;
+    position: relative;
+    height: 76px;
+    min-height: 76px;
+  }
+
+  .features-home-copy-section .features-browse-airport-text .features-browse-route-title {
+    position: absolute;
+    left: 12px;
+    top: 27px;
+    transform: none;
+  }
+
+  .features-home-copy-section .features-browse-airport-text .features-browse-airport-name {
+    position: absolute;
+    left: 92px;
+    right: 5px;
+    white-space: nowrap;
+  }
+
+  .features-home-copy-section .features-browse-airport-text .features-browse-airport-name-first {
+    top: 8px;
+  }
+
+  .features-home-copy-section .features-browse-airport-text .features-browse-airport-name-second {
+    top: 27px;
+  }
+
+  .features-home-copy-section .features-browse-airport-text strong {
+    position: absolute;
+    right: 0;
+    bottom: 5px;
+  }
+
+  .features-home-copy-section .features-browse-detail-text .features-browse-route-title {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .features-home-copy-section .features-browse-detail-text .features-browse-airport-name {
+    font-size: 14px;
+    line-height: 1.3;
+    font-weight: 700;
+  }
+
+  .features-home-copy-section .features-browse-detail-text strong {
+    align-self: flex-end;
+    margin-top: auto;
+    font-size: 14px;
+  }
+
+  .features-home-copy-section .features-browse-detail-text .features-browse-route-title + .features-browse-distance {
+    font-size: 10px;
+  }
+
+  .features-home-copy-section .features-browse-detail-text .features-browse-distance {
+    color: #4c5c52;
+    font-size: 10px;
+  }
+
+  .pricing-reference-body .prb-route-card-gold-frame {
+    display: grid;
+    grid-template-rows: 100px 100px;
+    width: 300px;
+    max-width: 300px;
+    height: 200px !important;
+    min-height: 200px;
+    max-height: 200px;
+    margin-inline: auto;
+    transform: scale(.8);
+    transform-origin: center;
+    position: relative;
+    left: 0;
+    top: 0;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .pricing-reference-body .prb-route-card-gold-frame > img {
+    height: 100px;
+    grid-row: 1;
+  }
+
+  .pricing-reference-body .prb-route-card-gold-frame .prb-route-card-info {
+    height: 100px;
+    grid-row: 2;
+  }
+
+  .pricing-reference-body .prb-route-card-gold-frame {
+    border: 1px solid #e4e5de !important;
+    border-radius: 13px !important;
+    box-shadow: none !important;
+  }
+
+  .pricing-reference-body .prb-route-card-gold-frame::after {
+    display: block;
+    border-radius: 13px;
+    padding: 5px;
+    opacity: 0;
+    transition: opacity .25s ease;
+    background:
+      linear-gradient(180deg, #d5bd77 0%, #f5e6a8 30%, #d5bd77 65%, #8a6a22 100%) top / 100% 5px no-repeat,
+      linear-gradient(0deg, #8a6a22 0%, #b38728 35%, #d5bd77 70%, #f5e6a8 100%) bottom / 100% 5px no-repeat,
+      linear-gradient(90deg, #d5bd77 0%, #f5e6a8 30%, #d5bd77 65%, #8a6a22 100%) left / 5px 100% no-repeat,
+      linear-gradient(270deg, #8a6a22 0%, #b38728 35%, #d5bd77 70%, #f5e6a8 100%) right / 5px 100% no-repeat,
+      linear-gradient(135deg, #f5e6a8 0%, #d5bd77 50%, #8a6a22 100%);
+  }
+
+  .pricing-reference-body .prb-route-card-gold-frame:hover::after {
+    opacity: 1;
+  }
+
+  .pricing-reference-body .prb-route-card-gold-frame:hover {
+    border-color: transparent !important;
+    box-shadow: 0 0 8px rgba(213, 189, 119, 0.3) !important;
+  }
+
+  .pricing-reference-body .prb-route-card-gold-frame .prb-pattaya-heading {
+    font-size: 19px !important;
+  }
+
   .luxury-preview > main > section.bg-secondary .bg-secondary {
     background-color: #0e3b30;
     border-color: rgba(201, 165, 91, 0.38);

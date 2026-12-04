@@ -39,6 +39,8 @@
 .pricing-reference-body .prb-route-heading-inside .prb-heading-group h2,
 .pricing-reference-body .prb-route-heading-inside .prb-heading-group p,
 .pricing-reference-body .prb-route-heading-inside .prb-star { color: #fff; }
+.pricing-reference-body .prb-home-route-area { position: relative; }
+.pricing-reference-body .prb-home-route-area .prb-route-panel-frame { background: var(--prb-green); border-color: var(--prb-green); }
 .pricing-reference-body .prb-popular-heading-area .prb-heading-group h2,
 .pricing-reference-body .prb-popular-heading-area .prb-heading-group p,
 .pricing-reference-body .prb-popular-heading-area .prb-star { color: #fff; }

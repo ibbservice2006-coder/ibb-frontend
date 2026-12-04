@@ -87,46 +87,6 @@ export default function PricingReferenceBody({ vehicle, onVehicleChange, formatP
           </div>
         </div>
       </div>
-      <section className="bg-secondary pt-12 md:pt-14 pb-8 md:pb-10 prb-popular-spacer" aria-hidden="true" />
-      <section className="bg-secondary pt-6 md:pt-8 pb-12 md:pb-16 prb-route-frames-area" aria-labelledby="prb-popular-heading">
-        <div className="prb-route-panel-frame" aria-hidden="true" />
-        <div className="container mx-auto px-4">
-          <div className="prb-route-heading-inside">
-            <div className="prb-section-heading">
-              <div className="prb-heading-group"><Star className="prb-section-icon prb-star" size={40} fill="currentColor" /><div><h2 id="prb-popular-heading">Popular Routes</h2><p>Most requested routes with fixed prices.</p></div></div>
-              <button type="button" className="prb-view-button prb-view-soft">View All Routes <ArrowRight size={20} /></button>
-            </div>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 lg:gap-8 prb-route-frames-grid">
-            {popularRoutes.map((route, index) => {
-              const priceRow = rows.find(row => row.destination === route.priceDestination);
-              const price = route.previewPrice ?? priceRow?.standard ?? 'N/A';
-              const detail = route.duration ?? priceRow?.distance;
-              const DetailIcon = route.duration ? Clock3 : MapPin;
-              return <div key={route.destination} className="prb-route-frame prb-route-frame-light-trial p-5">
-                <button type="button" className={`prb-route-card prb-route-card-light-trial${index === 0 ? ' prb-route-card-short-trial' : ''}`}>
-                  <img src={photo(route.image)} alt={`${route.destination} route destination`} width="264" height="110" />
-                  <div className="prb-route-card-info">
-                    {route.airports ? (
-                      <h3 className="prb-airport-heading">
-                        <span className="prb-airport-origin">Bangkok ⇄</span>
-                        <span className="prb-airport-destinations">{route.airports.map(airport => <span key={airport}>{airport}</span>)}</span>
-                      </h3>
-                    ) : (
-                      <h3>Bangkok <span>⇄</span> {route.destination}{route.province && <> <small className="prb-route-province">({route.province})</small></>}</h3>
-                    )}
-                    <div className="prb-route-card-bottom">
-                      {!route.airports && detail && <span className="prb-duration"><DetailIcon size={14} />{detail}</span>}
-                      <strong>{formatPrice(price)}</strong>
-                      <span className="prb-card-arrow"><ChevronRight size={20} /></span>
-                    </div>
-                  </div>
-                </button>
-              </div>;
-            })}
-          </div>
-        </div>
-      </section>
       <div className="prb-content prb-area-content">
         <section className="prb-areas" aria-labelledby="prb-areas-heading">
           <div className="prb-section-heading">

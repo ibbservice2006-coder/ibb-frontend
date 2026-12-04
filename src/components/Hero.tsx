@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowLeftRight, CalendarDays, ChevronDown, Clock3 } from "lucide-react";
+import { ArrowLeftRight, CalendarDays, ChevronDown, CircleDollarSign, Clock3, CreditCard, MessageCircle, Route, Star, Tag } from "lucide-react";
 import { useLevel2Language } from "@/hooks/useLevel2Language";
 
 const routeOptions = ["Suvarnabhumi Airport (BKK)", "Don Mueang Airport (DMK)", "Bangkok City", "Pattaya"];
@@ -27,15 +27,10 @@ const Hero = () => {
       <img
         src="/seo/ibb-hero-uniform-overlay-1.png"
         alt="Suvarnabhumi Airport shuttle service"
-        className="absolute inset-0 h-full w-full object-cover object-[center_65%]"
+        className="absolute inset-0 h-full w-full object-cover object-[center_100%]"
       />
 
-      <div className="absolute z-10 left-[4%] right-4 top-[28%] max-w-4xl text-left sm:right-auto">
-        <div className="mb-3 flex items-center gap-4 text-sm font-medium tracking-wide text-white sm:text-lg">
-          <span className="h-px w-10 bg-[#d5bd77] sm:w-12" />
-          <span className="text-[#ffffff]">IBB Shuttle Service</span>
-          <span className="h-px w-8 bg-[#d5bd77] sm:w-10" />
-        </div>
+      <div className="absolute z-10 left-[3%] right-4 top-[28%] max-w-4xl -translate-y-[37px] text-left sm:right-auto">
         <h1 data-hero-title="trusted-premium" className="font-heading text-2xl font-semibold leading-tight text-white sm:text-3xl md:text-4xl lg:text-[40px] [text-shadow:0_4px_20px_rgba(0,0,0,0.6),0_2px_8px_rgba(0,0,0,0.5)]">
           <span className="text-[#d5bd77]">Trusted Premium </span>
           <span className="text-[#d5bd77]">Shuttle Service</span>
@@ -43,9 +38,21 @@ const Hero = () => {
         <p className="mt-2 text-base text-[#ffffff] sm:text-xl [text-shadow:0_2px_8px_rgba(0,0,0,0.55)]">
           Comfortable and Reliable Travel Experience
         </p>
+        <div className="mt-4 flex max-w-[760px] translate-y-[4px] flex-col gap-y-1.5 text-[13px] font-semibold text-[#ffffff] sm:flex-row sm:flex-wrap sm:gap-x-1 sm:text-sm">
+          <span className="inline-flex items-center justify-start gap-1.5 rounded-full border border-[#d5bd77]/35 bg-[#0e3b30]/75 px-4 py-3 shadow-[0_2px_8px_rgba(0,0,0,.18)] backdrop-blur-[2px]"><CircleDollarSign className="h-3.5 w-3.5 text-[#f0c94a]" /> Price is per vehicle</span>
+          <span className="inline-flex h-[46px] items-center justify-start gap-1.5 rounded-full border border-[#d5bd77]/35 bg-[#0e3b30]/75 px-4 py-3 shadow-[0_2px_8px_rgba(0,0,0,.18)] backdrop-blur-[2px]"><Route className="h-3.5 w-3.5 text-[#f0c94a]" /> Expressway tolls included</span>
+          <span className="inline-flex items-center justify-start gap-1.5 rounded-full border border-[#d5bd77]/35 bg-[#0e3b30]/75 px-4 py-3 shadow-[0_2px_8px_rgba(0,0,0,.18)] backdrop-blur-[2px]"><MessageCircle className="h-3.5 w-3.5 text-[#f0c94a]" /> 24/7 customer service on WhatsApp</span>
+          <span className="inline-flex items-center justify-start gap-1.5 rounded-full border border-[#d5bd77]/35 bg-[#0e3b30]/75 px-4 py-3 shadow-[0_2px_8px_rgba(0,0,0,.18)] backdrop-blur-[2px]"><CreditCard className="h-3.5 w-3.5 text-[#f0c94a]" /> Pay the driver in cash</span>
+          <span className="inline-flex items-center justify-start gap-1.5 rounded-full border border-[#d5bd77]/35 bg-[#0e3b30]/75 px-4 py-3 shadow-[0_2px_8px_rgba(0,0,0,.18)] backdrop-blur-[2px]"><Clock3 className="h-3.5 w-3.5 text-[#f0c94a]" /> 60 min free airport wait</span>
+          <span className="inline-flex items-center justify-start gap-1.5 rounded-full border border-[#d5bd77]/35 bg-[#0e3b30]/75 px-4 py-3 shadow-[0_2px_8px_rgba(0,0,0,.18)] backdrop-blur-[2px]"><Tag className="h-3.5 w-3.5 text-[#f0c94a]" /> Free cancellation to 24 h before</span>
+        </div>
+        <div className="mt-5 flex translate-y-[8px] items-center gap-2 text-xs font-semibold text-[#ffffff] [text-shadow:0_2px_8px_rgba(0,0,0,.55)] sm:text-sm">
+          <span className="flex gap-0.5 text-[#f0c94a]" aria-label="5 star rating"><Star className="h-4 w-4 fill-current" /><Star className="h-4 w-4 fill-current" /><Star className="h-4 w-4 fill-current" /><Star className="h-4 w-4 fill-current" /><Star className="h-4 w-4 fill-current" /></span>
+          <span>Rated 5.0 on</span><strong>Google</strong><span>·</span><strong>Tripadvisor</strong>
+        </div>
       </div>
 
-      <div className="absolute right-[4%] top-[48%] z-10 hidden min-h-[500px] w-[480px] max-w-[calc(100vw-2rem)] -translate-y-1/2 rounded-2xl bg-white p-5 text-[#123d32] shadow-[0_18px_45px_rgba(0,0,0,.3)] lg:block">
+      <div className="absolute right-[2%] top-[48%] z-10 hidden min-h-[500px] w-[480px] max-w-[calc(100vw-2rem)] -translate-y-1/2 rounded-2xl bg-white p-5 text-[#123d32] shadow-[0_18px_45px_rgba(0,0,0,.3)] lg:block">
         <div className="flex items-start justify-between gap-3">
           <div>
             <h2 className="font-heading text-lg font-bold">Get your fixed fare</h2>

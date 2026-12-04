@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X, ChevronDown, ArrowLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLevel2Language } from "@/hooks/useLevel2Language";
 import type { Language } from "@/contexts/LanguageContext";
@@ -118,7 +118,16 @@ const PublicNavigation = ({ memberContext }: PublicNavigationProps) => {
     <nav className="bg-secondary sticky top-0 z-50">
       <div className="container mx-auto px-4">
         <div className="hidden md:grid md:grid-cols-[1fr_auto_1fr] items-center py-[0.325rem]">
-          <div></div>
+          <div className="flex items-center justify-start">
+            <Link
+              to="/"
+              onClick={() => handleNavigationClick("/")}
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#0e3b30] px-4 py-2 text-sm font-medium text-white shadow-[0_3px_8px_rgba(0,0,0,.2)] transition-colors hover:bg-[#174d3f]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Portal
+            </Link>
+          </div>
 
           <ul className="flex items-center justify-center gap-8 lg:gap-10">
             {desktopNavLinks.map((link) => (
@@ -186,6 +195,16 @@ const PublicNavigation = ({ memberContext }: PublicNavigationProps) => {
             )}
           >
             <ul className="flex flex-col gap-2">
+              <li>
+                <Link
+                  to="/"
+                  onClick={() => setIsOpen(false)}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#0e3b30] px-4 py-2 text-sm font-medium text-white shadow-[0_3px_8px_rgba(0,0,0,.2)]"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  Portal
+                </Link>
+              </li>
               {desktopNavLinks.map((link) => (
                 <li key={link.href}>
                   {link.href === "booking-guide-menu" ? (
