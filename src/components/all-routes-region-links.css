@@ -1,0 +1,41 @@
+.all-routes-region-links {
+  display: grid;
+  grid-template-columns: 1fr;
+  width: min(360px, calc(100% - 48px));
+  margin: 168px 0 0 clamp(54px, calc(8vw + 30px), 140px);
+  gap: 18px;
+  position: relative;
+  z-index: 20;
+  color: #0e3b30;
+}
+
+.all-routes-region-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  color: #0e3b30;
+  font-size: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.all-routes-region-link:nth-child(n + 2) {
+  transform: translateY(150px);
+}
+
+.all-routes-region-pin {
+  display: block;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 46px;
+  overflow: visible;
+  filter: drop-shadow(0 0 2px rgba(244, 197, 66, 0.38));
+}
+
+@media (max-width: 560px) {
+  .all-routes-region-links {
+    width: min(320px, calc(100% - 32px));
+    margin-left: 24px;
+  }
+}

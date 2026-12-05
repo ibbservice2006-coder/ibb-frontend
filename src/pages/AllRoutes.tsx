@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import Header from "@/components/Header";
 import PublicNavigation from "@/components/PublicNavigation";
 import AllRoutesHero from "@/components/AllRoutesHero";
+import AllRoutesRegionLinks from "@/components/AllRoutesRegionLinks";
 import About from "@/components/About";
 import Services from "@/components/Services";
 import ImpressiveService from "@/components/ImpressiveService";
@@ -50,7 +51,15 @@ const AllRoutes = () => {
             <VehicleControls vehicle={selectedVehicle} onVehicleChange={setSelectedVehicle} />
           </div>
         </section>
-        <FeaturesHomeCopy showAllRoutesButton={false} />
+        <AllRoutesRegionLinks />
+        <div className="all-routes-body-offset">
+          <FeaturesHomeCopy
+            showAllRoutesButton={false}
+            sectionTitle="Browse by Area"
+            sectionDescription="Select your pickup and drop-off areas to see the price."
+            useAreaIcon
+          />
+        </div>
         <About />
         <Services />
         <ImpressiveService />

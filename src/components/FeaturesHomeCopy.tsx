@@ -23,6 +23,9 @@ interface FeaturesProps {
   compact?: boolean;
   vehicleType?: VehicleType;
   showAllRoutesButton?: boolean;
+  sectionTitle?: string;
+  sectionDescription?: string;
+  useAreaIcon?: boolean;
 }
 
 type VehicleCard = {
@@ -35,7 +38,7 @@ type VehicleCard = {
   alt: string;
 };
 
-const Features = ({ compact = false, vehicleType = "car", showAllRoutesButton = true }: FeaturesProps) => {
+const Features = ({ compact = false, vehicleType = "car", showAllRoutesButton = true, sectionTitle = "Popular Routes", sectionDescription = "Most requested routes with fixed prices.", useAreaIcon = false }: FeaturesProps) => {
   const { t } = useLevel2Language();
   const navigate = useNavigate();
 
@@ -96,7 +99,7 @@ const Features = ({ compact = false, vehicleType = "car", showAllRoutesButton = 
       <div className="prb-content prb-area-content">
         <section className="prb-areas" aria-labelledby="features-popular-heading">
           <div className="prb-section-heading">
-            <div className="prb-heading-group"><svg className="prb-section-icon prb-popular-star" width="42" height="42" viewBox="0 0 24 24" role="img" aria-label="Popular routes" aria-hidden="false"><defs><radialGradient id="popular-star-metallic" cx="42%" cy="34%" r="72%"><stop offset="0%" stopColor="#fff8c2" /><stop offset="28%" stopColor="#f6dc72" /><stop offset="58%" stopColor="#e7b63b" /><stop offset="82%" stopColor="#d4a12d" /><stop offset="100%" stopColor="#b97912" /></radialGradient></defs><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.75a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.879l.882 5.143a.53.53 0 0 1-.771.56l-4.622-2.43a2.123 2.123 0 0 0-1.973 0L6.387 21.01a.53.53 0 0 1-.77-.56l.881-5.143a2.123 2.123 0 0 0-.611-1.879L2.15 9.79a.53.53 0 0 1 .294-.906l5.165-.75a2.123 2.123 0 0 0 1.597-1.16z" fill="url(#popular-star-metallic)" /></svg><div><h2 id="features-popular-heading">Popular Routes</h2><p>Most requested routes with fixed prices.</p></div></div>
+            <div className="prb-heading-group">{useAreaIcon ? <img className="prb-section-icon prb-area-heading-icon" src="/all-routes-assets/location1.png" alt="" aria-hidden="true" /> : <svg className="prb-section-icon prb-popular-star" width="42" height="42" viewBox="0 0 24 24" role="img" aria-label="Popular routes" aria-hidden="false"><defs><radialGradient id="popular-star-metallic" cx="42%" cy="34%" r="72%"><stop offset="0%" stopColor="#fff8c2" /><stop offset="28%" stopColor="#f6dc72" /><stop offset="58%" stopColor="#e7b63b" /><stop offset="82%" stopColor="#d4a12d" /><stop offset="100%" stopColor="#b97912" /></radialGradient></defs><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.75a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.879l.882 5.143a.53.53 0 0 1-.771.56l-4.622-2.43a2.123 2.123 0 0 0-1.973 0L6.387 21.01a.53.53 0 0 1-.77-.56l.881-5.143a2.123 2.123 0 0 0-.611-1.879L2.15 9.79a.53.53 0 0 1 .294-.906l5.165-.75a2.123 2.123 0 0 0 1.597-1.16z" fill="url(#popular-star-metallic)" /></svg>}<div><h2 id="features-popular-heading">{sectionTitle}</h2><p>{sectionDescription}</p></div></div>
             <label className="prb-area-search"><Search size={23} /><input type="search" aria-label="Search popular routes preview" placeholder="Search area..." readOnly /></label>
           </div>
         <div

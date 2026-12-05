@@ -1,3 +1,19 @@
 .luxury-preview .all-routes-hero-copy .all-routes-hero-description {
   color: #ffffff !important;
 }
+
+.all-routes-body-offset {
+  margin-top: 200px;
+}
+
+.all-routes-body-offset .features-home-copy-section .prb-section-heading {
+  position: relative;
+  z-index: 25;
+  transform: translateY(-785px);
+}
+
+.all-routes-body-offset .prb-area-heading-icon {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
