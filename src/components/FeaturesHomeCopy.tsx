@@ -22,6 +22,7 @@ import "@/components/pricing/pricing-reference-body.css";
 interface FeaturesProps {
   compact?: boolean;
   vehicleType?: VehicleType;
+  showAllRoutesButton?: boolean;
 }
 
 type VehicleCard = {
@@ -34,7 +35,7 @@ type VehicleCard = {
   alt: string;
 };
 
-const Features = ({ compact = false, vehicleType = "car" }: FeaturesProps) => {
+const Features = ({ compact = false, vehicleType = "car", showAllRoutesButton = true }: FeaturesProps) => {
   const { t } = useLevel2Language();
   const navigate = useNavigate();
 
@@ -228,7 +229,7 @@ const Features = ({ compact = false, vehicleType = "car" }: FeaturesProps) => {
               </div>
             </button>
           </div>
-          <div className="prb-all-routes"><button type="button" onClick={() => navigate("/all-routes")} className="prb-view-button prb-view-outline">View All Routes <ArrowRight size={21} /></button></div>
+          {showAllRoutesButton && <div className="prb-all-routes"><button type="button" onClick={() => navigate("/all-routes")} className="prb-view-button prb-view-outline">View All Routes <ArrowRight size={21} /></button></div>}
         </section>
       </div>
     </section>
