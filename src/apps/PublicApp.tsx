@@ -12,6 +12,7 @@ import { switchLang, bootstrap } from "@/lib/level2-language";
 
 // Eager load — Level 1 pure static UI shells
 import Index from "@/pages/Index";
+import AllRoutes from "@/pages/AllRoutes";
 import PricingPage from "@/pages/Pricing";
 import PartnersPage from "@/pages/Partners";
 import TrackingPage from "@/pages/Tracking";
@@ -76,6 +77,9 @@ const PublicApp = () => (
 
     {/* Landing page — เข้าถึงได้ตรงที่ /landing */}
     <Route path="/landing" element={<Index />} />
+
+    {/* Full route catalogue — reached from the Home page View All Routes button */}
+    <Route path="/all-routes" element={<AllRoutes />} />
 
     {/* Landing page — language-aware */}
     <Route path="/shuttle" element={<ShuttleRedirect />} />

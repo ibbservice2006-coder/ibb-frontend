@@ -1,6 +1,7 @@
-import { useState, type ReactNode } from 'react';
-import { ArrowRight, Bus as VanIcon, BusFront, CarFront, ChevronRight, Clock3, Headphones, MapPin, Search, ShieldCheck, Star } from 'lucide-react';
+import { type ReactNode } from 'react';
+import { ArrowRight, ChevronRight, Clock3, Headphones, MapPin, Search, ShieldCheck, Star } from 'lucide-react';
 import { allTables } from '@/data/pricingDataComplete';
+import VehicleControls from './VehicleControls';
 import './pricing-reference-body.css';
 
 type VehicleType = 'car' | 'van' | 'bus';
@@ -44,48 +45,16 @@ const popularRoutes: PopularRoute[] = [
   { destination: 'Ayutthaya', priceDestination: 'Bangkok - Ayutthaya', image: 'new-ayutthaya.jpg' },
   { destination: 'River Kwai', priceDestination: 'Bangkok - Kanchanaburi', image: 'new-river-kwai.jpg', province: 'Kanchanaburi' },
 ];
-const vehicleMenu = [
-  { id: 'car' as const, label: 'Car', Icon: CarFront },
-  { id: 'van' as const, label: 'Van', Icon: VanIcon },
-  { id: 'bus' as const, label: 'Bus', Icon: BusFront },
-];
-const vehicleSubtypes: Record<VehicleType, string[]> = {
-  car: ['Standard Sedan', 'Executive Sedan', 'EV Sedan', 'SUV', 'Premium', 'Luxury'],
-  van: ['Standard Van', 'Executive Van', 'Premium MPV', 'Luxury MPV'],
-  bus: ['Minibus', 'Medium Bus'],
-};
 const photo = (name: string) => `/pricing-reference/${name.includes('.') ? name : `${name}.webp`}`;
 
 // Visual-only sandbox preview. Controls intentionally have no booking/search/catalog actions.
 export default function PricingReferenceBody({ vehicle, onVehicleChange, formatPrice }: Props) {
-  const [selectedSubtypes, setSelectedSubtypes] = useState<Record<VehicleType, string>>({
-    car: 'Standard Sedan',
-    van: 'Standard Van',
-    bus: 'Minibus',
-  });
   const rows = allTables.flatMap(table => table.data[vehicle]);
   const transferCount = allTables.filter(table => !['hourly', 'period'].includes(table.id)).reduce((count, table) => count + table.data[vehicle].length, 0);
   return (
     <main className="pricing-reference-body flex-1">
       <div className="prb-content prb-vehicle-content">
-        <div className="prb-vehicle-controls">
-          <div className="prb-vehicle-selector" role="group" aria-label="Vehicle category preview">
-            {vehicleMenu.map(({ id, label, Icon }) => <button type="button" key={id} onClick={() => onVehicleChange(id)} className={vehicle === id ? 'is-active' : ''} aria-pressed={vehicle === id}><Icon size={29} strokeWidth={2.2} /><span>{label}</span></button>)}
-          </div>
-          <div className="prb-subtype-selector" role="group" aria-label={`${vehicle} subtypes`}>
-            {vehicleSubtypes[vehicle].map(subtype => (
-              <button
-                type="button"
-                key={subtype}
-                className={selectedSubtypes[vehicle] === subtype ? 'is-active' : ''}
-                aria-pressed={selectedSubtypes[vehicle] === subtype}
-                onClick={() => setSelectedSubtypes(current => ({ ...current, [vehicle]: subtype }))}
-              >
-                {subtype}
-              </button>
-            ))}
-          </div>
-        </div>
+        <VehicleControls vehicle={vehicle} onVehicleChange={onVehicleChange} />
       </div>
       <div className="prb-content prb-area-content">
         <section className="prb-areas" aria-labelledby="prb-areas-heading">

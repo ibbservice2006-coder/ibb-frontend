@@ -1,0 +1,250 @@
+.all-routes-page {
+  background: #fff;
+  color: #0e3b30;
+}
+
+.all-routes-main {
+  border-radius: 0;
+  background: #fff;
+}
+
+.all-routes-hero {
+  min-height: 150px;
+  background-image: url('/pricing-reference/all-routes-hero-road.png');
+  background-position: center;
+  background-size: cover;
+  color: #fff;
+}
+
+.all-routes-hero-inner,
+.all-routes-content {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+}
+
+.all-routes-hero-inner {
+  min-height: 150px;
+  padding: 38px 24px 44px;
+}
+
+.all-routes-hero h1 {
+  margin: 0 0 3px;
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 42px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -.6px;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, .35);
+}
+
+.all-routes-hero p {
+  margin: 0;
+  color: #fff !important;
+  font-size: 17px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .32);
+}
+
+.all-routes-content {
+  padding: 26px 24px 64px;
+}
+
+.all-routes-zone + .all-routes-zone {
+  margin-top: 30px;
+}
+
+.all-routes-zone > h2 {
+  margin: 0 0 14px;
+  color: #0e3b30;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.all-routes-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 240px);
+  justify-content: center;
+  gap: 14px;
+}
+
+.all-route-card {
+  display: grid;
+  grid-template-rows: 100px 100px;
+  width: 300px;
+  height: 200px;
+  min-width: 0;
+  margin-right: -60px;
+  margin-bottom: -40px;
+  overflow: hidden;
+  transform: scale(.8);
+  transform-origin: top left;
+}
+
+.pricing-reference-body .all-route-card.prb-area-card:hover {
+  border-color: #ceb781;
+  box-shadow: 0 0 13px #ceb78135;
+}
+
+.all-route-card.prb-area-card > img {
+  display: block;
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+}
+
+.all-route-card .prb-route-card-info {
+  display: flex;
+  width: 100%;
+  height: 100px;
+  min-height: 100px;
+  flex-direction: column;
+  padding: 12px 13px 11px;
+}
+
+.all-route-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  margin: 0 0 11px;
+  color: #0e3b30;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -.45px;
+}
+
+.all-route-card h3 > span:last-child:not(.prb-airport-destinations) {
+  font-weight: 700;
+}
+
+.all-route-card .prb-airport-origin {
+  flex-shrink: 0;
+  font-size: 19px;
+}
+
+.all-route-card .prb-airport-destinations {
+  display: flex;
+  flex-direction: column;
+  font-size: 17px;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.all-route-card .prb-market-heading {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 7px;
+  min-height: 56px;
+  text-align: left;
+}
+
+.all-route-card .prb-market-heading .prb-airport-destinations {
+  align-items: flex-start;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.all-route-card .prb-market-heading .prb-airport-destinations > span:not(.prb-market-arrow) {
+  transform: scale(1.24);
+  transform-origin: left center;
+  position: relative;
+  left: -50px;
+}
+
+.all-route-card .prb-market-heading .prb-airport-destinations > span:first-child { top: -5px; }
+.all-route-card .prb-market-heading .prb-airport-destinations > span:last-child { top: 5px; }
+.all-route-card .prb-market-arrow { display: block; font-size: 17px; line-height: 1; }
+
+.all-route-card .prb-route-card-bottom {
+  margin-top: auto;
+}
+
+.all-route-card .prb-duration {
+  font-size: 15px;
+}
+
+.all-route-card .prb-duration.features-browse-airport-duration {
+  gap: 5px;
+  transform: translateY(-6px);
+}
+
+.all-route-card .prb-duration.features-browse-airport-duration svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Match the original Popular Routes Maeklong card's bottom-row alignment. */
+.all-route-card.market-route-card .prb-duration {
+  transform: translateY(-5.1px);
+}
+
+.all-route-card.market-route-card .prb-route-card-bottom > strong {
+  transform: translateY(-7px);
+}
+
+.all-route-card.market-route-card .prb-card-arrow {
+  transform: translateY(-9.36px);
+}
+
+.all-route-card .prb-pattaya-heading {
+  font-size: 19px;
+  transform: translateY(14px);
+}
+
+.all-route-card .prb-route-card-bottom > strong {
+  font-size: 20px;
+}
+
+.all-route-card .prb-card-arrow {
+  width: 30px;
+  height: 30px;
+}
+
+.all-route-card.route-airports .prb-duration { transform: translateY(-6px); }
+.all-route-card.route-airports .prb-route-card-bottom > strong { transform: translateY(-9px); }
+.all-route-card.route-airports .prb-card-arrow { transform: translateY(-11px); }
+
+@media (max-width: 1080px) {
+  .all-routes-grid {
+    grid-template-columns: repeat(3, 240px);
+  }
+}
+
+@media (max-width: 800px) {
+  .all-routes-grid {
+    grid-template-columns: repeat(2, 240px);
+  }
+}
+
+@media (max-width: 560px) {
+  .all-routes-hero,
+  .all-routes-hero-inner {
+    min-height: 250px;
+  }
+
+  .all-routes-hero-inner {
+    padding: 28px 16px 32px;
+  }
+
+  .all-routes-hero h1 {
+    font-size: 34px;
+  }
+
+  .all-routes-hero p {
+    font-size: 15px;
+  }
+
+  .all-routes-content {
+    padding: 20px 16px 42px;
+  }
+
+  .all-routes-grid {
+    grid-template-columns: 240px;
+  }
+}

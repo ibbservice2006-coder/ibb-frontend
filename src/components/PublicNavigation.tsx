@@ -17,6 +17,8 @@ import { memberUrl } from "@/components/member-preview/ui";
 const VALID_LANGS: Language[] = ['en', 'th', 'zh', 'ja', 'ko', 'ru', 'ar', 'de', 'fr', 'es', 'id', 'hi', 'vi', 'my'];
 
 interface PublicNavigationProps {
+  portalHref?: string;
+  portalLabel?: string;
   memberContext?: {
     signedIn: boolean;
     loginHref: string;
@@ -27,7 +29,7 @@ interface PublicNavigationProps {
   };
 }
 
-const PublicNavigation = ({ memberContext }: PublicNavigationProps) => {
+const PublicNavigation = ({ portalHref = "/", portalLabel = "Portal", memberContext }: PublicNavigationProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const { t, language, ready, setLanguage, allLanguages } = useLevel2Language();
   const navigate = useNavigate();
@@ -120,12 +122,12 @@ const PublicNavigation = ({ memberContext }: PublicNavigationProps) => {
         <div className="hidden md:grid md:grid-cols-[1fr_auto_1fr] items-center py-[0.325rem]">
           <div className="flex items-center justify-start">
             <Link
-              to="/"
-              onClick={() => handleNavigationClick("/")}
+              to={portalHref}
+              onClick={() => handleNavigationClick(portalHref)}
               className="inline-flex items-center gap-1.5 rounded-full bg-[#0e3b30] px-4 py-2 text-sm font-medium text-white shadow-[0_3px_8px_rgba(0,0,0,.2)] transition-colors hover:bg-[#174d3f]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              Portal
+              {portalLabel}
             </Link>
           </div>
 
@@ -197,12 +199,12 @@ const PublicNavigation = ({ memberContext }: PublicNavigationProps) => {
             <ul className="flex flex-col gap-2">
               <li>
                 <Link
-                  to="/"
+                  to={portalHref}
                   onClick={() => setIsOpen(false)}
                   className="inline-flex items-center gap-1.5 rounded-full bg-[#0e3b30] px-4 py-2 text-sm font-medium text-white shadow-[0_3px_8px_rgba(0,0,0,.2)]"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
-                  Portal
+                  {portalLabel}
                 </Link>
               </li>
               {desktopNavLinks.map((link) => (

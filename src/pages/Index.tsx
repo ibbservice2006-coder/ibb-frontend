@@ -9,6 +9,7 @@ import ImpressiveService from "@/components/ImpressiveService";
 import Features from "@/components/Features";
 import FeaturesHomeCopy from "@/components/FeaturesHomeCopy";
 import Pricing, { type VehicleType } from "@/components/Pricing";
+import VehicleControls from "@/components/pricing/VehicleControls";
 import BookingSection from "@/components/BookingSection";
 import Footer from "@/components/Footer";
 
@@ -46,6 +47,11 @@ const Index = () => {
         <PublicNavigation />
       <main className="flex-1">
         <Hero />
+        <section className="features-home-vehicle-controls pricing-reference-body" aria-label="Vehicle selection">
+          <div className="prb-content prb-vehicle-content">
+            <VehicleControls vehicle={selectedVehicle} onVehicleChange={setSelectedVehicle} />
+          </div>
+        </section>
         <FeaturesHomeCopy />
         <About />
         <Services />

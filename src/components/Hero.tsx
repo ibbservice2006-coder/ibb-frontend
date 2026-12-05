@@ -38,7 +38,7 @@ const Hero = () => {
         <p className="mt-2 text-base text-[#ffffff] sm:text-xl [text-shadow:0_2px_8px_rgba(0,0,0,0.55)]">
           Comfortable and Reliable Travel Experience
         </p>
-        <div className="mt-4 flex max-w-[760px] translate-y-[4px] flex-col gap-y-1.5 text-[13px] font-semibold text-[#ffffff] sm:flex-row sm:flex-wrap sm:gap-x-1 sm:text-sm">
+        <div className="mt-4 flex max-w-[760px] translate-y-[14px] flex-col gap-y-1.5 text-[13px] font-semibold text-[#ffffff] sm:flex-row sm:flex-wrap sm:gap-x-1 sm:text-sm">
           <span className="inline-flex items-center justify-start gap-1.5 rounded-full border border-[#d5bd77]/35 bg-[#0e3b30]/75 px-4 py-3 shadow-[0_2px_8px_rgba(0,0,0,.18)] backdrop-blur-[2px]"><CircleDollarSign className="h-3.5 w-3.5 text-[#f0c94a]" /> Price is per vehicle</span>
           <span className="inline-flex h-[46px] items-center justify-start gap-1.5 rounded-full border border-[#d5bd77]/35 bg-[#0e3b30]/75 px-4 py-3 shadow-[0_2px_8px_rgba(0,0,0,.18)] backdrop-blur-[2px]"><Route className="h-3.5 w-3.5 text-[#f0c94a]" /> Expressway tolls included</span>
           <span className="inline-flex items-center justify-start gap-1.5 rounded-full border border-[#d5bd77]/35 bg-[#0e3b30]/75 px-4 py-3 shadow-[0_2px_8px_rgba(0,0,0,.18)] backdrop-blur-[2px]"><MessageCircle className="h-3.5 w-3.5 text-[#f0c94a]" /> 24/7 customer service on WhatsApp</span>
@@ -46,13 +46,13 @@ const Hero = () => {
           <span className="inline-flex items-center justify-start gap-1.5 rounded-full border border-[#d5bd77]/35 bg-[#0e3b30]/75 px-4 py-3 shadow-[0_2px_8px_rgba(0,0,0,.18)] backdrop-blur-[2px]"><Clock3 className="h-3.5 w-3.5 text-[#f0c94a]" /> 60 min free airport wait</span>
           <span className="inline-flex items-center justify-start gap-1.5 rounded-full border border-[#d5bd77]/35 bg-[#0e3b30]/75 px-4 py-3 shadow-[0_2px_8px_rgba(0,0,0,.18)] backdrop-blur-[2px]"><Tag className="h-3.5 w-3.5 text-[#f0c94a]" /> Free cancellation to 24 h before</span>
         </div>
-        <div className="mt-5 flex translate-y-[8px] items-center gap-2 text-xs font-semibold text-[#ffffff] [text-shadow:0_2px_8px_rgba(0,0,0,.55)] sm:text-sm">
+        <div className="mt-5 flex translate-y-[28px] items-center gap-2 text-xs font-semibold text-[#ffffff] [text-shadow:0_2px_8px_rgba(0,0,0,.55)] sm:text-sm">
           <span className="flex gap-0.5 text-[#f0c94a]" aria-label="5 star rating"><Star className="h-4 w-4 fill-current" /><Star className="h-4 w-4 fill-current" /><Star className="h-4 w-4 fill-current" /><Star className="h-4 w-4 fill-current" /><Star className="h-4 w-4 fill-current" /></span>
           <span>Rated 5.0 on</span><strong>Google</strong><span>·</span><strong>Tripadvisor</strong>
         </div>
       </div>
 
-      <div className="absolute right-[2%] top-[48%] z-10 hidden min-h-[500px] w-[480px] max-w-[calc(100vw-2rem)] -translate-y-1/2 rounded-2xl bg-white p-5 text-[#123d32] shadow-[0_18px_45px_rgba(0,0,0,.3)] lg:block">
+      <div className="absolute right-[2%] top-[calc(48%+5px)] z-10 hidden min-h-[500px] w-[480px] max-w-[calc(100vw-2rem)] -translate-y-1/2 rounded-2xl bg-white p-5 text-[#123d32] shadow-[0_18px_45px_rgba(0,0,0,.3)] lg:block">
         <div className="flex items-start justify-between gap-3">
           <div>
             <h2 className="font-heading text-lg font-bold">Get your fixed fare</h2>

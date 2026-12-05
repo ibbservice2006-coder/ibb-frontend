@@ -325,8 +325,51 @@
   }
 
   .luxury-preview > main > section.features-home-copy-section {
-    margin-top: 0;
+    margin-top: 40px;
     background: transparent;
+  }
+
+  .luxury-preview > main > section.features-home-vehicle-controls {
+    background: transparent;
+    border-radius: 0;
+  }
+
+  .features-home-vehicle-controls .prb-content {
+    padding: 20px 20px 80px;
+  }
+
+  .features-home-vehicle-controls .prb-vehicle-controls {
+    margin-bottom: 0;
+    transform: translateY(15px);
+  }
+
+  .features-home-vehicle-controls .prb-vehicle-selector {
+    width: 270px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .features-home-vehicle-controls .prb-vehicle-selector button {
+    height: 34px;
+    gap: 7px;
+    font-size: 13px;
+  }
+
+  .features-home-vehicle-controls .prb-vehicle-selector button svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .features-home-vehicle-controls .prb-subtype-selector {
+    gap: 6px;
+  }
+
+  .features-home-vehicle-controls .prb-subtype-selector button {
+    min-height: 31px;
+    padding: 7px 12px;
+    font-size: 14px;
   }
 
   .features-home-copy-section .features-popular-grid {
@@ -345,6 +388,8 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
     margin-top: 18px;
+    position: relative;
+    left: -49.5px;
   }
 
   .features-home-copy-section .features-browse-comparison-grid .prb-area-card {
@@ -353,6 +398,12 @@
     flex-direction: column;
     align-items: stretch;
     padding: 0;
+  }
+
+  .features-home-copy-section .prb-all-routes {
+    position: relative;
+    top: -722px;
+    left: 8px;
   }
 
   .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card {
@@ -366,6 +417,277 @@
     transform: scale(.8);
     transform-origin: top center;
     transition: border-color .25s ease, box-shadow .25s ease;
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:first-child {
+    transform: translateX(-162px) scale(.8);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(2) {
+    transform: translateX(-486px) scale(.8);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(3) {
+    transform: translate(346px, -214px) scale(.8);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(4) {
+    transform: translate(22px, -214px) scale(.8);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(5) {
+    transform: translate(854px, -428px) scale(.8);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(6) {
+    transform: translate(-740px, -254px) scale(.8);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(7) {
+    transform: translate(92px, -468px) scale(.8);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(8) {
+    transform: translate(-232px, -468px) scale(.8);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(9) {
+    transform: translate(600px, -682px) scale(.8);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(10) {
+    transform: translate(276px, -682px) scale(.8);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(10) .prb-card-arrow {
+    position: relative;
+    top: -2px;
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-route-info .prb-market-heading .prb-airport-destinations {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-route-info .prb-market-heading {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 7px;
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-route-info .prb-market-heading .prb-airport-origin {
+    transform: translateY(13px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-route-info .prb-market-heading .prb-airport-destinations {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    line-height: 1.35;
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-route-info .prb-market-heading {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 7px;
+    text-align: left;
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-route-info .prb-market-heading .prb-airport-destinations {
+    display: flex !important;
+    align-items: flex-start;
+    text-align: left;
+    line-height: 1.5;
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-route-info .prb-market-heading .prb-airport-origin {
+    transform: none;
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-route-info .prb-market-heading .prb-airport-destinations > span:not(.prb-market-arrow) {
+    transform: scale(1.24);
+    transform-origin: left center;
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-route-info .prb-market-heading .prb-airport-destinations > span:first-child {
+    position: relative;
+    left: -50px;
+    top: -5px;
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-route-info .prb-market-heading .prb-airport-destinations > span:last-child {
+    position: relative;
+    left: -50px;
+    top: 5px;
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .prb-market-arrow {
+    font-size: 17px;
+    line-height: 1;
+    display: block;
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .prb-market-route {
+    display: block;
+    line-height: 1.35;
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .prb-market-route .prb-market-arrow {
+    display: inline-block;
+    margin-left: 4px;
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(2) .prb-duration {
+    transform: translateY(23px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(2) .prb-route-card-bottom > strong {
+    transform: translateY(21px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(2) .prb-card-arrow {
+    transform: translateY(18.69px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(3) .prb-duration {
+    transform: translateY(23px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(3) .prb-route-card-bottom > strong {
+    transform: translateY(21px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(3) .prb-card-arrow {
+    transform: translateY(18.69px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(3) .prb-duration,
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(3) .prb-route-card-bottom > strong,
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(3) .prb-card-arrow {
+    transform: none;
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(3) .prb-duration {
+    transform: translateY(-5.5px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(3) .prb-route-card-bottom > strong {
+    transform: translateY(-7.5px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(3) .prb-card-arrow {
+    transform: translateY(-11px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(4) .prb-duration {
+    transform: translateY(23px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(4) .prb-route-card-bottom > strong {
+    transform: translateY(21px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(4) .prb-card-arrow {
+    transform: translateY(18.69px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(5) .prb-duration {
+    transform: translateY(23px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(5) .prb-route-card-bottom > strong {
+    transform: translateY(21px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(5) .prb-card-arrow {
+    transform: translateY(18.69px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(5) .prb-duration {
+    transform: translateY(-5.5px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(5) .prb-route-card-bottom > strong {
+    transform: translateY(-7.5px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(5) .prb-card-arrow {
+    transform: translateY(-11px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(6) .prb-duration {
+    transform: translateY(23px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(6) .prb-route-card-bottom > strong {
+    transform: translateY(21px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(6) .prb-card-arrow {
+    transform: translateY(18.69px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(6) .prb-duration {
+    transform: translateY(-6.75px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(6) .prb-route-card-bottom > strong {
+    transform: translateY(-8.75px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(6) .prb-card-arrow {
+    transform: translateY(-11px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(7) .prb-duration {
+    transform: translateY(23px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(7) .prb-route-card-bottom > strong {
+    transform: translateY(21px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(7) .prb-card-arrow {
+    transform: translateY(18.69px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(8) .prb-duration {
+    transform: translateY(23px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(8) .prb-route-card-bottom > strong {
+    transform: translateY(21px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(8) .prb-card-arrow {
+    transform: translateY(18.69px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(9) .prb-duration {
+    transform: translateY(23px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(9) .prb-route-card-bottom > strong {
+    transform: translateY(21px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(9) .prb-card-arrow {
+    transform: translateY(18.69px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(10) .prb-duration {
+    transform: translateY(-5.1px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(10) .prb-route-card-bottom > strong {
+    transform: translateY(-7px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(10) .prb-card-arrow {
+    transform: translateY(-9.36px);
   }
 
   .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:hover {
@@ -449,6 +771,15 @@
   .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-route-info .features-browse-airport-duration svg {
     width: 16px;
     height: 16px;
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-route-info .prb-pattaya-heading {
+    font-size: 19px;
+    transform: translateY(14px);
+  }
+
+  .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-route-info .prb-duration:not(.features-browse-airport-duration) {
+    font-size: 15px;
   }
 
   .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-route-info .prb-route-card-bottom > strong {
