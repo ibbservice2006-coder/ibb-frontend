@@ -1454,3 +1454,8 @@
     top: -6px;
   }
 }
+
+.features-home-copy-section .prb-popular-star {
+  color: #f4c542;
+  filter: drop-shadow(0 0 4px rgba(244, 197, 66, .65));
+}

@@ -3,6 +3,7 @@ import PublicNavigation from "@/components/PublicNavigation";
 import Footer from "@/components/Footer";
 import PopularRouteCard from "@/components/pricing/PopularRouteCard";
 import { allTables } from "@/data/pricingDataComplete";
+import { MapPin } from "lucide-react";
 import "@/components/pricing/pricing-reference-body.css";
 import "./all-routes.css";
 
@@ -58,7 +59,10 @@ const AllRoutes = () => (
       <section className="all-routes-content" aria-label="All shuttle routes">
         {zoneOrder.map((zone) => (
           <section className="all-routes-zone" key={zone} aria-labelledby={`zone-${zone.replaceAll(" ", "-").toLowerCase()}`}>
-            <h2 id={`zone-${zone.replaceAll(" ", "-").toLowerCase()}`}>{zone}</h2>
+            <div className="all-routes-zone-heading">
+              <MapPin className="prb-section-icon" size={42} fill="currentColor" aria-hidden="true" />
+              <h2 id={`zone-${zone.replaceAll(" ", "-").toLowerCase()}`}>{zone}</h2>
+            </div>
             <div className="all-routes-grid">
               {routeCards.filter((route) => route.zone === zone).map((route) => (
                 <PopularRouteCard

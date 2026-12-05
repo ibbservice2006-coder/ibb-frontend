@@ -10,7 +10,7 @@
 
 .all-routes-hero {
   min-height: 150px;
-  background-image: url('/pricing-reference/all-routes-hero-road.png');
+  background-image: url('/pricing-reference/all-routes-hero-white-suv.png');
   background-position: center;
   background-size: cover;
   color: #fff;
@@ -53,8 +53,20 @@
   margin-top: 30px;
 }
 
+.all-routes-zone-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.all-routes-zone-heading .prb-section-icon {
+  flex-shrink: 0;
+  color: #0e3b30;
+}
+
 .all-routes-zone > h2 {
-  margin: 0 0 14px;
+  margin: 0;
   color: #0e3b30;
   font-family: 'Montserrat', sans-serif;
   font-size: 22px;
