@@ -17,3 +17,137 @@
   height: 42px;
   object-fit: contain;
 }
+
+.all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:first-child {
+  transform: translate(3px, -740px) scale(.8) !important;
+  position: relative;
+  z-index: 30;
+}
+
+.all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(6) {
+  transform: translate(-575px, -939px) scale(.8) !important;
+  position: relative;
+  z-index: 30;
+}
+
+.all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(7) {
+  transform: translate(257px, -1153px) scale(.8) !important;
+}
+
+.all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(10) {
+  transform: translate(-67px, -1193px) scale(.8) !important;
+}
+
+.all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid .features-browse-moved-card:nth-child(11) {
+  transform: translate(257px, -1810px) scale(.8) !important;
+  position: relative;
+  z-index: 30;
+}
+
+.all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid .features-browse-new-route-card-1 {
+  transform: translate(-575px, -1407px) scale(.8) !important;
+}
+
+.all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid .features-browse-new-route-card-2 {
+  transform: translate(765px, -1621px) scale(.8) !important;
+}
+
+.all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid .features-browse-new-route-card-3 {
+  transform: translate(-321px, -1621px) scale(.8) !important;
+  position: relative;
+  z-index: 30;
+}
+
+.all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid .features-browse-new-route-card-3 .prb-duration {
+  transform: translateY(23px) !important;
+}
+
+.all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid .features-browse-new-route-card-3 .prb-route-card-bottom > strong {
+  transform: translateY(21px) !important;
+}
+
+.all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid .features-browse-new-route-card-3 .prb-card-arrow {
+  transform: translateY(18.69px) !important;
+}
+
+.all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid .features-browse-new-route-card-4 {
+  transform: translate(3px, -1661px) scale(.8) !important;
+}
+
+.all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid .features-browse-new-route-card-4 .prb-duration {
+  transform: translateY(23px) !important;
+}
+
+.all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid .features-browse-new-route-card-4 .prb-route-card-bottom > strong {
+  transform: translateY(21px) !important;
+}
+
+.all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid .features-browse-new-route-card-4 .prb-card-arrow {
+  transform: translateY(18.69px) !important;
+}
+
+.all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid .features-browse-new-route-card-5 {
+  transform: translate(-765.5px, -1356.5px) scale(.8) !important;
+  position: relative;
+  z-index: 30;
+}
+
+.all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid .features-browse-new-route-card-5 .prb-duration {
+  transform: translateY(22.816px) !important;
+}
+
+.all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid .features-browse-new-route-card-5 .prb-route-card-bottom > strong {
+  transform: translateY(20.76px) !important;
+}
+
+.all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid .features-browse-new-route-card-5 .prb-card-arrow {
+  transform: translateY(18.452px) !important;
+}
+
+.all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid .features-browse-new-route-card-6 {
+  transform: translate(187px, -2009px) scale(.8) !important;
+}
+
+.all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid .features-browse-new-route-card-7 {
+  transform: translate(-84.5px, -2309.125px) scale(.8) !important;
+}
+
+.all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid .features-browse-new-route-card-5 .prb-duration {
+  transform: translateY(23px) !important;
+}
+
+.all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid .features-browse-new-route-card-5 .prb-route-card-bottom > strong {
+  transform: translateY(21px) !important;
+}
+
+.all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid .features-browse-new-route-card-5 .prb-card-arrow {
+  transform: translateY(18.69px) !important;
+}
+
+.all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid .features-browse-new-route-card-6 .prb-duration {
+  transform: translateY(22.816px) !important;
+}
+
+.all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid .features-browse-new-route-card-6 .prb-route-card-bottom > strong {
+  transform: translateY(20.76px) !important;
+}
+
+.all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid .features-browse-new-route-card-6 .prb-card-arrow {
+  transform: translateY(18.452px) !important;
+}
+
+.features-browse-bottom-aligned-card .prb-duration {
+  transform: translateY(23px) !important;
+}
+
+.features-browse-bottom-aligned-card .prb-route-card-bottom > strong {
+  transform: translateY(21px) !important;
+}
+
+.features-browse-bottom-aligned-card .prb-card-arrow {
+  transform: translateY(18.69px) !important;
+}
+
+.all-routes-body-offset .features-browse-amphawa-card .prb-duration {
+  transform: translateY(-7px);
+}
