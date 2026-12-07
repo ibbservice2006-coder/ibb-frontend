@@ -26,7 +26,6 @@ interface FeaturesProps {
   sectionTitle?: string;
   sectionDescription?: string;
   useAreaIcon?: boolean;
-  showUtapaoCard?: boolean;
 }
 
 type VehicleCard = {
@@ -39,7 +38,7 @@ type VehicleCard = {
   alt: string;
 };
 
-const Features = ({ compact = false, vehicleType = "car", showAllRoutesButton = true, sectionTitle = "Popular Routes", sectionDescription = "Most requested routes with fixed prices.", useAreaIcon = false, showUtapaoCard = false }: FeaturesProps) => {
+const Features = ({ compact = false, vehicleType = "car", showAllRoutesButton = true, sectionTitle = "Popular Routes", sectionDescription = "Most requested routes with fixed prices.", useAreaIcon = false }: FeaturesProps) => {
   const { t } = useLevel2Language();
   const navigate = useNavigate();
 
@@ -95,15 +94,6 @@ const Features = ({ compact = false, vehicleType = "car", showAllRoutesButton = 
   const phuketPrice = rows.find(row => row.destination === "Bangkok - Phuket")?.standard ?? 12500;
   const maeklongDamnoenPrice = rows.find(row => row.destination === "Bangkok - Samut Songkhram")?.standard ?? 2400;
   const amphawaPrice = rows.find(row => row.destination === "Bangkok - Samut Songkhram")?.standard ?? 2400;
-  const allRoutesCards = [
-    { title: "Bangkok ⇄ Wat Sothon Temple", image: "/all-routes-assets/new-routes/WatSothonTempleReflections.webp", alt: "Wat Sothon Temple in Chachoengsao", detail: "≈ 1.5 hrs", price: "฿2,600" },
-    { title: "Bangkok ⇄ Amphawa Floating Market", image: "/pricing-reference/amphawa-home.webp", alt: "Bangkok to Amphawa Floating Market", detail: "≈ 2 hrs", price: "฿2,400" },
-    { title: "Bangkok ⇄ Ayutthaya", image: "/pricing-reference/ayutthaya-home.webp", alt: "Bangkok to Ayutthaya", detail: "≈ 1.5 hrs", price: "฿2,300" },
-    { title: "Bangkok ⇄ Khun Dan Dam", image: "/all-routes-assets/new-routes/KhunDanDamPanoramaandSpillway.webp", alt: "Khun Dan Dam panorama and spillway", detail: "≈ 2.5 hrs", price: "฿3,500" },
-    { title: "Bangkok ⇄ Suan Phueng, Ratchaburi", image: "/all-routes-assets/new-routes/TranquilEnglishCountrysideSheepPasture.webp", alt: "Suan Phueng, Ratchaburi countryside with sheep pasture", detail: "≈ 2.5 hrs", price: "฿3,500" },
-    { title: "Bangkok ⇄ Phra Pathom Chedi", image: "/all-routes-assets/new-routes/PhraPathomChediPanoramicVista.webp", alt: "Phra Pathom Chedi panoramic vista", detail: "≈ 1.5 hrs", price: "฿2,800" },
-    { title: "Bangkok ⇄ Mahachai Seafood Market", image: "/all-routes-assets/new-routes/MahachaiSeafoodMarketStroll.webp", alt: "Mahachai seafood market", detail: "≈ 1.5 hrs", price: "฿2,400" },
-  ];
   return (
     <section className="features-home-copy-section pricing-reference-body pt-6 md:pt-8 pb-12 md:pb-16">
       <div className="prb-content prb-area-content">
@@ -207,17 +197,17 @@ const Features = ({ compact = false, vehicleType = "car", showAllRoutesButton = 
               </div>
             </button>
             <button type="button" className="prb-area-card features-browse-moved-card">
-              <img src={showUtapaoCard ? "/all-routes-assets/new-routes/EnlightenedPavilionOverReflectiveWaters.webp" : "/pricing-reference/amphawa-home.webp"} alt={showUtapaoCard ? "Enlightened Pavilion over reflective waters" : "Bangkok to Amphawa Floating Market"} width="215" height="102" loading="lazy" />
+              <img src="/pricing-reference/amphawa-home.webp" alt="Bangkok to Amphawa Floating Market" width="215" height="102" loading="lazy" />
               <div className="prb-route-card-info features-browse-moved-route-info">
-                {showUtapaoCard ? <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Ancient City</span><span>(Muang Boran)</span></span></h3> : <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Amphawa</span><span>Floating Market</span></span></h3>}
-                <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />{showUtapaoCard ? "≈ 1.5 hrs" : "≈ 2 hrs"}</span><strong>{showUtapaoCard ? "฿2,800" : (typeof amphawaPrice === "number" ? `฿${amphawaPrice.toLocaleString("en-US")}` : amphawaPrice)}</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Amphawa</span><span>Floating Market</span></span></h3>
+                <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 2 hrs</span><strong>{typeof amphawaPrice === "number" ? `฿${amphawaPrice.toLocaleString("en-US")}` : amphawaPrice}</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
               </div>
             </button>
             <button type="button" className="prb-area-card features-browse-moved-card">
-              <img src={showUtapaoCard ? "/all-routes-assets/new-routes/KohKretRiversideTempleandFerry.webp" : "/pricing-reference/ayutthaya-home.webp"} alt={showUtapaoCard ? "Koh Kret riverside temple and ferry" : "Bangkok to Ayutthaya"} width="215" height="102" loading="lazy" />
+              <img src="/pricing-reference/ayutthaya-home.webp" alt="Bangkok to Ayutthaya" width="215" height="102" loading="lazy" />
               <div className="prb-route-card-info features-browse-moved-route-info">
-                <h3 className="prb-pattaya-heading">Bangkok <span>⇄</span> {showUtapaoCard ? "Koh Kret" : "Ayutthaya"}</h3>
-                <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 1.5 hrs</span><strong>{showUtapaoCard ? "฿2,400" : (typeof ayutthayaPrice === "number" ? `฿${ayutthayaPrice.toLocaleString("en-US")}` : ayutthayaPrice)}</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                <h3 className="prb-pattaya-heading">Bangkok <span>⇄</span> Ayutthaya</h3>
+                <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 1.5 hrs</span><strong>{typeof ayutthayaPrice === "number" ? `฿${ayutthayaPrice.toLocaleString("en-US")}` : ayutthayaPrice}</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
               </div>
             </button>
             <button type="button" className="prb-area-card features-browse-moved-card">
@@ -241,20 +231,6 @@ const Features = ({ compact = false, vehicleType = "car", showAllRoutesButton = 
                 <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 2 hrs</span><strong>{typeof maeklongDamnoenPrice === "number" ? `฿${maeklongDamnoenPrice.toLocaleString("en-US")}` : maeklongDamnoenPrice}</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
               </div>
             </button>
-            {showUtapaoCard && <button type="button" className="prb-area-card features-browse-moved-card features-browse-bottom-aligned-card">
-              <img src="/pricing-reference/U-TapaoInternationalAirportTerminal.webp" alt="Bangkok to U-Tapao Airport" width="215" height="102" loading="lazy" />
-              <div className="prb-route-card-info features-browse-moved-route-info">
-                <h3 className="prb-pattaya-heading">Bangkok <span>⇄</span> U-Tapao Airport</h3>
-                <div className="prb-route-card-bottom"><span className="prb-duration features-browse-airport-duration"><Clock3 size={14} />178 km</span><strong>฿3,000</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
-              </div>
-            </button>}
-            {showUtapaoCard && allRoutesCards.map((card, index) => <button key={card.title} type="button" className={`prb-area-card features-browse-moved-card features-browse-new-route-card features-browse-new-route-card-${index + 1}${card.title === "Bangkok ⇄ Wat Sothon Temple" || card.title === "Bangkok ⇄ Amphawa Floating Market" || card.title === "Bangkok ⇄ Mahachai Seafood Market" ? " features-browse-amphawa-card" : ""}`}>
-              <img src={card.image} alt={card.alt} width="215" height="102" loading="lazy" />
-              <div className="prb-route-card-info features-browse-moved-route-info">
-                {card.title === "Bangkok ⇄ Wat Sothon Temple" ? <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Wat Sothon</span><span>Temple</span></span></h3> : card.title === "Bangkok ⇄ Amphawa Floating Market" ? <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Amphawa</span><span>Floating Market</span></span></h3> : card.title === "Bangkok ⇄ Mahachai Seafood Market" ? <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Mahachai</span><span>Seafood Market</span></span></h3> : <h3 className="prb-pattaya-heading">{card.title}</h3>}
-                <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />{card.detail}</span><strong>{card.price}</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
-              </div>
-            </button>)}
           </div>
           {showAllRoutesButton && <div className="prb-all-routes"><button type="button" onClick={() => navigate("/all-routes")} className="prb-view-button prb-view-outline">View All Routes <ArrowRight size={21} /></button></div>}
         </section>

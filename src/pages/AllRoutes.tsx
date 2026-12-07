@@ -58,7 +58,6 @@ const AllRoutes = () => {
             sectionTitle="Browse by Area"
             sectionDescription="Select your pickup and drop-off areas to see the price."
             useAreaIcon
-            showUtapaoCard
           />
         </div>
         <About />

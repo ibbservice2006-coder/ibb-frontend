@@ -21,15 +21,7 @@
 }
 
 .all-routes-region-link:nth-child(n + 2) {
-  transform: translateY(250px);
-}
-
-.all-routes-region-link:nth-child(2) {
-  transform: translateY(160px);
-}
-
-.all-routes-region-link:nth-child(n + 3) {
-  transform: translateY(1150px);
+  transform: translateY(150px);
 }
 
 .all-routes-region-pin {
