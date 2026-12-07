@@ -6,8 +6,10 @@ const AllRoutesHero = () => (
     className="relative h-[210px] flex items-center justify-center overflow-hidden sm:h-[250px] lg:h-[300px]"
   >
     <img
-      src="/all-routes-assets/sunrise-mountain-road-white-suv.png"
+      src="/all-routes-assets/sunrise-mountain-road-white-suv.webp"
       alt="Suvarnabhumi Airport shuttle service"
+      fetchPriority="high"
+      decoding="async"
       className="absolute inset-0 h-full w-full object-cover object-[center_100%]"
     />
     <div className="all-routes-hero-copy absolute inset-y-0 left-[3%] z-10 flex max-w-[70%] -translate-y-[70px] flex-col justify-center text-left">

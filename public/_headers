@@ -2,6 +2,9 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Keep the unchanged hero cached while allowing a bounded revalidation window.
-/seo/ibb-hero-uniform-overlay-1.png
+# Keep hero images cached while allowing a bounded revalidation window.
+/seo/ibb-hero-uniform-overlay-1.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/all-routes-assets/sunrise-mountain-road-white-suv.webp
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800

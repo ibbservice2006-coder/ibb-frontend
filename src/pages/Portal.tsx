@@ -13,6 +13,32 @@ import { portalTranslations, type PortalTranslations } from "@/data/portalTransl
 
 const STORAGE_KEY = "ibb-language";
 
+const heroPreloadPromises = new Map<string, Promise<void>>();
+
+const preloadAndDecodeImage = (src: string): Promise<void> => {
+  const existing = heroPreloadPromises.get(src);
+  if (existing) return existing;
+
+  const promise = new Promise<void>((resolve) => {
+    const image = new Image();
+    image.decoding = "async";
+    image.fetchPriority = "high";
+
+    const finish = () => {
+      image.decode().catch(() => undefined).finally(resolve);
+    };
+
+    image.onload = finish;
+    image.onerror = () => resolve();
+    image.src = src;
+
+    if (image.complete && image.naturalWidth > 0) finish();
+  });
+
+  heroPreloadPromises.set(src, promise);
+  return promise;
+};
+
 const getInitialLang = (): string => {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
@@ -71,6 +97,11 @@ const Portal = () => {
       window.removeEventListener("portal-lang-change", onStorage);
     };
   }, [lang]);
+
+  useEffect(() => {
+    void preloadAndDecodeImage("/seo/ibb-hero-uniform-overlay-1.webp")
+      .then(() => preloadAndDecodeImage("/all-routes-assets/sunrise-mountain-road-white-suv.webp"));
+  }, []);
 
   // Build localized href for shuttle
   const shuttleHref = `/${lang}/shuttle`;

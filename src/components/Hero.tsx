@@ -25,8 +25,10 @@ const Hero = () => {
       className="relative h-[380px] flex items-center justify-center overflow-hidden sm:h-[460px] lg:h-[540px]"
     >
       <img
-        src="/seo/ibb-hero-uniform-overlay-1.png"
+        src="/seo/ibb-hero-uniform-overlay-1.webp"
         alt="Suvarnabhumi Airport shuttle service"
+        fetchPriority="high"
+        decoding="async"
         className="absolute inset-0 h-full w-full object-cover object-[center_100%]"
       />
 
