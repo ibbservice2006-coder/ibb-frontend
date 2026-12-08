@@ -196,8 +196,48 @@
 .all-routes-coverage-section .all-routes-bangkok-grid [data-all-routes-search-result] {
   position: relative;
   z-index: 32;
-  translate: var(--route-search-x, 0px) var(--route-search-y, 0px);
+  translate: var(--route-search-x, var(--route-central-x, 0px)) var(--route-search-y, var(--route-central-y, 0px));
   scale: var(--route-search-scale, 1);
+}
+
+/* Reuse the original route-card nodes under Central Region without changing
+   the source grid slots occupied by the remaining routes. */
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-central-card:nth-child(n) {
+  position: relative;
+  z-index: 30;
+  transform: scale(var(--route-central-scale-x, .8), var(--route-central-scale-y, .8)) !important;
+  transform-origin: top left;
+  translate: var(--route-search-x, var(--route-central-x, 0px)) var(--route-search-y, var(--route-central-y, 0px));
+  scale: var(--route-search-scale, 1);
+}
+
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-central-card:nth-child(n):hover,
+.all-routes-coverage-section .all-routes-bangkok-grid .features-browse-moved-card:hover {
+  border-color: #8ed9e0;
+  box-shadow:
+    0 0 0 1px rgba(142, 217, 224, 0.55),
+    0 0 12px rgba(97, 190, 201, 0.38);
+}
+
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-central-card:nth-child(n):hover .prb-card-arrow,
+.all-routes-coverage-section .all-routes-bangkok-grid .features-browse-moved-card:hover .prb-card-arrow {
+  border-color: #8ed9e0;
+}
+
+/* Bangkok gets one additional, softer outer ring while Central keeps the
+   shared two-layer hover treatment. */
+.all-routes-coverage-section .all-routes-bangkok-grid .features-browse-moved-card:nth-child(n):hover {
+  box-shadow:
+    0 0 0 2px rgba(142, 217, 224, 0.24),
+    0 0 0 1px rgba(142, 217, 224, 0.55),
+    0 0 12px rgba(97, 190, 201, 0.38);
+}
+
+.all-routes-coverage-section .features-browse-comparison-grid .features-browse-airport-card:nth-child(n):hover {
+  box-shadow:
+    0 0 0 2px rgba(142, 217, 224, 0.24),
+    0 0 0 1px rgba(142, 217, 224, 0.55),
+    0 0 12px rgba(97, 190, 201, 0.38);
 }
 
 .all-routes-coverage-section .all-routes-search-empty:not([hidden]) {

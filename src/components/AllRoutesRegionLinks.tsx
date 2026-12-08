@@ -24,12 +24,13 @@ const AllRoutesRegionLinks = ({ bangkokCards }: { bangkokCards: ReactNode }) => 
     const coverage = heading?.closest<HTMLElement>(".all-routes-coverage-section");
     if (!heading || !coverage) return;
 
-    let shift = 0;
-    const avoidCards = () => {
+      let shift = 0;
+      const avoidCards = () => {
       const { left, right, top, height } = heading.getBoundingClientRect();
       const desiredTop = top - shift;
       let nextTop = desiredTop;
       const blockers = [...coverage.querySelectorAll(".features-browse-moved-card")]
+        .filter((card) => !card.classList.contains("all-routes-central-card"))
         .map((card) => card.getBoundingClientRect())
         .filter((card) => card.right > left && card.left < right)
         .sort((a, b) => a.top - b.top);

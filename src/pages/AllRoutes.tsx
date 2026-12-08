@@ -19,6 +19,70 @@ const SEARCH_LIMIT = 4;
 const RESULT_GAP = 14;
 const searchWords = (text: string) => text.normalize("NFKC").toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
 
+const CENTRAL_CARD_NAMES = [
+  "Ancient City",
+  "Koh Kret",
+  "Wat Sothon",
+  "Phra Pathom",
+  "Mahachai",
+  "Ayutthaya",
+  "Maeklong Railway Market",
+  "Amphawa Floating Market",
+  "Khun Dan Dam",
+];
+
+function positionCentralCards(coverage: HTMLElement, grid: HTMLElement) {
+  const heading = coverage.querySelector<HTMLElement>(".all-routes-central-heading");
+  const bangkokCards = [...coverage.querySelectorAll<HTMLElement>(".all-routes-bangkok-grid .features-browse-moved-card")];
+  const cards = [...grid.querySelectorAll<HTMLElement>(":scope > .features-browse-moved-card")];
+  if (!heading || bangkokCards.length === 0 || cards.length === 0) return;
+
+  const centralCards = CENTRAL_CARD_NAMES.flatMap((name) => cards.filter((card) => card.querySelector("h3")?.innerText.replace(/\s+/g, " ").includes(name)));
+  if (centralCards.length === 0) return;
+
+  // Measure the original grid slots before replacing the cards' transforms.
+  centralCards.forEach((card) => {
+    card.classList.remove("all-routes-central-card");
+    card.style.removeProperty("--route-central-x");
+    card.style.removeProperty("--route-central-y");
+    card.style.removeProperty("--route-central-scale");
+    card.style.removeProperty("--route-central-scale-x");
+    card.style.removeProperty("--route-central-scale-y");
+  });
+  const baseRects = centralCards.map((card) => {
+    // Several legacy All Routes placements use transform: ... !important.
+    // Temporarily neutralize only that placement to measure the real grid slot.
+    card.style.setProperty("transform", "none", "important");
+    const rect = card.getBoundingClientRect();
+    card.style.removeProperty("transform");
+    return rect;
+  });
+  const referenceRects = bangkokCards.map((card) => card.getBoundingClientRect()).filter((rect) => rect.width > 0 && rect.height > 0);
+  if (referenceRects.length === 0) return;
+
+  const referenceWidth = referenceRects[0].width;
+  const referenceHeight = referenceRects[0].height;
+  const xPositions = [...new Set(referenceRects.map((rect) => Math.round(rect.left * 100) / 100))].sort((a, b) => a - b);
+  const columnGap = xPositions.length > 1 ? xPositions[1] - xPositions[0] - referenceWidth : 14;
+  const headingRect = heading.getBoundingClientRect();
+  const top = headingRect.bottom + 20;
+  const scale = referenceWidth / 300;
+
+  centralCards.forEach((card, index) => {
+    const column = index % xPositions.length;
+    const row = Math.floor(index / xPositions.length);
+    const targetLeft = xPositions[column] ?? xPositions[0];
+    const targetTop = top + row * (referenceHeight + 14);
+    const base = baseRects[index];
+    card.classList.add("all-routes-central-card");
+    card.style.setProperty("--route-central-x", `${targetLeft - base.left}px`);
+    card.style.setProperty("--route-central-y", `${targetTop - base.top}px`);
+    card.style.setProperty("--route-central-scale", String(base.width > 0 ? referenceWidth / base.width : scale));
+    card.style.setProperty("--route-central-scale-x", String(base.width > 0 ? referenceWidth / base.width : scale));
+    card.style.setProperty("--route-central-scale-y", String(base.height > 0 ? referenceHeight / base.height : scale));
+  });
+}
+
 const BANGKOK_ROUTES = [
   { title: "The Grand Palace", image: "GrandPalaceBangkok.webp", alt: "The Grand Palace in Bangkok" },
   { title: "Khlong Lat Mayom", secondLine: "Floating Market", image: "KhlongLatMayomFloatingMarket.webp", alt: "Boats and stalls at Khlong Lat Mayom Floating Market", duration: "≈ 1 hr" },
@@ -69,6 +133,7 @@ function attachRouteSearch(coverage: HTMLElement, status: HTMLParagraphElement, 
 
   const updateResults = () => {
     restoreLayout();
+    positionCentralCards(coverage, grid);
     const query = field.value.trim();
     const row = heading.getBoundingClientRect();
     const top = row.bottom + 16;
