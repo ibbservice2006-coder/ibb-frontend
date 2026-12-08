@@ -171,7 +171,7 @@ const Features = ({ compact = false, vehicleType = "car", showAllRoutesButton = 
           ))}
         </div>
           <div className="features-browse-comparison-grid" aria-label="Browse card comparison">
-            <button type="button" className="prb-area-card features-browse-moved-card">
+            <button type="button" className="prb-area-card features-browse-moved-card features-browse-airport-card">
               <img src="/pricing-reference/airport-card-218x100.png" alt="Bangkok to Suvarnabhumi and Don Mueang airports" width="215" height="102" loading="lazy" />
               <div className="prb-route-card-info features-browse-moved-route-info">
                 <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Suvarnabhumi (BKK)</span><span>Don Mueang (DMK)</span></span></h3>
@@ -241,7 +241,7 @@ const Features = ({ compact = false, vehicleType = "car", showAllRoutesButton = 
                 <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 2 hrs</span><strong>{typeof maeklongDamnoenPrice === "number" ? `฿${maeklongDamnoenPrice.toLocaleString("en-US")}` : maeklongDamnoenPrice}</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
               </div>
             </button>
-            {showUtapaoCard && <button type="button" className="prb-area-card features-browse-moved-card features-browse-bottom-aligned-card">
+            {showUtapaoCard && <button type="button" className="prb-area-card features-browse-moved-card features-browse-bottom-aligned-card features-browse-airport-card">
               <img src="/pricing-reference/U-TapaoInternationalAirportTerminal.webp" alt="Bangkok to U-Tapao Airport" width="215" height="102" loading="lazy" />
               <div className="prb-route-card-info features-browse-moved-route-info">
                 <h3 className="prb-pattaya-heading">Bangkok <span>⇄</span> U-Tapao Airport</h3>

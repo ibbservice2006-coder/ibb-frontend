@@ -2,6 +2,7 @@ import "./all-routes-region-links.css";
 
 const regions = [
   "Airport Transfer",
+  "Bangkok",
   "Central Region",
   "The North of Thailand",
   "The Northeast of Thailand",

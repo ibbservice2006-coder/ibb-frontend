@@ -51,19 +51,20 @@ const AllRoutes = () => {
             <VehicleControls vehicle={selectedVehicle} onVehicleChange={setSelectedVehicle} />
           </div>
         </section>
-        <AllRoutesRegionLinks />
-        <div className="all-routes-body-offset">
-          <FeaturesHomeCopy
-            showAllRoutesButton={false}
-            sectionTitle="Browse by Area"
-            sectionDescription="Select your pickup and drop-off areas to see the price."
-            useAreaIcon
-            showUtapaoCard
-          />
-        </div>
+        <section className="all-routes-coverage-section" aria-label="Route coverage">
+          <AllRoutesRegionLinks />
+          <div className="all-routes-body-offset">
+            <FeaturesHomeCopy
+              showAllRoutesButton={false}
+              sectionTitle="Browse by Area"
+              sectionDescription="Select your pickup and drop-off areas to see the price."
+              useAreaIcon
+              showUtapaoCard
+            />
+          </div>
+        </section>
         <About />
         <Services />
-        <ImpressiveService />
         <Features />
         <Pricing selectedVehicle={selectedVehicle} onVehicleChange={setSelectedVehicle}>
           <ImpressiveService titleOverride="Recommended Passenger & Luggage Capacity" descriptionOverride="Capacity shown is a recommendation, not a restriction or guarantee. Actual comfort and luggage capacity may vary depending on passenger size, age, seating arrangement, and luggage size." />

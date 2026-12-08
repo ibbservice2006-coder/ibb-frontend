@@ -204,6 +204,10 @@ export default defineConfig(() => ({
     host: "::",
     port: 8080,
     allowedHosts: true,
+    hmr: {
+      protocol: "wss",
+      clientPort: 443,
+    },
   },
   plugins: [
     seoPrebuildPlugin(),
