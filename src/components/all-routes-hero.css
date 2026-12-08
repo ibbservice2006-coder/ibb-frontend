@@ -224,6 +224,28 @@
   border-color: #8ed9e0;
 }
 
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-central-card.features-browse-new-route-card-5 .prb-duration,
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-central-card.features-browse-new-route-card-5 .prb-route-card-bottom > strong,
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-central-card.features-browse-new-route-card-5 .prb-card-arrow {
+  transform: none !important;
+}
+
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-central-card.features-browse-new-route-card-5 .prb-route-card-bottom {
+  transform: translateY(-10px) !important;
+}
+
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-central-card.features-browse-new-route-card-5 .prb-duration {
+  transform: translateY(3.3125px) !important;
+}
+
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-central-card.features-browse-new-route-card-5 .prb-route-card-bottom > strong {
+  transform: translateY(1.3125px) !important;
+}
+
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-central-card.features-browse-new-route-card-5 .prb-card-arrow {
+  transform: translateY(-1px) !important;
+}
+
 /* Bangkok gets one additional, softer outer ring while Central keeps the
    shared two-layer hover treatment. */
 .all-routes-coverage-section .all-routes-bangkok-grid .features-browse-moved-card:nth-child(n):hover {
@@ -440,8 +462,24 @@
   justify-self: start;
 }
 
+.all-routes-coverage-section .all-routes-bangkok-grid .all-routes-bangkok-wide-heading > .prb-airport-origin:first-child {
+  transform: translateY(5.35px);
+}
+
+.all-routes-coverage-section .all-routes-bangkok-grid .all-routes-bangkok-wide-heading > .all-routes-bangkok-direction {
+  transform: translateY(5.35px);
+}
+
 .all-routes-coverage-section .features-browse-comparison-grid.all-routes-bangkok-grid .all-routes-bangkok-wide-heading .prb-airport-destinations {
   display: contents;
+}
+
+.all-routes-coverage-section .all-routes-bangkok-grid .all-routes-bangkok-wide-heading .prb-airport-destinations > span {
+  transform: translateX(-35.40625px);
+}
+
+.all-routes-coverage-section .all-routes-bangkok-grid .all-routes-bangkok-wide-heading .prb-airport-destinations > span:last-child {
+  transform: translate(-35.40625px, 7.9375px);
 }
 
 .all-routes-coverage-section .all-routes-bangkok-grid .all-routes-bangkok-wide-heading .prb-airport-destinations > span {

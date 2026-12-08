@@ -29,6 +29,7 @@ const CENTRAL_CARD_NAMES = [
   "Maeklong Railway Market",
   "Amphawa Floating Market",
   "Khun Dan Dam",
+  "Suan Phueng",
 ];
 
 function positionCentralCards(coverage: HTMLElement, grid: HTMLElement) {
