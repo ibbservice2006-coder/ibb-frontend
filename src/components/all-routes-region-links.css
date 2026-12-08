@@ -9,7 +9,8 @@
   color: #0e3b30;
 }
 
-.all-routes-region-link {
+.all-routes-region-link,
+.all-routes-central-heading {
   display: flex;
   align-items: center;
   gap: 16px;
