@@ -9,7 +9,35 @@
 .all-routes-body-offset .features-home-copy-section .prb-section-heading {
   position: relative;
   z-index: 25;
-  transform: translateY(-785px);
+  transform: translateY(-855px);
+}
+
+.all-routes-body-offset .prb-section-heading .prb-area-search {
+  position: relative;
+  width: calc(254px * 0.8);
+}
+
+.all-routes-body-offset .prb-section-heading .prb-area-search > input {
+  min-height: 23px;
+}
+
+.all-routes-body-offset .prb-section-heading .prb-area-search > svg {
+  position: absolute;
+  inset-inline-start: calc(100% + 7px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+@media (width > 760px) {
+  .all-routes-body-offset .prb-section-heading .prb-area-search {
+    right: 29px;
+  }
+}
+
+@media (max-width: 760px) {
+  .all-routes-body-offset .prb-section-heading .prb-area-search {
+    width: calc((100% - 29px) * 0.8);
+  }
 }
 
 .all-routes-body-offset .prb-area-heading-icon {
@@ -156,27 +184,43 @@
    region labels and route-card group below them. */
 .all-routes-region-links {
   position: relative;
-  top: 1100px;
+  top: calc(1100px + var(--route-search-space, 0px));
 }
 
 .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid {
   position: relative;
-  top: 1100px;
+  top: calc(1100px + var(--route-search-space, 0px));
+}
+
+.all-routes-body-offset .features-browse-comparison-grid > [data-all-routes-search-result] {
+  position: relative;
+  z-index: 32;
+  translate: var(--route-search-x, 0px) var(--route-search-y, 0px);
+  scale: var(--route-search-scale, 1);
+}
+
+.all-routes-coverage-section .all-routes-search-status:not(.sr-only) {
+  position: absolute;
+  z-index: 25;
+  color: #445a50;
 }
 
 .all-routes-coverage-section {
+  --route-coverage-shift: -5px;
   position: relative;
   isolation: isolate;
+  padding-bottom: var(--route-search-space, 0px);
 }
 
 .all-routes-coverage-section::before {
   content: "";
   position: absolute;
   z-index: -1;
-  top: 200px;
+  top: calc(200px + var(--route-search-space, 0px));
   right: 0;
-  bottom: 50%;
+  bottom: calc(50% - var(--route-search-space, 0px) * 0.5);
   left: 0;
+  transform: translateY(calc(-20px + var(--route-coverage-shift)));
   background:
     radial-gradient(ellipse 76% 150% at 0% 0%, rgba(2, 17, 14, 0.48) 0%, rgba(2, 17, 14, 0.16) 52%, transparent 88%),
     radial-gradient(ellipse 76% 150% at 100% 100%, rgba(2, 17, 14, 0.48) 0%, rgba(2, 17, 14, 0.16) 52%, transparent 88%),
@@ -196,19 +240,34 @@
   color: #ffffff;
 }
 
-/* The Airport Transfer heading and its two cards remain at the original
-   position while the Central Region group below it moves as one block. */
-.all-routes-coverage-section .all-routes-region-link:first-child {
+/* Move Airport Transfer and Bangkok with the green panel, not the regions below it. */
+.all-routes-coverage-section .all-routes-region-link:nth-child(-n + 2) {
   position: relative;
-  top: -900px;
-}
-
-.all-routes-coverage-section .all-routes-region-link:nth-child(2) {
-  position: relative;
-  top: -900px;
+  top: calc(-900px + var(--route-coverage-shift));
 }
 
 .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-airport-card {
   position: relative;
-  top: -900px !important;
+  top: calc(-900px + var(--route-coverage-shift) + var(--airport-card-gap-offset, 0px)) !important;
+}
+
+@media (min-width: 1280px) {
+  .luxury-preview:has(> main > .all-routes-coverage-section) {
+    container-type: inline-size;
+  }
+
+  .all-routes-coverage-section {
+    /* Leave 20px below the visible pin, excluding its 2.875px transparent padding. */
+    --airport-card-gap-offset: -57.46875px;
+  }
+
+  .all-routes-coverage-section .all-routes-region-link:nth-child(2) {
+    /* Leave 20px from the airport cards to the visible Bangkok pin. */
+    top: calc(-900px + var(--route-coverage-shift) + 14.34375px);
+  }
+
+  .all-routes-body-offset .features-browse-comparison-grid > .features-browse-airport-card {
+    /* Offset the centered 1200px grid container and the first card's 144.5px inset. */
+    left: calc(46px - 144.5px - (100cqw - 1200px) / 2);
+  }
 }
