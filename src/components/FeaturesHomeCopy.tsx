@@ -245,7 +245,7 @@ const Features = ({ compact = false, vehicleType = "car", showAllRoutesButton = 
               <img src="/pricing-reference/U-TapaoInternationalAirportTerminal.webp" alt="Bangkok to U-Tapao Airport" width="215" height="102" loading="lazy" />
               <div className="prb-route-card-info features-browse-moved-route-info">
                 <h3 className="prb-pattaya-heading">Bangkok <span>⇄</span> U-Tapao Airport</h3>
-                <div className="prb-route-card-bottom"><span className="prb-duration features-browse-airport-duration"><Clock3 size={14} />178 km</span><strong>฿3,000</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                <div className="prb-route-card-bottom"><span className="prb-duration features-browse-airport-duration"><Clock3 size={14} />≈ 2.5 hrs</span><strong>฿3,000</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
               </div>
             </button>}
             {showUtapaoCard && allRoutesCards.map((card, index) => <button key={card.title} type="button" className={`prb-area-card features-browse-moved-card features-browse-new-route-card features-browse-new-route-card-${index + 1}${card.title === "Bangkok ⇄ Wat Sothon Temple" || card.title === "Bangkok ⇄ Amphawa Floating Market" || card.title === "Bangkok ⇄ Mahachai Seafood Market" ? " features-browse-amphawa-card" : ""}`}>

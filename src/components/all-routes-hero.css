@@ -192,11 +192,43 @@
   top: calc(1100px + var(--route-search-space, 0px));
 }
 
-.all-routes-body-offset .features-browse-comparison-grid > [data-all-routes-search-result] {
+.all-routes-body-offset .features-browse-comparison-grid > [data-all-routes-search-result],
+.all-routes-coverage-section .all-routes-bangkok-grid [data-all-routes-search-result] {
   position: relative;
   z-index: 32;
   translate: var(--route-search-x, 0px) var(--route-search-y, 0px);
   scale: var(--route-search-scale, 1);
+}
+
+.all-routes-coverage-section .all-routes-search-empty:not([hidden]) {
+  position: absolute;
+  z-index: 24;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  box-sizing: border-box;
+  height: 160px;
+  padding: 12px 16px;
+  gap: 8px;
+  border-radius: 12px;
+  background: #f2f6f2;
+  color: #0e3b30;
+  text-align: center;
+}
+
+.all-routes-coverage-section .all-routes-search-empty svg {
+  color: #71827a;
+}
+
+.all-routes-coverage-section .all-routes-search-empty p {
+  margin: 0;
+  color: #445a50;
+}
+
+@media (max-width: 760px) {
+  .all-routes-coverage-section .all-routes-search-empty:not([hidden]) {
+    height: 120px;
+  }
 }
 
 .all-routes-coverage-section .all-routes-search-status:not(.sr-only) {
@@ -251,6 +283,139 @@
   top: calc(-900px + var(--route-coverage-shift) + var(--airport-card-gap-offset, 0px)) !important;
 }
 
+.all-routes-coverage-section .all-routes-bangkok-placement {
+  --bangkok-card-scale: .8;
+  --bangkok-card-width: calc(300px * var(--bangkok-card-scale));
+  --bangkok-card-height: calc(200px * var(--bangkok-card-scale));
+  --bangkok-grid-gutter: 24px;
+  --bangkok-region-inset: clamp(54px, calc(8vw + 30px), 140px);
+  position: absolute;
+  /* Narrow layouts keep the original airport cards, which extend below the label. */
+  top: calc(100% + 128px);
+  left: calc(var(--bangkok-grid-gutter) - var(--bangkok-region-inset));
+  width: calc(100vw - var(--bangkok-grid-gutter) * 2 - 15px);
+  white-space: normal;
+}
+
+.all-routes-coverage-section .features-home-copy-section .features-browse-comparison-grid.all-routes-bangkok-grid {
+  position: static;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--bangkok-card-width));
+  gap: 14px;
+  margin: 0;
+}
+
+.all-routes-bangkok-grid .all-routes-bangkok-slot {
+  width: var(--bangkok-card-width);
+  height: var(--bangkok-card-height);
+}
+
+/* Preserve the standard card at 300 × 200 with its existing desktop scale. */
+.all-routes-coverage-section .features-home-copy-section .features-browse-comparison-grid.all-routes-bangkok-grid .features-browse-moved-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: 100px 100px;
+  grid-template-columns: minmax(0, 1fr);
+  width: 300px;
+  max-width: none;
+  height: 200px;
+  min-height: 200px;
+  margin: 0;
+  justify-self: start;
+  transform: scale(var(--bangkok-card-scale));
+  transform-origin: top left;
+}
+
+.all-routes-coverage-section .all-routes-bangkok-grid .features-browse-moved-card > img {
+  height: 100px;
+  aspect-ratio: auto;
+}
+
+.all-routes-coverage-section .all-routes-bangkok-grid .prb-route-card-bottom {
+  position: absolute;
+  inset: auto 13px 1.625px;
+  flex-wrap: nowrap;
+  gap: 9px;
+}
+
+.all-routes-coverage-section .all-routes-bangkok-grid .prb-route-card-bottom .prb-duration {
+  width: auto;
+  align-self: center;
+}
+
+.all-routes-coverage-section .features-browse-comparison-grid.all-routes-bangkok-grid .features-browse-moved-route-info .prb-route-card-bottom > strong {
+  margin-left: auto;
+  transform: none;
+}
+
+.all-routes-coverage-section .features-browse-comparison-grid.all-routes-bangkok-grid .features-browse-moved-route-info .prb-card-arrow {
+  margin-left: 0;
+  transform: none;
+}
+
+.all-routes-coverage-section .features-browse-comparison-grid.all-routes-bangkok-grid .prb-airport-heading.all-routes-bangkok-wide-heading {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  grid-template-rows: repeat(3, 17px);
+  align-items: center;
+  gap: 0 4px;
+  transform: translateY(-5px);
+}
+
+.all-routes-coverage-section .all-routes-bangkok-grid .all-routes-bangkok-wide-heading > .prb-airport-origin:first-child {
+  grid-area: 2 / 1;
+}
+
+.all-routes-coverage-section .all-routes-bangkok-grid .all-routes-bangkok-wide-heading > .all-routes-bangkok-direction {
+  grid-area: 2 / 2;
+  justify-self: start;
+}
+
+.all-routes-coverage-section .features-browse-comparison-grid.all-routes-bangkok-grid .all-routes-bangkok-wide-heading .prb-airport-destinations {
+  display: contents;
+}
+
+.all-routes-coverage-section .all-routes-bangkok-grid .all-routes-bangkok-wide-heading .prb-airport-destinations > span {
+  font-size: 15px;
+}
+
+.all-routes-coverage-section .all-routes-bangkok-grid .all-routes-bangkok-wide-heading .prb-airport-destinations > :first-child {
+  grid-area: 1 / 2;
+}
+
+.all-routes-coverage-section .all-routes-bangkok-grid .all-routes-bangkok-wide-heading .prb-airport-destinations > :last-child {
+  grid-area: 3 / 2;
+}
+
+@media (min-width: 561px) and (max-width: 680px) {
+  .all-routes-coverage-section .all-routes-bangkok-placement {
+    --bangkok-card-scale: .52;
+  }
+}
+
+@media (min-width: 681px) and (max-width: 880px) {
+  .all-routes-coverage-section .all-routes-bangkok-placement {
+    --bangkok-card-scale: .64;
+  }
+}
+
+@media (max-width: 560px) {
+  .all-routes-coverage-section .all-routes-bangkok-placement {
+    --bangkok-card-scale: .56;
+    --bangkok-region-inset: 24px;
+    --bangkok-grid-gutter: max(8px, calc((100vw - 350px) / 2));
+    width: 350px;
+  }
+}
+
+@media (max-width: 380px) {
+  .all-routes-coverage-section .all-routes-bangkok-placement {
+    --bangkok-card-scale: .46;
+    --bangkok-grid-gutter: max(8px, calc((100vw - 290px) / 2));
+    width: 290px;
+  }
+}
+
 @media (min-width: 1280px) {
   .luxury-preview:has(> main > .all-routes-coverage-section) {
     container-type: inline-size;
@@ -264,6 +429,14 @@
   .all-routes-coverage-section .all-routes-region-link:nth-child(2) {
     /* Leave 20px from the airport cards to the visible Bangkok pin. */
     top: calc(-900px + var(--route-coverage-shift) + 14.34375px);
+  }
+
+  .all-routes-coverage-section .all-routes-bangkok-placement {
+    /* Align with the first airport card when there is room for both side gutters. */
+    --bangkok-grid-gutter: clamp(0px, (100cqw - 1256px) / 2, 46px);
+    /* The visible pin ends 3.875px above the heading box bottom. */
+    top: calc(100% + 16.125px);
+    width: 1256px;
   }
 
   .all-routes-body-offset .features-browse-comparison-grid > .features-browse-airport-card {

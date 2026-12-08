@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import "./all-routes-region-links.css";
 
 const regions = [
@@ -13,12 +14,13 @@ const regions = [
 
 const RegionPin = () => <img className="all-routes-region-pin" src="/all-routes-assets/location1-gold.png" alt="" aria-hidden="true" />;
 
-const AllRoutesRegionLinks = () => (
+const AllRoutesRegionLinks = ({ bangkokCards }: { bangkokCards: ReactNode }) => (
   <section className="all-routes-region-links" aria-label="Route regions">
     {regions.map((region) => (
       <div className="all-routes-region-link" key={region}>
         <RegionPin />
-        <span>{region}</span>
+        <span id={region === "Bangkok" ? "all-routes-bangkok-heading" : undefined}>{region}</span>
+        {region === "Bangkok" && bangkokCards}
       </div>
     ))}
   </section>

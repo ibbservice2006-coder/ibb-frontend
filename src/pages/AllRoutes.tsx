@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
+import { ChevronRight, Clock3, MapPin } from "lucide-react";
 import Header from "@/components/Header";
 import PublicNavigation from "@/components/PublicNavigation";
 import AllRoutesHero from "@/components/AllRoutesHero";
@@ -18,7 +19,20 @@ const SEARCH_LIMIT = 4;
 const RESULT_GAP = 14;
 const searchWords = (text: string) => text.normalize("NFKC").toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
 
-function attachRouteSearch(coverage: HTMLElement, status: HTMLParagraphElement) {
+const BANGKOK_ROUTES = [
+  { title: "The Grand Palace", image: "GrandPalaceBangkok.webp", alt: "The Grand Palace in Bangkok" },
+  { title: "Khlong Lat Mayom", secondLine: "Floating Market", image: "KhlongLatMayomFloatingMarket.webp", alt: "Boats and stalls at Khlong Lat Mayom Floating Market", duration: "≈ 1 hr" },
+  { title: "Yaowarat", secondLine: "Chinatown", image: "YaowaratChinatownNightMarket.webp", alt: "Yaowarat Chinatown night market in Bangkok" },
+  { title: "Asiatique", image: "AsiatiqueNightlifebytheChaoPhrayaRiver.webp", alt: "Asiatique The Riverfront at night in Bangkok" },
+  { title: "Chocolate Ville", image: "TwilightChocolateVilleWaterfrontVillage.webp", alt: "Chocolate Ville waterfront village in Bangkok" },
+  { title: "Siam Paragon", image: "SiamParagonatTwilight.png", alt: "Siam Paragon at twilight in Bangkok" },
+  { title: "Erawan Shrine", image: "BangkoksGlowingErawanShrineatDusk.webp", alt: "Erawan Shrine in Bangkok at dusk" },
+  { title: "ICONSIAM", image: "ICONSIAMNightsontheChaoPhraya.webp", alt: "ICONSIAM at night on the Chao Phraya River" },
+  { title: "Safari World", image: "SafariParkGiraffesZebrasandRhinos.webp", alt: "Safari World wildlife park near Bangkok" },
+  { title: "Chao Phraya Dinner Cruise", secondLine: "(River City)", wideHeading: true, image: "RiverCityBangkokatNight.webp", alt: "River City Bangkok pier for dinner cruises" },
+];
+
+function attachRouteSearch(coverage: HTMLElement, status: HTMLParagraphElement, emptyState: HTMLDivElement) {
   const heading = coverage.querySelector<HTMLElement>(".all-routes-body-offset .prb-section-heading");
   const field = heading?.querySelector<HTMLInputElement>(".prb-area-search input");
   const description = heading?.querySelector<HTMLElement>(".prb-heading-group p");
@@ -26,7 +40,10 @@ function attachRouteSearch(coverage: HTMLElement, status: HTMLParagraphElement) 
   const grid = coverage.querySelector<HTMLElement>(".all-routes-body-offset .features-browse-comparison-grid");
   if (!heading || !field || !description || !firstRegion || !grid) return;
 
-  const cards = Array.from(grid.querySelectorAll<HTMLButtonElement>(":scope > .features-browse-moved-card"));
+  const cards = [
+    ...grid.querySelectorAll<HTMLButtonElement>(":scope > .features-browse-moved-card"),
+    ...coverage.querySelectorAll<HTMLButtonElement>(".all-routes-bangkok-grid .features-browse-moved-card"),
+  ];
   const originalLabel = field.getAttribute("aria-label");
   const originalReadOnly = field.readOnly;
   field.readOnly = false;
@@ -53,7 +70,14 @@ function attachRouteSearch(coverage: HTMLElement, status: HTMLParagraphElement) 
   const updateResults = () => {
     restoreLayout();
     const query = field.value.trim();
+    const row = heading.getBoundingClientRect();
+    const top = row.bottom + 16;
+    emptyState.hidden = Boolean(query);
     if (!query) {
+      const section = coverage.getBoundingClientRect();
+      emptyState.style.left = `${row.left - section.left}px`;
+      emptyState.style.top = `${top - section.top}px`;
+      emptyState.style.width = `${row.width}px`;
       setStatus("");
       return;
     }
@@ -65,14 +89,12 @@ function attachRouteSearch(coverage: HTMLElement, status: HTMLParagraphElement) 
     });
     shown = matching.slice(0, SEARCH_LIMIT);
 
-    const row = heading.getBoundingClientRect();
     const left = row.width >= 700 ? description.getBoundingClientRect().left : row.left;
-    const top = row.bottom + 16;
     if (shown.length === 0) {
       const section = coverage.getBoundingClientRect();
       status.style.left = `${left - section.left}px`;
       status.style.top = `${top - section.top}px`;
-      setStatus("No matching routes found.", true);
+      setStatus("No matching routes found. Try another area.", true);
       return;
     }
 
@@ -117,21 +139,20 @@ function attachRouteSearch(coverage: HTMLElement, status: HTMLParagraphElement) 
     field.value = "";
     updateResults();
   };
-  const handleResize = () => { if (shown.length || field.value.trim()) updateResults(); };
-  const observer = new ResizeObserver(handleResize);
+  const observer = new ResizeObserver(updateResults);
   observer.observe(heading);
   observer.observe(grid);
   cards.forEach((card) => observer.observe(card));
   field.addEventListener("input", updateResults);
   field.addEventListener("keydown", handleEscape);
-  window.addEventListener("resize", handleResize);
+  window.addEventListener("resize", updateResults);
   updateResults();
 
   return () => {
     observer.disconnect();
     field.removeEventListener("input", updateResults);
     field.removeEventListener("keydown", handleEscape);
-    window.removeEventListener("resize", handleResize);
+    window.removeEventListener("resize", updateResults);
     field.readOnly = originalReadOnly;
     if (originalLabel === null) field.removeAttribute("aria-label");
     else field.setAttribute("aria-label", originalLabel);
@@ -144,10 +165,11 @@ const AllRoutes = () => {
   const [selectedVehicle, setSelectedVehicle] = useState<VehicleType>("car");
   const coverageRef = useRef<HTMLElement>(null);
   const searchStatusRef = useRef<HTMLParagraphElement>(null);
+  const searchEmptyRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
-    if (coverageRef.current && searchStatusRef.current) {
-      return attachRouteSearch(coverageRef.current, searchStatusRef.current);
+    if (coverageRef.current && searchStatusRef.current && searchEmptyRef.current) {
+      return attachRouteSearch(coverageRef.current, searchStatusRef.current, searchEmptyRef.current);
     }
   }, []);
 
@@ -185,7 +207,31 @@ const AllRoutes = () => {
           </div>
         </section>
         <section ref={coverageRef} className="all-routes-coverage-section" aria-label="Route coverage">
-          <AllRoutesRegionLinks />
+          <AllRoutesRegionLinks bangkokCards={
+            <section className="all-routes-bangkok-placement features-home-copy-section pricing-reference-body" aria-labelledby="all-routes-bangkok-heading">
+              <div className="features-browse-comparison-grid all-routes-bangkok-grid">
+                {BANGKOK_ROUTES.map((card) => (
+                  <div key={card.title} className="all-routes-bangkok-slot">
+                    <button type="button" className="prb-area-card features-browse-moved-card">
+                      <img src={`/all-routes-assets/new-routes/${card.image}`} alt={card.alt} width="215" height="102" loading="lazy" />
+                      <div className="prb-route-card-info features-browse-moved-route-info">
+                        {card.secondLine ? (
+                          <h3 className={card.wideHeading ? "prb-airport-heading all-routes-bangkok-wide-heading" : "prb-airport-heading"}>
+                            <span className="prb-airport-origin">{card.wideHeading ? "Bangkok" : "Bangkok ⇄"}</span>
+                            {card.wideHeading && <span className="prb-airport-origin all-routes-bangkok-direction">⇄</span>}
+                            <span className="prb-airport-destinations"><span>{card.title}</span><span>{card.secondLine}</span></span>
+                          </h3>
+                        ) : (
+                          <h3 className="prb-pattaya-heading">Bangkok <span>⇄</span> {card.title}</h3>
+                        )}
+                        <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />{card.duration ?? "≈ 0.5 hr"}</span><strong>฿1,200</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                      </div>
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </section>
+          } />
           <div className="all-routes-body-offset">
             <FeaturesHomeCopy
               showAllRoutesButton={false}
@@ -194,6 +240,11 @@ const AllRoutes = () => {
               useAreaIcon
               showUtapaoCard
             />
+          </div>
+          <div ref={searchEmptyRef} className="all-routes-search-empty" hidden>
+            <MapPin size={28} aria-hidden="true" />
+            <strong>Find your destination</strong>
+            <p className="text-sm">Search an area to explore routes and prices.</p>
           </div>
           <p ref={searchStatusRef} className="all-routes-search-status sr-only" role="status" />
         </section>
