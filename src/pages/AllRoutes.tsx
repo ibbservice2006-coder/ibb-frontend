@@ -73,7 +73,7 @@ function positionCentralCards(coverage: HTMLElement, grid: HTMLElement) {
     const column = index % xPositions.length;
     const row = Math.floor(index / xPositions.length);
     const targetLeft = xPositions[column] ?? xPositions[0];
-    const targetTop = top - 5 + row * (referenceHeight + 14);
+    const targetTop = top - 1 + row * (referenceHeight + 14);
     const base = baseRects[index];
     card.classList.add("all-routes-central-card");
     card.style.setProperty("--route-central-x", `${targetLeft - base.left}px`);
@@ -88,10 +88,10 @@ function positionCentralCards(coverage: HTMLElement, grid: HTMLElement) {
     const coverageRect = coverage.getBoundingClientRect();
     const ayutthayaRect = ayutthayaCard.getBoundingClientRect();
     const originalPanelHeight = getComputedStyle(coverage, "::before").height;
-    coverage.style.setProperty("--route-ayutthaya-panel-top", `${ayutthayaRect.bottom - coverageRect.top + 30}px`);
+    coverage.style.setProperty("--route-ayutthaya-panel-top", `${ayutthayaRect.bottom - coverageRect.top + 20}px`);
     coverage.style.setProperty("--route-ayutthaya-panel-height", originalPanelHeight);
     coverage.style.setProperty("--route-ayutthaya-panel-display", "block");
-    coverage.style.setProperty("--route-north-heading-top", `${ayutthayaRect.bottom - coverageRect.top + 52}px`);
+    coverage.style.setProperty("--route-north-heading-top", `${ayutthayaRect.bottom - coverageRect.top + 39}px`);
     coverage.style.setProperty("--route-north-heading-left", `${heading.getBoundingClientRect().left - coverageRect.left}px`);
   }
 }
