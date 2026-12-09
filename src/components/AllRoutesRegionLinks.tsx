@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, type ReactNode } from "react";
 import "./all-routes-region-links.css";
 
 const CENTRAL_REGION = "Central Region";
+const NORTH_REGION = "The North of Thailand";
 
 const regions = [
   "Airport Transfer",
@@ -66,6 +67,8 @@ const AllRoutesRegionLinks = ({ bangkokCards }: { bangkokCards: ReactNode }) => 
       <section className="all-routes-region-links" aria-label="Route regions">
         {regions.map((region) => region === CENTRAL_REGION ? (
           <div className="all-routes-central-slot" key={region} aria-hidden="true" />
+        ) : region === NORTH_REGION ? (
+          <div className="all-routes-north-slot" key={region} aria-hidden="true" />
         ) : (
           <div className="all-routes-region-link" key={region}>
             <RegionPin />
@@ -77,6 +80,10 @@ const AllRoutesRegionLinks = ({ bangkokCards }: { bangkokCards: ReactNode }) => 
       <div ref={centralRef} className="all-routes-central-heading">
         <RegionPin />
         <span>{CENTRAL_REGION}</span>
+      </div>
+      <div className="all-routes-north-heading">
+        <RegionPin />
+        <span>{NORTH_REGION}</span>
       </div>
     </>
   );
