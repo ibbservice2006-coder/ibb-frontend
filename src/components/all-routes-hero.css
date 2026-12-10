@@ -574,6 +574,9 @@
   .all-routes-coverage-section {
     /* Leave 20px below the visible pin, excluding its 2.875px transparent padding. */
     --airport-card-gap-offset: -55.59375px;
+    /* Align the rendered panel edge to the 20px spacing grid at this desktop viewport. */
+    --route-coverage-bottom-trim: 179.046875px;
+    --route-central-clearance: 0.046875px;
   }
 
   .all-routes-coverage-section .all-routes-region-link:nth-child(2) {
