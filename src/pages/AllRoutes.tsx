@@ -72,7 +72,7 @@ function positionCentralCards(coverage: HTMLElement, grid: HTMLElement) {
   centralCards.forEach((card, index) => {
     const column = index % xPositions.length;
     const row = Math.floor(index / xPositions.length);
-    const targetLeft = xPositions[column] ?? xPositions[0];
+    const targetLeft = (xPositions[column] ?? xPositions[0]) + 6;
     const targetTop = top - 1 + row * (referenceHeight + 14);
     const base = baseRects[index];
     card.classList.add("all-routes-central-card");
@@ -93,6 +93,15 @@ function positionCentralCards(coverage: HTMLElement, grid: HTMLElement) {
     coverage.style.setProperty("--route-ayutthaya-panel-display", "block");
     coverage.style.setProperty("--route-north-heading-top", `${ayutthayaRect.bottom - coverageRect.top + 39}px`);
     coverage.style.setProperty("--route-north-heading-left", `${heading.getBoundingClientRect().left - coverageRect.left}px`);
+
+    const northCardPlacement = coverage.querySelector<HTMLElement>(".all-routes-north-card-placement");
+    const northCard = northCardPlacement?.querySelector<HTMLElement>(".all-routes-north-route-card");
+    if (northCardPlacement && northCard) {
+      const currentLeft = Number.parseFloat(getComputedStyle(northCardPlacement).left) || 0;
+      const targetLeft = xPositions[0] ?? 0;
+      const correction = targetLeft - northCard.getBoundingClientRect().left;
+      northCardPlacement.style.left = `${currentLeft + correction}px`;
+    }
   }
 }
 
