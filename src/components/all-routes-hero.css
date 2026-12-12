@@ -176,6 +176,15 @@
   transform: translateY(18.69px) !important;
 }
 
+.all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card:nth-child(2),
+.all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card:nth-child(3),
+.all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card:nth-child(4),
+.all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card:nth-child(5),
+.all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card:nth-child(8),
+.all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card:nth-child(9) {
+  translate: 0 900px !important;
+}
+
 .all-routes-body-offset .features-browse-amphawa-card .prb-duration {
   transform: translateY(-7px);
 }
@@ -336,7 +345,7 @@
   z-index: -1;
   top: calc(var(--route-ayutthaya-panel-top, 0px) - var(--route-coverage-panel-shift));
   right: 0;
-  height: var(--route-ayutthaya-panel-height, 0px);
+  height: calc(var(--route-ayutthaya-panel-height, 0px) + 102px);
   left: 0;
   transform: translateY(var(--route-coverage-panel-shift));
   background:

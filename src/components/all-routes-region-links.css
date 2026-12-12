@@ -162,6 +162,30 @@
   top: 348px !important;
 }
 
+.all-routes-north-card-placement .all-routes-north-route-card-sixteenth {
+  position: absolute !important;
+  left: 0 !important;
+  top: 522px !important;
+}
+
+.all-routes-north-card-placement .all-routes-north-route-card-seventeenth {
+  position: absolute !important;
+  left: 254px !important;
+  top: 522px !important;
+}
+
+.all-routes-north-card-placement .all-routes-north-route-card-eighteenth {
+  position: absolute !important;
+  left: 508px !important;
+  top: 522px !important;
+}
+
+.all-routes-north-card-placement .all-routes-north-route-card-nineteenth {
+  position: absolute !important;
+  left: 762px !important;
+  top: 522px !important;
+}
+
 .all-routes-north-card-placement .all-routes-north-route-card .prb-duration {
   transform: translateY(-6.75px) !important;
 }

@@ -193,6 +193,34 @@ const AllRoutesRegionLinks = ({ bangkokCards }: { bangkokCards: ReactNode }) => 
                   <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 9 hrs</span><strong>฿12,500</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
                 </div>
               </button>
+              <button type="button" className="prb-area-card features-browse-moved-card all-routes-north-route-card all-routes-north-route-card-sixteenth" aria-label="Bangkok to Sukhothai Historical Park">
+                <img src="/all-routes-assets/new-routes/AncientBuddhaAmidstSukhothaiRuins.webp" alt="Seated Buddha statue amid ancient ruins at Sukhothai Historical Park" width="215" height="102" loading="lazy" />
+                <div className="prb-route-card-info features-browse-moved-route-info">
+                  <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Sukhothai</span><span>Historical Park</span></span></h3>
+                  <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 9 hrs</span><strong>฿12,500</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                </div>
+              </button>
+              <button type="button" className="prb-area-card features-browse-moved-card all-routes-north-route-card all-routes-north-route-card-seventeenth" aria-label="Bangkok to Wat Phra Si Rattana Mahathat Woramahawihan, Phitsanulok">
+                <img src="/all-routes-assets/new-routes/ThaiTempleRuinsUnderBlueSkies.webp" alt="Phra Buddha Chinnarat and the prang at Wat Phra Si Rattana Mahathat Woramahawihan in Phitsanulok" width="215" height="102" loading="lazy" />
+                <div className="prb-route-card-info features-browse-moved-route-info">
+                  <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Wat Phra Si</span><span>Rattana Mahathat</span></span></h3>
+                  <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 9 hrs</span><strong>฿12,500</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                </div>
+              </button>
+              <button type="button" className="prb-area-card features-browse-moved-card all-routes-north-route-card all-routes-north-route-card-eighteenth" aria-label="Bangkok to Khao Kho, Phetchabun">
+                <img src="/all-routes-assets/new-routes/WatPhaSornKaewPanoramicMountainTemple.webp" alt="Wat Pha Sorn Kaew overlooking mountain ranges in Khao Kho, Phetchabun" width="215" height="102" loading="lazy" />
+                <div className="prb-route-card-info features-browse-moved-route-info">
+                  <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Khao Kho</span><span>(Phetchabun)</span></span></h3>
+                  <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 9 hrs</span><strong>฿12,500</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                </div>
+              </button>
+              <button type="button" className="prb-area-card features-browse-moved-card all-routes-north-route-card all-routes-north-route-card-nineteenth" aria-label="Bangkok to Mueang Tak District, Tak Province">
+                <img src="/all-routes-assets/new-routes/WelcometoTakHighwaySunset.webp" alt="Welcome sign and highway in Tak at sunset" width="215" height="102" loading="lazy" />
+                <div className="prb-route-card-info features-browse-moved-route-info">
+                  <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Mueang Tak</span><span>(Tak)</span></span></h3>
+                  <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 9 hrs</span><strong>฿12,500</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                </div>
+              </button>
             </div>
           </div>
         </div>
