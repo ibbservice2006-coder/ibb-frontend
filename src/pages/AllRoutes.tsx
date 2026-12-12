@@ -95,7 +95,10 @@ function positionCentralCards(coverage: HTMLElement, grid: HTMLElement) {
     coverage.style.setProperty("--route-north-heading-left", `${heading.getBoundingClientRect().left - coverageRect.left}px`);
 
     const northCardPlacement = coverage.querySelector<HTMLElement>(".all-routes-north-card-placement");
-    const northCard = northCardPlacement?.querySelector<HTMLElement>(".all-routes-north-route-card");
+    const northCard = northCardPlacement
+      ? Array.from(northCardPlacement.querySelectorAll<HTMLElement>(".all-routes-north-route-card"))
+          .find((card) => getComputedStyle(card).position !== "absolute")
+      : undefined;
     if (northCardPlacement && northCard) {
       const currentLeft = Number.parseFloat(getComputedStyle(northCardPlacement).left) || 0;
       const targetLeft = xPositions[0] ?? 0;
