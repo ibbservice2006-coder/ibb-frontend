@@ -32,6 +32,8 @@ const CENTRAL_CARD_NAMES = [
   "Suan Phueng",
 ];
 
+const EAST_CARD_NAMES = ["Pattaya", "Ban Phe Pier", "Koh Chang", "Chanthaburi", "Laem Sok Pier", "Bangsaen Beach"];
+
 function positionCentralCards(coverage: HTMLElement, grid: HTMLElement) {
   const heading = coverage.querySelector<HTMLElement>(".all-routes-central-heading");
   const bangkokCards = [...coverage.querySelectorAll<HTMLElement>(".all-routes-bangkok-grid .features-browse-moved-card")];
@@ -82,6 +84,42 @@ function positionCentralCards(coverage: HTMLElement, grid: HTMLElement) {
     card.style.setProperty("--route-central-scale-x", String(base.width > 0 ? referenceWidth / base.width : scale));
     card.style.setProperty("--route-central-scale-y", String(base.height > 0 ? referenceHeight / base.height : scale));
   });
+
+  const eastHeading = [...coverage.querySelectorAll<HTMLElement>(".all-routes-region-link")]
+    .find((link) => link.querySelector("span")?.innerText.trim() === "The East of Thailand");
+  const eastCards = EAST_CARD_NAMES.flatMap((name) => cards.filter((card) => card.querySelector("h3")?.innerText.replace(/\s+/g, " ").includes(name)));
+  if (eastHeading && eastCards.length === EAST_CARD_NAMES.length) {
+    eastCards.forEach((card) => {
+      card.classList.remove("all-routes-east-card");
+      card.style.removeProperty("--route-central-x");
+      card.style.removeProperty("--route-central-y");
+      card.style.removeProperty("--route-central-scale-x");
+      card.style.removeProperty("--route-central-scale-y");
+    });
+    const eastBaseRects = eastCards.map((card) => {
+      card.style.setProperty("transform", "none", "important");
+      card.style.setProperty("translate", "0px 0px", "important");
+      const rect = card.getBoundingClientRect();
+      card.style.removeProperty("transform");
+      card.style.removeProperty("translate");
+      return rect;
+    });
+    const eastTop = eastHeading.getBoundingClientRect().bottom + 20;
+    const eastColumnCount = Math.min(5, xPositions.length);
+    eastCards.forEach((card, index) => {
+      const isLaemSokCard = card.classList.contains("all-routes-laem-sok-card");
+      const column = isLaemSokCard ? Math.min(4, eastColumnCount - 1) : index % eastColumnCount;
+      const row = isLaemSokCard ? Number(eastColumnCount < 5) : Math.floor(index / eastColumnCount);
+      const targetLeft = (xPositions[column] ?? xPositions[0]) + 6;
+      const targetTop = eastTop + row * (referenceHeight + 14);
+      const base = eastBaseRects[index];
+      card.classList.add("all-routes-east-card");
+      card.style.setProperty("--route-central-x", `${targetLeft - base.left}px`);
+      card.style.setProperty("--route-central-y", `${targetTop - base.top}px`);
+      card.style.setProperty("--route-central-scale-x", String(base.width > 0 ? referenceWidth / base.width : scale));
+      card.style.setProperty("--route-central-scale-y", String(base.height > 0 ? referenceHeight / base.height : scale));
+    });
+  }
 
   const ayutthayaCard = centralCards.find((card) => card.querySelector("h3")?.innerText.replace(/\s+/g, " ").includes("Ayutthaya"));
   if (ayutthayaCard) {

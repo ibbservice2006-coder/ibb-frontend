@@ -89,6 +89,10 @@ const Features = ({ compact = false, vehicleType = "car", showAllRoutesButton = 
   const banPhePrice = rows.find(row => row.destination === "Bangkok - Ban Phe")?.standard ?? 3200;
   const huaHinPrice = rows.find(row => row.destination === "Bangkok - Hua Hin")?.standard ?? 3500;
   const kohChangPrice = rows.find(row => row.destination === "Bangkok - Koh Chang")?.standard ?? 6000;
+  const chanthaburiFare = rows.find(row => row.destination === "Bangkok - Chanthaburi")?.standard ?? "N/A";
+  const chanthaburiPrice = typeof chanthaburiFare === "number" ? `฿${chanthaburiFare.toLocaleString("en-US")}` : chanthaburiFare;
+  const bangsaenFare = rows.find(row => row.destination === "Bangkok - Bangsean")?.standard ?? 2100;
+  const bangsaenPrice = typeof bangsaenFare === "number" ? `฿${bangsaenFare.toLocaleString("en-US")}` : bangsaenFare;
   const khaoYaiPrice = rows.find(row => row.destination === "Bangkok - Khao Yai")?.standard ?? 3500;
   const ayutthayaPrice = rows.find(row => row.destination === "Bangkok - Ayutthaya")?.standard ?? 2300;
   const riverKwaiPrice = rows.find(row => row.destination === "Bangkok - Kanchanaburi")?.standard ?? 3200;
@@ -103,6 +107,9 @@ const Features = ({ compact = false, vehicleType = "car", showAllRoutesButton = 
     { title: "Bangkok ⇄ Suan Phueng, Ratchaburi", image: "/all-routes-assets/new-routes/TranquilEnglishCountrysideSheepPasture.webp", alt: "Suan Phueng, Ratchaburi countryside with sheep pasture", detail: "≈ 2.5 hrs", price: "฿3,500" },
     { title: "Bangkok ⇄ Phra Pathom Chedi", image: "/all-routes-assets/new-routes/PhraPathomChediPanoramicVista.webp", alt: "Phra Pathom Chedi panoramic vista", detail: "≈ 1.5 hrs", price: "฿2,800" },
     { title: "Bangkok ⇄ Mahachai Seafood Market", image: "/all-routes-assets/new-routes/MahachaiSeafoodMarketStroll.webp", alt: "Mahachai seafood market", detail: "≈ 1.5 hrs", price: "฿2,400" },
+    { title: "Bangkok ⇄ Chanthaburi", image: "/all-routes-assets/new-routes/SunsetOverChanthaburiRiverside.webp", alt: "Sunset over Chanthaburi Riverside", detail: "≈ 4 hrs", price: chanthaburiPrice },
+    { title: "Bangkok ⇄ Laem Sok Pier Koh Kood & Koh Mak", image: "/all-routes-assets/new-routes/LaemSokPierFerryTerminal.webp", alt: "Laem Sok Pier ferry terminal in Trat", detail: "≈ 6 hrs", price: typeof kohChangPrice === "number" ? `฿${kohChangPrice.toLocaleString("en-US")}` : kohChangPrice },
+    { title: "Bangkok ⇄ Bangsaen Beach (Chonburi)", image: "/all-routes-assets/new-routes/BangsaenWelcomeSign.webp", alt: "Welcome sign to Bangsaen Beach", detail: "≈ 2 hrs", price: bangsaenPrice },
   ];
   return (
     <section className="features-home-copy-section pricing-reference-body pt-6 md:pt-8 pb-12 md:pb-16">
@@ -200,9 +207,9 @@ const Features = ({ compact = false, vehicleType = "car", showAllRoutesButton = 
               </div>
             </button>
             <button type="button" className="prb-area-card features-browse-moved-card">
-              <img src="/pricing-reference/koh-chang-home.webp" alt="Bangkok to Koh Chang" width="215" height="102" loading="lazy" />
+              <img src="/all-routes-assets/new-routes/AerialViewofTropicalFerryTerminal.webp" alt="Aerial view of Ao Thammachat Pier in Trat" width="215" height="102" loading="lazy" />
               <div className="prb-route-card-info features-browse-moved-route-info">
-              <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Koh Chang</span><span>Koh Kood (Laem Sok)</span></span></h3>
+              <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Ao Thammachat Pier</span><span>(Koh Chang)</span></span></h3>
                 <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 6 hrs</span><strong>{typeof kohChangPrice === "number" ? `฿${kohChangPrice.toLocaleString("en-US")}` : kohChangPrice}</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
               </div>
             </button>
@@ -248,10 +255,10 @@ const Features = ({ compact = false, vehicleType = "car", showAllRoutesButton = 
                 <div className="prb-route-card-bottom"><span className="prb-duration features-browse-airport-duration"><Clock3 size={14} />≈ 2.5 hrs</span><strong>฿3,000</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
               </div>
             </button>}
-            {showUtapaoCard && allRoutesCards.map((card, index) => <button key={card.title} type="button" className={`prb-area-card features-browse-moved-card features-browse-new-route-card features-browse-new-route-card-${index + 1}${card.title === "Bangkok ⇄ Wat Sothon Temple" || card.title === "Bangkok ⇄ Amphawa Floating Market" || card.title === "Bangkok ⇄ Mahachai Seafood Market" ? " features-browse-amphawa-card" : ""}`}>
+            {showUtapaoCard && allRoutesCards.map((card, index) => <button key={card.title} type="button" className={`prb-area-card features-browse-moved-card features-browse-new-route-card features-browse-new-route-card-${index + 1}${card.title === "Bangkok ⇄ Wat Sothon Temple" || card.title === "Bangkok ⇄ Amphawa Floating Market" || card.title === "Bangkok ⇄ Mahachai Seafood Market" ? " features-browse-amphawa-card" : ""}${card.title === "Bangkok ⇄ Chanthaburi" ? " all-routes-chanthaburi-card features-browse-bottom-aligned-card" : ""}${card.title === "Bangkok ⇄ Laem Sok Pier Koh Kood & Koh Mak" ? " all-routes-laem-sok-card" : ""}${card.title === "Bangkok ⇄ Bangsaen Beach (Chonburi)" ? " all-routes-bangsaen-card" : ""}`}>
               <img src={card.image} alt={card.alt} width="215" height="102" loading="lazy" />
               <div className="prb-route-card-info features-browse-moved-route-info">
-                {card.title === "Bangkok ⇄ Wat Sothon Temple" ? <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Wat Sothon</span><span>Temple</span></span></h3> : card.title === "Bangkok ⇄ Amphawa Floating Market" ? <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Amphawa</span><span>Floating Market</span></span></h3> : card.title === "Bangkok ⇄ Mahachai Seafood Market" ? <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Mahachai</span><span>Seafood Market</span></span></h3> : card.title === "Bangkok ⇄ Suan Phueng, Ratchaburi" ? <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Suan Phueng</span><span>(Ratchaburi)</span></span></h3> : <h3 className="prb-pattaya-heading">{card.title}</h3>}
+                {card.title === "Bangkok ⇄ Wat Sothon Temple" ? <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Wat Sothon</span><span>Temple</span></span></h3> : card.title === "Bangkok ⇄ Amphawa Floating Market" ? <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Amphawa</span><span>Floating Market</span></span></h3> : card.title === "Bangkok ⇄ Mahachai Seafood Market" ? <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Mahachai</span><span>Seafood Market</span></span></h3> : card.title === "Bangkok ⇄ Suan Phueng, Ratchaburi" ? <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Suan Phueng</span><span>(Ratchaburi)</span></span></h3> : card.title === "Bangkok ⇄ Laem Sok Pier Koh Kood & Koh Mak" ? <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Laem Sok Pier</span><span>(Koh Kood & Koh Mak)</span></span></h3> : card.title === "Bangkok ⇄ Bangsaen Beach (Chonburi)" ? <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Bangsaen Beach</span><span>(Chonburi)</span></span></h3> : <h3 className="prb-pattaya-heading">{card.title}</h3>}
                 <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />{card.detail}</span><strong>{card.price}</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
               </div>
             </button>)}

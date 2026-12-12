@@ -33,6 +33,15 @@
   transform: translateY(1150px);
 }
 
+.all-routes-region-links > .all-routes-region-link:nth-child(6) {
+  transform: translateY(679px);
+  color: #0e3b30;
+}
+
+.all-routes-region-links .all-routes-below-northeast-marker {
+  transform: translateY(1650px);
+}
+
 .all-routes-region-pin {
   display: block;
   flex: 0 0 42px;

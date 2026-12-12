@@ -185,6 +185,12 @@
   translate: 0 900px !important;
 }
 
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card:nth-child(4),
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card:nth-child(8),
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card:nth-child(9) {
+  translate: 0 1400px !important;
+}
+
 .all-routes-body-offset .features-browse-amphawa-card .prb-duration {
   transform: translateY(-7px);
 }
@@ -220,7 +226,30 @@
   scale: var(--route-search-scale, 1);
 }
 
-.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-central-card:nth-child(n):hover,
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-east-card:nth-child(n) {
+  position: relative;
+  z-index: 31;
+  transform: scale(var(--route-central-scale-x, .8), var(--route-central-scale-y, .8)) !important;
+  transform-origin: top left;
+  translate: var(--route-search-x, var(--route-central-x, 0px)) var(--route-search-y, var(--route-central-y, 0px)) !important;
+  scale: var(--route-search-scale, 1);
+}
+
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-chanthaburi-card,
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-laem-sok-card,
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-bangsaen-card {
+  position: absolute !important;
+}
+
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-laem-sok-card .prb-route-card-bottom .prb-duration {
+  transform: translateY(-6px) !important;
+}
+
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-bangsaen-card .prb-route-card-bottom .prb-duration {
+  transform: translateY(-5.5px) !important;
+}
+
+.all-routes-coverage-section .all-routes-body-offset .features-browse-moved-card.all-routes-central-card:nth-child(n):hover,
 .all-routes-coverage-section .all-routes-bangkok-grid .features-browse-moved-card:hover {
   border-color: #8ed9e0;
   box-shadow:
@@ -317,6 +346,7 @@
   position: relative;
   isolation: isolate;
   padding-bottom: var(--route-search-space, 0px);
+  margin-bottom: 500px;
 }
 
 .all-routes-coverage-section::before {
