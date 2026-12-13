@@ -33,13 +33,17 @@
   transform: translateY(1150px);
 }
 
-.all-routes-region-links > .all-routes-region-link:nth-child(6) {
+.all-routes-region-links > .all-routes-east-marker {
   transform: translateY(679px);
   color: #0e3b30;
 }
 
 .all-routes-region-links .all-routes-below-northeast-marker {
   transform: translateY(1650px);
+}
+
+.all-routes-region-links .all-routes-northeast-marker {
+  transform: translateY(var(--route-northeast-heading-translate, 1650px));
 }
 
 .all-routes-region-pin {

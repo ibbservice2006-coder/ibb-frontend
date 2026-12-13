@@ -144,6 +144,31 @@ function positionCentralCards(coverage: HTMLElement, grid: HTMLElement) {
       northCardPlacement.style.left = `${currentLeft + correction}px`;
     }
   }
+
+  const northeastHeading = [...coverage.querySelectorAll<HTMLElement>(".all-routes-region-link")]
+    .find((link) => link.querySelector("span")?.innerText.trim() === "The Northeast of Thailand");
+  if (northeastHeading && eastCards.length === EAST_CARD_NAMES.length) {
+    const coverageRect = coverage.getBoundingClientRect();
+    const northeastRect = northeastHeading.getBoundingClientRect();
+    const eastCardBottom = Math.max(...eastCards.map((card) => card.getBoundingClientRect().bottom));
+    const targetHeadingTop = eastCardBottom + 39;
+    const currentShiftValue = Number.parseFloat(northeastHeading.style.getPropertyValue("--route-northeast-heading-translate"));
+    const currentShift = Number.isFinite(currentShiftValue) ? currentShiftValue : 1650;
+    northeastHeading.style.setProperty(
+      "--route-northeast-heading-translate",
+      `${currentShift + targetHeadingTop - northeastRect.top}px`,
+    );
+
+    const panelTop = targetHeadingTop - coverageRect.top - 19;
+    const panelHeight = Number.parseFloat(getComputedStyle(coverage, "::after").height) || 0;
+    coverage.style.setProperty("--route-northeast-panel-top", `${panelTop}px`);
+    coverage.style.setProperty("--route-northeast-panel-height", `${panelHeight}px`);
+    coverage.style.setProperty("--route-northeast-panel-display", "block");
+
+    const baseCoverageHeight = coverage.getBoundingClientRect().height;
+    const panelReserve = Math.max(0, Math.ceil(panelTop + panelHeight + 20 - baseCoverageHeight));
+    coverage.style.setProperty("--route-northeast-panel-reserve", `${panelReserve}px`);
+  }
 }
 
 const BANGKOK_ROUTES = [
@@ -335,6 +360,7 @@ const AllRoutes = () => {
           </div>
         </section>
         <section ref={coverageRef} className="all-routes-coverage-section" aria-label="Route coverage">
+          <div className="all-routes-northeast-panel" aria-hidden="true" />
           <AllRoutesRegionLinks bangkokCards={
             <section className="all-routes-bangkok-placement features-home-copy-section pricing-reference-body" aria-labelledby="all-routes-bangkok-heading">
               <div className="features-browse-comparison-grid all-routes-bangkok-grid">
