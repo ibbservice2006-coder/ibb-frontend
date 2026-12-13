@@ -32,7 +32,7 @@ const CENTRAL_CARD_NAMES = [
   "Suan Phueng",
 ];
 
-const EAST_CARD_NAMES = ["Pattaya", "Ban Phe Pier", "Koh Chang", "Chanthaburi", "Laem Sok Pier", "Bangsaen Beach"];
+const EAST_CARD_NAMES = ["Pattaya", "Ban Phe Pier", "Koh Chang", "Chanthaburi", "Laem Sok Pier", "Bangsaen Beach", "Laem Chabang Cruise Port", "Samae San", "Ocean Marina Yacht Club", "Nong Nooch Garden"];
 
 function positionCentralCards(coverage: HTMLElement, grid: HTMLElement) {
   const heading = coverage.querySelector<HTMLElement>(".all-routes-central-heading");

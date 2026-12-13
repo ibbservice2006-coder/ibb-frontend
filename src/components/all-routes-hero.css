@@ -237,7 +237,11 @@
 
 .all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-chanthaburi-card,
 .all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-laem-sok-card,
-.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-bangsaen-card {
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-bangsaen-card,
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-laem-chabang-card,
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-samae-san-card,
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-ocean-marina-card,
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.features-browse-new-route-card-14 {
   position: absolute !important;
 }
 
@@ -247,6 +251,103 @@
 
 .all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-bangsaen-card .prb-route-card-bottom .prb-duration {
   transform: translateY(-5.5px) !important;
+}
+
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-laem-chabang-card .prb-route-card-bottom .prb-duration {
+  transform: translateY(-5.5px) !important;
+}
+
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-samae-san-card .prb-route-card-bottom .prb-duration {
+  transform: translateY(-5.5px) !important;
+}
+
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-ocean-marina-card .prb-route-card-bottom .prb-duration {
+  transform: translateY(-5.5px) !important;
+}
+
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.features-browse-new-route-card-14 .prb-route-card-bottom .prb-duration {
+  transform: translateY(-5.5px) !important;
+}
+
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-ocean-marina-card .prb-route-card-bottom {
+  transform: translateY(3.375px) !important;
+}
+
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-ocean-marina-card .prb-airport-destinations > span {
+  font-size: 15px;
+  transform: translateX(-34.421875px) !important;
+}
+
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-ocean-marina-card .prb-airport-heading {
+  display: grid !important;
+  grid-template-columns: max-content minmax(0, 1fr) !important;
+  grid-template-rows: repeat(3, 17px) !important;
+  align-items: center !important;
+  gap: 0 4px !important;
+  transform: translateY(-5px) !important;
+}
+
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-ocean-marina-card .prb-airport-origin {
+  grid-area: 2 / 1 !important;
+  transform: translateY(5.35px) !important;
+}
+
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-ocean-marina-card .prb-airport-destinations {
+  display: contents !important;
+}
+
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-ocean-marina-card .prb-airport-destinations > :first-child {
+  grid-area: 1 / 2 !important;
+}
+
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-ocean-marina-card .prb-airport-destinations > :last-child {
+  grid-area: 3 / 2 !important;
+  transform: translate(-34.421875px, 7.9375px) !important;
+}
+
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-laem-chabang-card .prb-route-card-bottom {
+  transform: translateY(3.375px) !important;
+}
+
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-laem-chabang-card .prb-airport-heading.all-routes-laem-chabang-wide-heading {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  grid-template-rows: repeat(3, 17px);
+  align-items: center;
+  gap: 0 4px;
+  transform: translateY(-5px);
+}
+
+.all-routes-coverage-section .all-routes-body-offset .features-browse-comparison-grid > .features-browse-moved-card.all-routes-laem-chabang-card .all-routes-laem-chabang-wide-heading > .prb-airport-origin:first-child {
+  grid-area: 2 / 1;
+  transform: translateY(5.35px);
+}
+
+.all-routes-coverage-section .all-routes-body-offset .features-browse-comparison-grid > .features-browse-moved-card.all-routes-laem-chabang-card .all-routes-laem-chabang-direction {
+  grid-area: 2 / 2;
+  justify-self: start;
+  transform: translateY(5.35px);
+}
+
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-laem-chabang-card .prb-airport-destinations {
+  display: contents;
+}
+
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-laem-chabang-card .prb-airport-destinations > span {
+  font-size: 15px;
+  transform: translateX(-14.125px);
+}
+
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-laem-chabang-card .prb-airport-destinations > span:last-child {
+  transform: translate(-14.125px, 7.9375px);
+}
+
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-laem-chabang-card .prb-airport-destinations > :first-child {
+  grid-area: 1 / 2;
+}
+
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-laem-chabang-card .prb-airport-destinations > :last-child {
+  grid-area: 3 / 2;
 }
 
 .all-routes-coverage-section .all-routes-body-offset .features-browse-moved-card.all-routes-central-card:nth-child(n):hover,
