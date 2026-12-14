@@ -18,7 +18,7 @@ const regions = [
 
 const RegionPin = () => <img className="all-routes-region-pin" src="/all-routes-assets/location1-gold.png" alt="" aria-hidden="true" />;
 
-const AllRoutesRegionLinks = ({ bangkokCards }: { bangkokCards: ReactNode }) => {
+const AllRoutesRegionLinks = ({ bangkokCards, northeastCard }: { bangkokCards: ReactNode; northeastCard: ReactNode }) => {
   const centralRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -75,6 +75,7 @@ const AllRoutesRegionLinks = ({ bangkokCards }: { bangkokCards: ReactNode }) => 
             <RegionPin />
             <span id={region === "Bangkok" ? "all-routes-bangkok-heading" : undefined}>{region}</span>
             {region === "Bangkok" && bangkokCards}
+            {region === "The Northeast of Thailand" && northeastCard}
           </div>
         ))}
       </section>
@@ -152,42 +153,42 @@ const AllRoutesRegionLinks = ({ bangkokCards }: { bangkokCards: ReactNode }) => 
                 </div>
               </button>
               <button type="button" className="prb-area-card features-browse-moved-card all-routes-north-route-card all-routes-north-route-card-fourteenth" aria-label="Chiang Rai to Golden Triangle">
-                <img src="/all-routes-assets/new-routes/GoldenTriangleRiversideBoat.jpg" alt="Golden Buddha and boats at the Golden Triangle in Chiang Rai" width="215" height="102" loading="lazy" />
+                <img src="/all-routes-assets/new-routes/GoldenTriangleRiversideBoat.webp" alt="Golden Buddha and boats at the Golden Triangle in Chiang Rai" width="215" height="102" loading="lazy" />
                 <div className="prb-route-card-info features-browse-moved-route-info">
                   <h3 className="prb-airport-heading"><span className="prb-airport-origin">Chiang Rai ⇄</span><span className="prb-airport-destinations"><span>Golden Triangle</span><span>(Chiang Rai)</span></span></h3>
                   <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 9 hrs</span><strong>฿12,500</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
                 </div>
               </button>
               <button type="button" className="prb-area-card features-browse-moved-card all-routes-north-route-card all-routes-north-route-card-fifteenth" aria-label="Chiang Rai to Doi Mae Salong">
-                <img src="/all-routes-assets/new-routes/DoiMaeSalongMistyTeaVillage.jpg" alt="Tea village and misty mountains at Doi Mae Salong in Chiang Rai" width="215" height="102" loading="lazy" />
+                <img src="/all-routes-assets/new-routes/DoiMaeSalongMistyTeaVillage.webp" alt="Tea village and misty mountains at Doi Mae Salong in Chiang Rai" width="215" height="102" loading="lazy" />
                 <div className="prb-route-card-info features-browse-moved-route-info">
                   <h3 className="prb-airport-heading"><span className="prb-airport-origin">Chiang Rai ⇄</span><span className="prb-airport-destinations"><span>Doi Mae Salong</span><span>(Chiang Rai)</span></span></h3>
                   <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 9 hrs</span><strong>฿12,500</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
                 </div>
               </button>
               <button type="button" className="prb-area-card features-browse-moved-card all-routes-north-route-card all-routes-north-route-card-sixteenth" aria-label="Chiang Rai to Doi Chang">
-                <img src="/all-routes-assets/new-routes/DoiChangMountainRetreatSunset.jpg" alt="Mountain retreat at sunset in Doi Chang, Chiang Rai" width="215" height="102" loading="lazy" />
+                <img src="/all-routes-assets/new-routes/DoiChangMountainRetreatSunset.webp" alt="Mountain retreat at sunset in Doi Chang, Chiang Rai" width="215" height="102" loading="lazy" />
                 <div className="prb-route-card-info features-browse-moved-route-info">
                   <h3 className="prb-airport-heading"><span className="prb-airport-origin">Chiang Rai ⇄</span><span className="prb-airport-destinations"><span>Doi Chang</span><span>(Chiang Rai)</span></span></h3>
                   <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 9 hrs</span><strong>฿12,500</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
                 </div>
               </button>
               <button type="button" className="prb-area-card features-browse-moved-card all-routes-north-route-card all-routes-north-route-card-seventeenth" aria-label="Bangkok to Mae Hong Son Town">
-                <img src="/all-routes-assets/new-routes/MaeHongSonTownGoldenTempleLake.jpg" alt="Temple buildings reflected in the lake in Mae Hong Son town" width="215" height="102" loading="lazy" />
+                <img src="/all-routes-assets/new-routes/MaeHongSonTownGoldenTempleLake.webp" alt="Temple buildings reflected in the lake in Mae Hong Son town" width="215" height="102" loading="lazy" />
                 <div className="prb-route-card-info features-browse-moved-route-info">
                   <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Mae Hong Son Town</span><span>(Mae Hong Son)</span></span></h3>
                   <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 9 hrs</span><strong>฿12,500</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
                 </div>
               </button>
               <button type="button" className="prb-area-card features-browse-moved-card all-routes-north-route-card all-routes-north-route-card-eighteenth" aria-label="Mae Hong Son to Pai">
-                <img src="/all-routes-assets/new-routes/PaiWalkingStreetNight.jpg" alt="Pai Walking Street at night in Mae Hong Son" width="215" height="102" loading="lazy" />
+                <img src="/all-routes-assets/new-routes/PaiWalkingStreetNight.webp" alt="Pai Walking Street at night in Mae Hong Son" width="215" height="102" loading="lazy" />
                 <div className="prb-route-card-info features-browse-moved-route-info">
                   <h3 className="prb-airport-heading"><span className="prb-airport-origin">Mae Hong Son ⇄</span><span className="prb-airport-destinations"><span>Pai</span><span>(Mae Hong Son)</span></span></h3>
                   <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 9 hrs</span><strong>฿12,500</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
                 </div>
               </button>
               <button type="button" className="prb-area-card features-browse-moved-card all-routes-north-route-card all-routes-north-route-card-nineteenth" aria-label="Mae Hong Son to Ban Rak Thai">
-                <img src="/all-routes-assets/new-routes/BanRakThaiMistyLake.jpg" alt="Misty sunrise over Ban Rak Thai village and lake in Mae Hong Son" width="215" height="102" loading="lazy" />
+                <img src="/all-routes-assets/new-routes/BanRakThaiMistyLake.webp" alt="Misty sunrise over Ban Rak Thai village and lake in Mae Hong Son" width="215" height="102" loading="lazy" />
                 <div className="prb-route-card-info features-browse-moved-route-info">
                   <h3 className="prb-airport-heading"><span className="prb-airport-origin">Mae Hong Son ⇄</span><span className="prb-airport-destinations"><span>Ban Rak Thai</span><span>(Mae Hong Son)</span></span></h3>
                   <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 9 hrs</span><strong>฿12,500</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>

@@ -168,6 +168,35 @@ function positionCentralCards(coverage: HTMLElement, grid: HTMLElement) {
     const baseCoverageHeight = coverage.getBoundingClientRect().height;
     const panelReserve = Math.max(0, Math.ceil(panelTop + panelHeight + 20 - baseCoverageHeight));
     coverage.style.setProperty("--route-northeast-panel-reserve", `${panelReserve}px`);
+
+    const northeastCardPlacement = coverage.querySelector<HTMLElement>(".all-routes-northeast-card-placement");
+    const northeastCards = northeastCardPlacement
+      ? [...northeastCardPlacement.querySelectorAll<HTMLElement>(".all-routes-northeast-route-card")]
+      : [];
+    if (northeastCardPlacement && northeastCards.length > 0) {
+      const northeastCard = northeastCards[0];
+      const currentLeft = Number.parseFloat(getComputedStyle(northeastCardPlacement).left) || 0;
+      const targetLeft = xPositions[0] ?? 0;
+      const correction = targetLeft - northeastCard.getBoundingClientRect().left;
+      northeastCardPlacement.style.left = `${currentLeft + correction}px`;
+
+      const firstCardRect = northeastCard.getBoundingClientRect();
+      northeastCards.slice(1).forEach((card, index) => {
+        const slot = index + 1;
+        const column = slot % xPositions.length;
+        const row = Math.floor(slot / xPositions.length);
+        const cardLeft = xPositions[column] ?? xPositions[0] ?? 0;
+        const cardTop = firstCardRect.top + row * (referenceHeight + RESULT_GAP);
+        const positionOriginRect = card.offsetParent?.getBoundingClientRect() ?? northeastCardPlacement.getBoundingClientRect();
+        const initialLeft = cardLeft - positionOriginRect.left;
+        const initialTop = cardTop - positionOriginRect.top;
+        card.style.left = `${initialLeft}px`;
+        card.style.top = `${initialTop}px`;
+        const renderedRect = card.getBoundingClientRect();
+        card.style.left = `${initialLeft + cardLeft - renderedRect.left}px`;
+        card.style.top = `${initialTop + cardTop - renderedRect.top}px`;
+      });
+    }
   }
 }
 
@@ -177,7 +206,7 @@ const BANGKOK_ROUTES = [
   { title: "Yaowarat", secondLine: "Chinatown", image: "YaowaratChinatownNightMarket.webp", alt: "Yaowarat Chinatown night market in Bangkok" },
   { title: "Asiatique", image: "AsiatiqueNightlifebytheChaoPhrayaRiver.webp", alt: "Asiatique The Riverfront at night in Bangkok" },
   { title: "Chocolate Ville", image: "TwilightChocolateVilleWaterfrontVillage.webp", alt: "Chocolate Ville waterfront village in Bangkok" },
-  { title: "Siam Paragon", image: "SiamParagonatTwilight.png", alt: "Siam Paragon at twilight in Bangkok" },
+  { title: "Siam Paragon", image: "SiamParagonatTwilight.webp", alt: "Siam Paragon at twilight in Bangkok" },
   { title: "Erawan Shrine", image: "BangkoksGlowingErawanShrineatDusk.webp", alt: "Erawan Shrine in Bangkok at dusk" },
   { title: "ICONSIAM", image: "ICONSIAMNightsontheChaoPhraya.webp", alt: "ICONSIAM at night on the Chao Phraya River" },
   { title: "Safari World", image: "SafariParkGiraffesZebrasandRhinos.webp", alt: "Safari World wildlife park near Bangkok" },
@@ -385,6 +414,83 @@ const AllRoutes = () => {
                 ))}
               </div>
             </section>
+          } northeastCard={
+            <div className="all-routes-northeast-card-placement">
+              <div className="features-home-copy-section pricing-reference-body">
+                <div className="features-browse-comparison-grid">
+                  <button type="button" className="prb-area-card features-browse-moved-card all-routes-northeast-route-card" aria-label="Bangkok to Nakhon Ratchasima">
+                    <img src="/all-routes-assets/new-routes/ThaoSuranariMonumentPlazainKorat.webp" alt="Thao Suranari Monument Plaza in Nakhon Ratchasima" width="215" height="102" loading="lazy" />
+                    <div className="prb-route-card-info features-browse-moved-route-info">
+                      <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Nakhon Ratchasima</span></span></h3>
+                      <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 3.5 hrs</span><strong>฿3,500</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                    </div>
+                  </button>
+                  <button type="button" className="prb-area-card features-browse-moved-card all-routes-northeast-route-card all-routes-northeast-route-card-second" aria-label="Bangkok to Khao Yai">
+                    <img src="/all-routes-assets/new-routes/KhaoYaiEuropeanLakesideVillage.webp" alt="European-style lakeside village in Khao Yai" width="215" height="102" loading="lazy" />
+                    <div className="prb-route-card-info features-browse-moved-route-info">
+                      <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Khao Yai</span></span></h3>
+                      <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 3 hrs</span><strong>฿3,500</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                    </div>
+                  </button>
+                  <button type="button" className="prb-area-card features-browse-moved-card all-routes-northeast-route-card all-routes-northeast-route-card-third" aria-label="Bangkok to Wang Nam Khiao">
+                    <img src="/all-routes-assets/new-routes/WangNamKhiaoGoldenSunriseHillsidePavilion.webp" alt="Hillside pavilion resort at sunrise in Wang Nam Khiao" width="215" height="102" loading="lazy" />
+                    <div className="prb-route-card-info features-browse-moved-route-info">
+                      <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Wang Nam Khiao</span></span></h3>
+                      <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 3.5 hrs</span><strong>฿4,000</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                    </div>
+                  </button>
+                  <button type="button" className="prb-area-card features-browse-moved-card all-routes-northeast-route-card all-routes-northeast-route-card-fourth" aria-label="Bangkok to Khon Kaen">
+                    <img src="/all-routes-assets/new-routes/KhonKaenTwilightTempleReflections.webp" alt="Khon Kaen temple and lakeside at twilight" width="215" height="102" loading="lazy" />
+                    <div className="prb-route-card-info features-browse-moved-route-info">
+                      <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Khon Kaen</span></span></h3>
+                      <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 5.5 hrs</span><strong>฿5,500</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                    </div>
+                  </button>
+                  <button type="button" className="prb-area-card features-browse-moved-card all-routes-northeast-route-card all-routes-northeast-route-card-fifth" aria-label="Bangkok to Udon Thani">
+                    <img src="/all-routes-assets/new-routes/UdonThaniNeonRoundaboutCityscapeAtNight.webp" alt="Udon Thani city roundabout at night from above" width="215" height="102" loading="lazy" />
+                    <div className="prb-route-card-info features-browse-moved-route-info">
+                      <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Udon Thani</span></span></h3>
+                      <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 7 hrs</span><strong>฿6,500</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                    </div>
+                  </button>
+                  <button type="button" className="prb-area-card features-browse-moved-card all-routes-northeast-route-card all-routes-northeast-route-card-sixth" aria-label="Bangkok to Nong Khai">
+                    <img src="/all-routes-assets/new-routes/NongKhaiTwinNagasatSunsetRiverside.webp" alt="Twin Nagas at a riverside promenade in Nong Khai at sunset" width="215" height="102" loading="lazy" />
+                    <div className="prb-route-card-info features-browse-moved-route-info">
+                      <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Nong Khai</span></span></h3>
+                      <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 8.5 hrs</span><strong>฿7,500</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                    </div>
+                  </button>
+                  <button type="button" className="prb-area-card features-browse-moved-card all-routes-northeast-route-card all-routes-northeast-route-card-seventh" aria-label="Bangkok to Nakhon Phanom">
+                    <img src="/all-routes-assets/new-routes/NakhonPhanomNagaFountainMekongNight.webp" alt="Naga fountain beside the Mekong River at night in Nakhon Phanom" width="215" height="102" loading="lazy" />
+                    <div className="prb-route-card-info features-browse-moved-route-info">
+                      <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Nakhon Phanom</span></span></h3>
+                      <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 9 hrs</span><strong>฿8,000</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                    </div>
+                  </button>
+                  <button type="button" className="prb-area-card features-browse-moved-card all-routes-northeast-route-card all-routes-northeast-route-card-eighth" aria-label="Bangkok to Chiang Khan">
+                    <img src="/all-routes-assets/new-routes/ChiangKhanNightMarketGlow.webp" alt="Chiang Khan walking street night market with lanterns" width="215" height="102" loading="lazy" />
+                    <div className="prb-route-card-info features-browse-moved-route-info">
+                      <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Chiang Khan</span></span></h3>
+                      <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 8 hrs</span><strong>฿7,000</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                    </div>
+                  </button>
+                  <button type="button" className="prb-area-card features-browse-moved-card all-routes-northeast-route-card all-routes-northeast-route-card-ninth" aria-label="Bangkok to Phu Ruea">
+                    <img src="/all-routes-assets/new-routes/PhuRueaMountainLakesideResortSunrise.webp" alt="Mountain lakeside resort at sunrise near Phu Ruea" width="215" height="102" loading="lazy" />
+                    <div className="prb-route-card-info features-browse-moved-route-info">
+                      <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Phu Ruea</span></span></h3>
+                      <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 7.5 hrs</span><strong>฿7,000</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                    </div>
+                  </button>
+                  <button type="button" className="prb-area-card features-browse-moved-card all-routes-northeast-route-card all-routes-northeast-route-card-tenth" aria-label="Bangkok to Dan Sai">
+                    <img src="/all-routes-assets/new-routes/DanSaiPhiTaKhonStreetParade.webp" alt="Phi Ta Khon festival parade in Dan Sai" width="215" height="102" loading="lazy" />
+                    <div className="prb-route-card-info features-browse-moved-route-info">
+                      <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Dan Sai</span></span></h3>
+                      <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 7 hrs</span><strong>฿6,500</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </div>
           } />
           <div className="all-routes-body-offset">
             <FeaturesHomeCopy
