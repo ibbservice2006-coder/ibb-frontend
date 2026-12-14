@@ -18,7 +18,7 @@ const regions = [
 
 const RegionPin = () => <img className="all-routes-region-pin" src="/all-routes-assets/location1-gold.png" alt="" aria-hidden="true" />;
 
-const AllRoutesRegionLinks = ({ bangkokCards, northeastCard }: { bangkokCards: ReactNode; northeastCard: ReactNode }) => {
+const AllRoutesRegionLinks = ({ bangkokCards, northeastCard, westCard }: { bangkokCards: ReactNode; northeastCard: ReactNode; westCard: ReactNode }) => {
   const centralRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -71,11 +71,12 @@ const AllRoutesRegionLinks = ({ bangkokCards, northeastCard }: { bangkokCards: R
         ) : region === NORTH_REGION ? (
           <div className="all-routes-north-slot" key={region} aria-hidden="true" />
         ) : (
-          <div className={`all-routes-region-link${["The Northeast of Thailand", "The South of Thailand", "The West of Thailand"].includes(region) ? " all-routes-below-northeast-marker" : ""}${region === "The Northeast of Thailand" ? " all-routes-northeast-marker" : ""}${region === "The East of Thailand" ? " all-routes-east-marker" : ""}`} key={region}>
+          <div className={`all-routes-region-link${["The Northeast of Thailand", "The South of Thailand", "The West of Thailand"].includes(region) ? " all-routes-below-northeast-marker" : ""}${region === "The Northeast of Thailand" ? " all-routes-northeast-marker" : ""}${region === "The East of Thailand" ? " all-routes-east-marker" : ""}${region === "The West of Thailand" ? " all-routes-west-marker" : ""}${region === "The South of Thailand" ? " all-routes-south-marker" : ""}`} key={region}>
             <RegionPin />
             <span id={region === "Bangkok" ? "all-routes-bangkok-heading" : undefined}>{region}</span>
             {region === "Bangkok" && bangkokCards}
             {region === "The Northeast of Thailand" && northeastCard}
+            {region === "The West of Thailand" && westCard}
           </div>
         ))}
       </section>

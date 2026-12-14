@@ -34,12 +34,29 @@
 }
 
 .all-routes-region-links > .all-routes-east-marker {
-  transform: translateY(679px);
+  transform: translateY(675px);
   color: #0e3b30;
 }
 
 .all-routes-region-links .all-routes-below-northeast-marker {
   transform: translateY(1650px);
+}
+
+.all-routes-region-links .all-routes-south-marker {
+  transform: translateY(2150px);
+}
+
+.all-routes-coverage-section .all-routes-region-link.all-routes-south-marker {
+  color: #0e3b30;
+}
+
+.all-routes-region-links .all-routes-west-marker {
+  position: relative;
+  transform: translateY(var(--route-west-marker-translate, 1650px));
+}
+
+.all-routes-region-links .all-routes-west-marker > .all-routes-west-card-placement {
+  top: calc(100% + 1px);
 }
 
 .all-routes-region-links .all-routes-northeast-marker {
@@ -130,6 +147,10 @@
 
 .all-routes-northeast-card-placement .all-routes-northeast-route-card .prb-airport-heading {
   transform: translateY(14px);
+}
+
+.all-routes-northeast-card-placement .all-routes-northeast-route-card .all-routes-pilok-heading {
+  transform: translateY(0px);
 }
 
 .all-routes-northeast-card-placement .all-routes-northeast-route-card .prb-route-card-bottom {

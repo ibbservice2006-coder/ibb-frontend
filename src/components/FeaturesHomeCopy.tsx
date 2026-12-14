@@ -27,6 +27,7 @@ interface FeaturesProps {
   sectionDescription?: string;
   useAreaIcon?: boolean;
   showUtapaoCard?: boolean;
+  hideRiverKwaiCard?: boolean;
 }
 
 type VehicleCard = {
@@ -39,7 +40,7 @@ type VehicleCard = {
   alt: string;
 };
 
-const Features = ({ compact = false, vehicleType = "car", showAllRoutesButton = true, sectionTitle = "Popular Routes", sectionDescription = "Most requested routes with fixed prices.", useAreaIcon = false, showUtapaoCard = false }: FeaturesProps) => {
+const Features = ({ compact = false, vehicleType = "car", showAllRoutesButton = true, sectionTitle = "Popular Routes", sectionDescription = "Most requested routes with fixed prices.", useAreaIcon = false, showUtapaoCard = false, hideRiverKwaiCard = false }: FeaturesProps) => {
   const { t } = useLevel2Language();
   const navigate = useNavigate();
 
@@ -231,7 +232,13 @@ const Features = ({ compact = false, vehicleType = "car", showAllRoutesButton = 
                 <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 1.5 hrs</span><strong>{showUtapaoCard ? "฿2,400" : (typeof ayutthayaPrice === "number" ? `฿${ayutthayaPrice.toLocaleString("en-US")}` : ayutthayaPrice)}</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
               </div>
             </button>
-            <button type="button" className="prb-area-card features-browse-moved-card">
+            <button
+              type="button"
+              className="prb-area-card features-browse-moved-card"
+              aria-hidden={hideRiverKwaiCard || undefined}
+              tabIndex={hideRiverKwaiCard ? -1 : undefined}
+              style={hideRiverKwaiCard ? { visibility: "hidden", pointerEvents: "none" } : undefined}
+            >
               <img src="/pricing-reference/river-kwai-home.webp" alt="Bangkok to River Kwai, Kanchanaburi" width="215" height="102" loading="lazy" />
               <div className="prb-route-card-info features-browse-moved-route-info">
                 <h3 className="prb-pattaya-heading">Bangkok <span>⇄</span> River Kwai</h3>

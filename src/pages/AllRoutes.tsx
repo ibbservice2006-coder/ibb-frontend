@@ -104,7 +104,7 @@ function positionCentralCards(coverage: HTMLElement, grid: HTMLElement) {
       card.style.removeProperty("translate");
       return rect;
     });
-    const eastTop = eastHeading.getBoundingClientRect().bottom + 20;
+    const eastTop = eastHeading.getBoundingClientRect().bottom + 16;
     const eastColumnCount = Math.min(5, xPositions.length);
     eastCards.forEach((card, index) => {
       const isLaemSokCard = card.classList.contains("all-routes-laem-sok-card");
@@ -160,14 +160,10 @@ function positionCentralCards(coverage: HTMLElement, grid: HTMLElement) {
     );
 
     const panelTop = targetHeadingTop - coverageRect.top - 19;
-    const panelHeight = Number.parseFloat(getComputedStyle(coverage, "::after").height) || 0;
+    let panelHeight = Number.parseFloat(getComputedStyle(coverage, "::after").height) || 0;
     coverage.style.setProperty("--route-northeast-panel-top", `${panelTop}px`);
     coverage.style.setProperty("--route-northeast-panel-height", `${panelHeight}px`);
     coverage.style.setProperty("--route-northeast-panel-display", "block");
-
-    const baseCoverageHeight = coverage.getBoundingClientRect().height;
-    const panelReserve = Math.max(0, Math.ceil(panelTop + panelHeight + 20 - baseCoverageHeight));
-    coverage.style.setProperty("--route-northeast-panel-reserve", `${panelReserve}px`);
 
     const northeastCardPlacement = coverage.querySelector<HTMLElement>(".all-routes-northeast-card-placement");
     const northeastCards = northeastCardPlacement
@@ -197,6 +193,56 @@ function positionCentralCards(coverage: HTMLElement, grid: HTMLElement) {
         card.style.top = `${initialTop + cardTop - renderedRect.top}px`;
       });
     }
+
+    const nongKhaiCard = northeastCards.find((card) => card.getAttribute("aria-label") === "Bangkok to Nong Khai");
+    if (nongKhaiCard) {
+      // Keep a 20px buffer below Nong Khai, then extend the panel another 243px without moving cards.
+      panelHeight = Math.max(0, nongKhaiCard.getBoundingClientRect().bottom - coverageRect.top - panelTop + 20 + 243);
+      coverage.style.setProperty("--route-northeast-panel-height", `${panelHeight}px`);
+
+      const westHeading = [...coverage.querySelectorAll<HTMLElement>(".all-routes-region-link")]
+        .find((link) => link.querySelector("span")?.innerText.trim() === "The West of Thailand");
+      if (westHeading) {
+        const westRect = westHeading.getBoundingClientRect();
+        const currentWestShiftValue = Number.parseFloat(westHeading.style.getPropertyValue("--route-west-marker-translate"));
+        const currentWestShift = Number.isFinite(currentWestShiftValue) ? currentWestShiftValue : 1650;
+        const targetWestTop = nongKhaiCard.getBoundingClientRect().bottom + 16;
+        westHeading.style.setProperty(
+          "--route-west-marker-translate",
+          `${currentWestShift + targetWestTop - westRect.top}px`,
+        );
+        const westCardPlacement = westHeading.querySelector<HTMLElement>(".all-routes-west-card-placement");
+        const westCards = westCardPlacement
+          ? [...westCardPlacement.querySelectorAll<HTMLElement>(".all-routes-west-route-card")]
+          : [];
+        if (westCardPlacement && westCards.length > 0) {
+          const westCard = westCards[0];
+          const currentLeft = Number.parseFloat(getComputedStyle(westCardPlacement).left) || 0;
+          const correction = nongKhaiCard.getBoundingClientRect().left - westCard.getBoundingClientRect().left;
+          westCardPlacement.style.left = `${currentLeft + correction}px`;
+          const firstCardRect = westCard.getBoundingClientRect();
+          westCards.slice(1).forEach((card, index) => {
+            const slot = index + 1;
+            const column = slot % xPositions.length;
+            const row = Math.floor(slot / xPositions.length);
+            const cardLeft = xPositions[column] ?? xPositions[0] ?? 0;
+            const cardTop = firstCardRect.top + row * (referenceHeight + RESULT_GAP);
+            const positionOriginRect = card.offsetParent?.getBoundingClientRect() ?? westCardPlacement.getBoundingClientRect();
+            const initialLeft = cardLeft - positionOriginRect.left;
+            const initialTop = cardTop - positionOriginRect.top;
+            card.style.left = `${initialLeft}px`;
+            card.style.top = `${initialTop}px`;
+            const renderedRect = card.getBoundingClientRect();
+            card.style.left = `${initialLeft + cardLeft - renderedRect.left}px`;
+            card.style.top = `${initialTop + cardTop - renderedRect.top}px`;
+          });
+        }
+      }
+    }
+
+    const baseCoverageHeight = coverage.getBoundingClientRect().height;
+    const panelReserve = Math.max(0, Math.ceil(panelTop + panelHeight + 20 - baseCoverageHeight));
+    coverage.style.setProperty("--route-northeast-panel-reserve", `${panelReserve}px`);
   }
 }
 
@@ -491,6 +537,48 @@ const AllRoutes = () => {
                 </div>
               </div>
             </div>
+          } westCard={
+            <div className="all-routes-northeast-card-placement all-routes-west-card-placement">
+              <div className="features-home-copy-section pricing-reference-body">
+                <div className="features-browse-comparison-grid">
+                  <button type="button" className="prb-area-card features-browse-moved-card all-routes-northeast-route-card all-routes-west-route-card" aria-label="Bangkok to Kanchanaburi City">
+                    <img src="/all-routes-assets/new-routes/KanchanaburiCityRiverKwaiBridge.webp" alt="Train crossing the Bridge over the River Kwai in Kanchanaburi" width="215" height="102" loading="lazy" />
+                    <div className="prb-route-card-info features-browse-moved-route-info">
+                      <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Kanchanaburi City</span></span></h3>
+                      <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 2.5 hrs</span><strong>฿3,200</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                    </div>
+                  </button>
+                  <button type="button" className="prb-area-card features-browse-moved-card all-routes-northeast-route-card all-routes-west-route-card" aria-label="Bangkok to River Kwai">
+                    <img src="/all-routes-assets/new-routes/RiverKwaiRiversideFloatingVillasMountainResort.webp" alt="Riverside villas beside the River Kwai with mountains in the distance" width="215" height="102" loading="lazy" />
+                    <div className="prb-route-card-info features-browse-moved-route-info">
+                      <h3 className="prb-pattaya-heading">Bangkok <span>⇄</span> River Kwai</h3>
+                      <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 2.5 hrs</span><strong>฿3,200</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                    </div>
+                  </button>
+                  <button type="button" className="prb-area-card features-browse-moved-card all-routes-northeast-route-card all-routes-west-route-card" aria-label="Bangkok to Sai Yok">
+                    <img src="/all-routes-assets/new-routes/SaiYokTwilightRiversideBungalowsMistyMountains.webp" alt="Twilight riverside bungalows beneath misty mountains in Sai Yok" width="215" height="102" loading="lazy" />
+                    <div className="prb-route-card-info features-browse-moved-route-info">
+                      <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Sai Yok</span></span></h3>
+                      <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 3.5 hrs</span><strong>฿3,900</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                    </div>
+                  </button>
+                  <button type="button" className="prb-area-card features-browse-moved-card all-routes-northeast-route-card all-routes-west-route-card" aria-label="Bangkok to Sangkhlaburi">
+                    <img src="/all-routes-assets/new-routes/SangkhlaburiMistySunriseMonBridge.webp" alt="Sunrise over the Mon Bridge in Sangkhlaburi" width="215" height="102" loading="lazy" />
+                    <div className="prb-route-card-info features-browse-moved-route-info">
+                      <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Sangkhlaburi</span></span></h3>
+                      <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 5.5 hrs</span><strong>฿5,500</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                    </div>
+                  </button>
+                  <button type="button" className="prb-area-card features-browse-moved-card all-routes-northeast-route-card all-routes-west-route-card" aria-label="Bangkok to Pilok (Ban E-Tong)">
+                    <img src="/all-routes-assets/new-routes/PilokBanETongMistyLakesideVillageDusk.webp" alt="Misty lakeside village at dusk in Pilok, Ban E-Tong" width="215" height="102" loading="lazy" />
+                    <div className="prb-route-card-info features-browse-moved-route-info">
+                      <h3 className="prb-airport-heading all-routes-pilok-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Pilok</span><span>(Ban E-Tong)</span></span></h3>
+                      <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 7 hrs</span><strong>฿6,500</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </div>
           } />
           <div className="all-routes-body-offset">
             <FeaturesHomeCopy
@@ -499,6 +587,7 @@ const AllRoutes = () => {
               sectionDescription="Select your pickup and drop-off areas to see the price."
               useAreaIcon
               showUtapaoCard
+              hideRiverKwaiCard
             />
           </div>
           <div ref={searchEmptyRef} className="all-routes-search-empty" hidden>
