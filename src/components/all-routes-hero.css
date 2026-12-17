@@ -191,6 +191,11 @@
   translate: 0 1400px !important;
 }
 
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-hua-hin-card,
+.all-routes-coverage-section .all-routes-body-offset .features-home-copy-section .features-browse-comparison-grid > .features-browse-moved-card.all-routes-phuket-card {
+  translate: 0 1900px !important;
+}
+
 .all-routes-body-offset .features-browse-amphawa-card .prb-duration {
   transform: translateY(-7px);
 }
@@ -448,6 +453,14 @@
   isolation: isolate;
   padding-bottom: var(--route-search-space, 0px);
   margin-bottom: calc(500px + var(--route-northeast-panel-reserve, 0px));
+}
+
+.all-routes-coverage-section.all-routes-hua-hin-phuket-shifted {
+  margin-bottom: calc(1000px + var(--route-northeast-panel-reserve, 0px));
+}
+
+.all-routes-coverage-section + .all-routes-premium-downstream {
+  padding-top: 900px;
 }
 
 .all-routes-coverage-section::before {

@@ -43,7 +43,12 @@
 }
 
 .all-routes-region-links .all-routes-south-marker {
-  transform: translateY(2150px);
+  position: relative;
+  transform: translateY(var(--route-south-marker-translate, 2150px));
+}
+
+.all-routes-region-links .all-routes-south-marker > .all-routes-south-card-placement {
+  top: calc(100% + 1px);
 }
 
 .all-routes-coverage-section .all-routes-region-link.all-routes-south-marker {
@@ -153,6 +158,116 @@
   transform: translateY(0px);
 }
 
+.all-routes-northeast-card-placement .all-routes-south-prachuap-card .prb-airport-heading {
+  display: grid !important;
+  grid-template-columns: max-content minmax(0, 1fr) !important;
+  grid-template-rows: repeat(3, 17px) !important;
+  align-items: center !important;
+  gap: 0 4px !important;
+  transform: translateY(-5px) !important;
+}
+
+.all-routes-northeast-card-placement .all-routes-south-prachuap-card .prb-airport-origin {
+  grid-area: 2 / 1 !important;
+  transform: translateY(5.35px) !important;
+}
+
+.all-routes-northeast-card-placement .all-routes-south-prachuap-card .prb-airport-destinations {
+  display: contents !important;
+}
+
+.all-routes-northeast-card-placement .all-routes-south-prachuap-card .prb-airport-destinations > span {
+  font-size: 15px;
+  transform: translateX(-34.421875px) !important;
+}
+
+.all-routes-northeast-card-placement .all-routes-south-prachuap-card .prb-airport-destinations > :first-child {
+  grid-area: 1 / 2 !important;
+}
+
+.all-routes-northeast-card-placement .all-routes-south-prachuap-card .prb-airport-destinations > :last-child {
+  grid-area: 3 / 2 !important;
+  transform: translate(-34.421875px, 7.9375px) !important;
+}
+
+.all-routes-northeast-card-placement .all-routes-south-lomprayah-card .prb-airport-heading {
+  transform: translateY(0px);
+}
+
+.all-routes-northeast-card-placement .all-routes-south-ranong-card .prb-airport-heading {
+  transform: translateY(0px);
+}
+
+.all-routes-northeast-card-placement .all-routes-south-donsak-card .all-routes-south-donsak-heading {
+  display: grid !important;
+  grid-template-columns: max-content minmax(0, 1fr) !important;
+  grid-template-rows: repeat(3, 17px) !important;
+  align-items: center !important;
+  gap: 0 4px !important;
+  transform: translateY(-5px) !important;
+}
+
+.all-routes-northeast-card-placement .all-routes-south-donsak-card .prb-airport-origin {
+  grid-area: 2 / 1 !important;
+  transform: translateY(5.35px) !important;
+}
+
+.all-routes-northeast-card-placement .all-routes-south-donsak-card .prb-airport-destinations {
+  display: contents !important;
+}
+
+.all-routes-northeast-card-placement .all-routes-south-donsak-card .prb-airport-destinations > span {
+  font-size: 15px;
+  transform: translateX(-34.421875px) !important;
+}
+
+.all-routes-northeast-card-placement .all-routes-south-donsak-card .prb-airport-destinations > :first-child {
+  grid-area: 1 / 2 !important;
+}
+
+.all-routes-northeast-card-placement .all-routes-south-donsak-card .prb-airport-destinations > :last-child {
+  grid-area: 3 / 2 !important;
+  font-size: 15px;
+  transform: translate(-34.421875px, 7.9375px) !important;
+}
+
+.all-routes-northeast-card-placement .all-routes-south-surakul-card .all-routes-south-surakul-heading {
+  display: grid !important;
+  grid-template-columns: max-content minmax(0, 1fr) !important;
+  grid-template-rows: repeat(3, 17px) !important;
+  align-items: center !important;
+  gap: 0 4px !important;
+  transform: translateY(-10px) !important;
+}
+
+.all-routes-northeast-card-placement .all-routes-south-surakul-card .prb-airport-origin {
+  grid-area: 2 / 1 !important;
+  transform: translateY(10.35px) !important;
+}
+
+.all-routes-northeast-card-placement .all-routes-south-surakul-card .prb-airport-destinations {
+  display: contents !important;
+}
+
+.all-routes-northeast-card-placement .all-routes-south-surakul-card .prb-airport-destinations > span {
+  font-size: 15px;
+}
+
+.all-routes-northeast-card-placement .all-routes-south-surakul-card .prb-airport-destinations > :first-child {
+  grid-area: 1 / 2 !important;
+  transform: translate(-66.859375px, 5px) !important;
+}
+
+.all-routes-northeast-card-placement .all-routes-south-surakul-card .prb-airport-destinations > :last-child {
+  grid-area: 3 / 2 !important;
+  white-space: nowrap !important;
+  transform: translate(-71.390625px, 15.4375px) !important;
+}
+
+.all-routes-northeast-card-placement .all-routes-south-surakul-card .prb-route-card-bottom {
+  transform: translateY(1.25px);
+}
+
 .all-routes-northeast-card-placement .all-routes-northeast-route-card .prb-route-card-bottom {
   position: absolute;
   inset: auto 13px 1.625px;
@@ -174,6 +289,10 @@
 .all-routes-northeast-card-placement .all-routes-northeast-route-card .prb-card-arrow {
   margin-left: 0;
   transform: none !important;
+}
+
+.all-routes-northeast-card-placement .all-routes-south-donsak-card .prb-card-arrow {
+  transform: translateY(2px) !important;
 }
 
 .all-routes-northeast-card-placement .all-routes-northeast-route-card-tenth .prb-card-arrow {

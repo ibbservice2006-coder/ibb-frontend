@@ -18,7 +18,7 @@ const regions = [
 
 const RegionPin = () => <img className="all-routes-region-pin" src="/all-routes-assets/location1-gold.png" alt="" aria-hidden="true" />;
 
-const AllRoutesRegionLinks = ({ bangkokCards, northeastCard, westCard }: { bangkokCards: ReactNode; northeastCard: ReactNode; westCard: ReactNode }) => {
+const AllRoutesRegionLinks = ({ bangkokCards, northeastCard, southCard, westCard }: { bangkokCards: ReactNode; northeastCard: ReactNode; southCard: ReactNode; westCard: ReactNode }) => {
   const centralRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -76,6 +76,7 @@ const AllRoutesRegionLinks = ({ bangkokCards, northeastCard, westCard }: { bangk
             <span id={region === "Bangkok" ? "all-routes-bangkok-heading" : undefined}>{region}</span>
             {region === "Bangkok" && bangkokCards}
             {region === "The Northeast of Thailand" && northeastCard}
+            {region === "The South of Thailand" && southCard}
             {region === "The West of Thailand" && westCard}
           </div>
         ))}

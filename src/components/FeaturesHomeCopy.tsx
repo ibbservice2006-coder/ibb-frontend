@@ -28,6 +28,7 @@ interface FeaturesProps {
   useAreaIcon?: boolean;
   showUtapaoCard?: boolean;
   hideRiverKwaiCard?: boolean;
+  hideHuaHinCard?: boolean;
 }
 
 type VehicleCard = {
@@ -40,7 +41,7 @@ type VehicleCard = {
   alt: string;
 };
 
-const Features = ({ compact = false, vehicleType = "car", showAllRoutesButton = true, sectionTitle = "Popular Routes", sectionDescription = "Most requested routes with fixed prices.", useAreaIcon = false, showUtapaoCard = false, hideRiverKwaiCard = false }: FeaturesProps) => {
+const Features = ({ compact = false, vehicleType = "car", showAllRoutesButton = true, sectionTitle = "Popular Routes", sectionDescription = "Most requested routes with fixed prices.", useAreaIcon = false, showUtapaoCard = false, hideRiverKwaiCard = false, hideHuaHinCard = false }: FeaturesProps) => {
   const { t } = useLevel2Language();
   const navigate = useNavigate();
 
@@ -204,7 +205,13 @@ const Features = ({ compact = false, vehicleType = "car", showAllRoutesButton = 
                 <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 3 hrs</span><strong>{typeof banPhePrice === "number" ? `฿${banPhePrice.toLocaleString("en-US")}` : banPhePrice}</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
               </div>
             </button>
-            <button type="button" className="prb-area-card features-browse-moved-card">
+            <button
+              type="button"
+              className="prb-area-card features-browse-moved-card"
+              aria-hidden={hideHuaHinCard || undefined}
+              tabIndex={hideHuaHinCard ? -1 : undefined}
+              style={hideHuaHinCard ? { visibility: "hidden", pointerEvents: "none" } : undefined}
+            >
               <img src="/pricing-reference/hua-hin-home.webp" alt="Bangkok to Hua Hin" width="215" height="102" loading="lazy" />
               <div className="prb-route-card-info features-browse-moved-route-info">
                 <h3 className="prb-pattaya-heading">Bangkok <span>⇄</span> Hua Hin</h3>

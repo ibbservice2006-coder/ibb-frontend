@@ -38,6 +38,14 @@ function positionCentralCards(coverage: HTMLElement, grid: HTMLElement) {
   const heading = coverage.querySelector<HTMLElement>(".all-routes-central-heading");
   const bangkokCards = [...coverage.querySelectorAll<HTMLElement>(".all-routes-bangkok-grid .features-browse-moved-card")];
   const cards = [...grid.querySelectorAll<HTMLElement>(":scope > .features-browse-moved-card")];
+  cards.forEach((card) => {
+    const title = card.querySelector("h3")?.innerText.replace(/\s+/g, " ") ?? "";
+    card.classList.toggle("all-routes-hua-hin-card", title.includes("Hua Hin"));
+    card.classList.toggle("all-routes-phuket-card", title.includes("Phuket"));
+  });
+  const hasHuaHinAndPhuket = cards.some((card) => card.classList.contains("all-routes-hua-hin-card"))
+    && cards.some((card) => card.classList.contains("all-routes-phuket-card"));
+  coverage.classList.toggle("all-routes-hua-hin-phuket-shifted", hasHuaHinAndPhuket);
   if (!heading || bangkokCards.length === 0 || cards.length === 0) return;
 
   const centralCards = CENTRAL_CARD_NAMES.flatMap((name) => cards.filter((card) => card.querySelector("h3")?.innerText.replace(/\s+/g, " ").includes(name)));
@@ -228,6 +236,49 @@ function positionCentralCards(coverage: HTMLElement, grid: HTMLElement) {
             const cardLeft = xPositions[column] ?? xPositions[0] ?? 0;
             const cardTop = firstCardRect.top + row * (referenceHeight + RESULT_GAP);
             const positionOriginRect = card.offsetParent?.getBoundingClientRect() ?? westCardPlacement.getBoundingClientRect();
+            const initialLeft = cardLeft - positionOriginRect.left;
+            const initialTop = cardTop - positionOriginRect.top;
+            card.style.left = `${initialLeft}px`;
+            card.style.top = `${initialTop}px`;
+            const renderedRect = card.getBoundingClientRect();
+            card.style.left = `${initialLeft + cardLeft - renderedRect.left}px`;
+            card.style.top = `${initialTop + cardTop - renderedRect.top}px`;
+          });
+        }
+      }
+
+      const southHeading = [...coverage.querySelectorAll<HTMLElement>(".all-routes-region-link")]
+        .find((link) => link.querySelector("span")?.innerText.trim() === "The South of Thailand");
+      if (southHeading) {
+        const southRect = southHeading.getBoundingClientRect();
+        const currentSouthShiftValue = Number.parseFloat(southHeading.style.getPropertyValue("--route-south-marker-translate"));
+        const currentSouthShift = Number.isFinite(currentSouthShiftValue) ? currentSouthShiftValue : 2150;
+        const southPinTop = southHeading.querySelector<HTMLElement>(".all-routes-region-pin")?.getBoundingClientRect().top ?? southRect.top;
+        const pinTopOffset = southPinTop - southRect.top;
+        const targetSouthTop = coverageRect.top + panelTop + panelHeight + 20 - pinTopOffset;
+        southHeading.style.setProperty(
+          "--route-south-marker-translate",
+          `${currentSouthShift + targetSouthTop - southRect.top}px`,
+        );
+
+        const southCardPlacement = southHeading.querySelector<HTMLElement>(".all-routes-south-card-placement");
+        const southCards = southCardPlacement
+          ? [...southCardPlacement.querySelectorAll<HTMLElement>(".all-routes-south-route-card")]
+          : [];
+        const westReferenceCard = coverage.querySelector<HTMLElement>(".all-routes-west-card-placement .all-routes-west-route-card");
+        if (southCardPlacement && southCards.length > 0 && westReferenceCard) {
+          const currentLeft = Number.parseFloat(getComputedStyle(southCardPlacement).left) || 0;
+          const correction = westReferenceCard.getBoundingClientRect().left - southCards[0].getBoundingClientRect().left;
+          southCardPlacement.style.left = `${currentLeft + correction}px`;
+
+          const firstSouthCardRect = southCards[0].getBoundingClientRect();
+          southCards.slice(1).forEach((card, index) => {
+            const slot = index + 1;
+            const column = slot % xPositions.length;
+            const row = Math.floor(slot / xPositions.length);
+            const cardLeft = xPositions[column] ?? xPositions[0] ?? 0;
+            const cardTop = firstSouthCardRect.top + row * (referenceHeight + RESULT_GAP);
+            const positionOriginRect = card.offsetParent?.getBoundingClientRect() ?? southCardPlacement.getBoundingClientRect();
             const initialLeft = cardLeft - positionOriginRect.left;
             const initialTop = cardTop - positionOriginRect.top;
             card.style.left = `${initialLeft}px`;
@@ -579,6 +630,111 @@ const AllRoutes = () => {
                 </div>
               </div>
             </div>
+          } southCard={
+            <div className="all-routes-northeast-card-placement all-routes-south-card-placement">
+              <div className="features-home-copy-section pricing-reference-body">
+                <div className="features-browse-comparison-grid">
+                  <button type="button" className="prb-area-card features-browse-moved-card all-routes-northeast-route-card all-routes-south-route-card" aria-label="Bangkok to Phetchaburi City">
+                    <img src="/all-routes-assets/new-routes/PhetchaburiCityKhaoWangTwilight.webp" alt="Khao Wang hill and temples at twilight in Phetchaburi City" width="215" height="102" loading="lazy" />
+                    <div className="prb-route-card-info features-browse-moved-route-info">
+                      <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Phetchaburi City</span></span></h3>
+                      <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 2.5 hrs</span><strong>฿3,500</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                    </div>
+                  </button>
+                  <button type="button" className="prb-area-card features-browse-moved-card all-routes-northeast-route-card all-routes-south-route-card" aria-label="Bangkok to Cha-am">
+                    <img src="/all-routes-assets/new-routes/ChaAmBeachSunnyStripedUmbrellas.webp" alt="Sunny beach with striped umbrellas at Cha-am" width="215" height="102" loading="lazy" />
+                    <div className="prb-route-card-info features-browse-moved-route-info">
+                      <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Cha-am</span></span></h3>
+                      <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 3 hrs</span><strong>฿3,800</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                    </div>
+                  </button>
+                  <button type="button" className="prb-area-card features-browse-moved-card all-routes-northeast-route-card all-routes-south-route-card" aria-label="Bangkok to Hua Hin">
+                    <img src="/pricing-reference/hua-hin-home.webp" alt="Bangkok to Hua Hin" width="215" height="102" loading="lazy" />
+                    <div className="prb-route-card-info features-browse-moved-route-info">
+                      <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Hua Hin</span></span></h3>
+                      <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 2.5 hrs</span><strong>฿3,500</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                    </div>
+                  </button>
+                  <button type="button" className="prb-area-card features-browse-moved-card all-routes-northeast-route-card all-routes-south-route-card" aria-label="Bangkok to Pranburi">
+                    <img src="/all-routes-assets/new-routes/PranburiKhaoKalokBeach.webp" alt="Panoramic Khao Kalok beach and resort coastline in Pranburi" width="215" height="102" loading="lazy" />
+                    <div className="prb-route-card-info features-browse-moved-route-info">
+                      <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Pranburi</span></span></h3>
+                      <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 3.5 hrs</span><strong>฿4,200</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                    </div>
+                  </button>
+                  <button type="button" className="prb-area-card features-browse-moved-card all-routes-northeast-route-card all-routes-south-route-card" aria-label="Bangkok to Sam Roi Yot">
+                    <img src="/all-routes-assets/new-routes/SamRoiYotPhrayaNakhonCave.webp" alt="Sunlit Thai pavilion inside Phraya Nakhon Cave in Sam Roi Yot" width="215" height="102" loading="lazy" />
+                    <div className="prb-route-card-info features-browse-moved-route-info">
+                      <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Sam Roi Yot</span></span></h3>
+                      <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 4 hrs</span><strong>฿4,800</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                    </div>
+                  </button>
+                  <button type="button" className="prb-area-card features-browse-moved-card all-routes-northeast-route-card all-routes-south-route-card all-routes-south-prachuap-card" aria-label="Bangkok to Prachuap Khiri Khan City (Ao Manao)">
+                    <img src="/all-routes-assets/new-routes/PrachuapKhiriKhanAoManao.webp" alt="Aerial view of Ao Manao Bay in Prachuap Khiri Khan City" width="215" height="102" loading="lazy" />
+                    <div className="prb-route-card-info features-browse-moved-route-info">
+                      <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Prachuap Khiri Khan City</span><span>(Ao Manao)</span></span></h3>
+                      <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 5 hrs</span><strong>฿5,500</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                    </div>
+                  </button>
+                  <button type="button" className="prb-area-card features-browse-moved-card all-routes-northeast-route-card all-routes-south-route-card all-routes-south-lomprayah-card" aria-label="Bangkok to Lomprayah Pier (To Koh Tao)">
+                    <img src="/all-routes-assets/new-routes/LomprayahPierKohTao.webp" alt="Lomprayah Pier entrance at Thung Makham Noi in Chumphon" width="215" height="102" loading="lazy" />
+                    <div className="prb-route-card-info features-browse-moved-route-info">
+                      <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Lomprayah Pier</span><span>(To Koh Tao)</span></span></h3>
+                      <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 6 hrs</span><strong>฿6,000</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                    </div>
+                  </button>
+                  <button type="button" className="prb-area-card features-browse-moved-card all-routes-northeast-route-card all-routes-south-route-card all-routes-south-ranong-card" aria-label="Bangkok to Ranong (City & Piers) (To Koh Phayam)">
+                    <img src="/all-routes-assets/new-routes/RanongOldTownToIslandFerry.webp" alt="Ranong old town street and ferry on the way to Koh Phayam" width="215" height="102" loading="lazy" />
+                    <div className="prb-route-card-info features-browse-moved-route-info">
+                      <h3 className="prb-airport-heading all-routes-south-ranong-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Ranong (City &amp; Piers)</span><span>(To Koh Phayam)</span></span></h3>
+                      <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 10 hrs</span><strong>฿11,500</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                    </div>
+                  </button>
+                  <button type="button" className="prb-area-card features-browse-moved-card all-routes-northeast-route-card all-routes-south-route-card" aria-label="Bangkok to Surat Thani City">
+                    <img src="/all-routes-assets/new-routes/SuratThaniClockToweratTwilight.webp" alt="Surat Thani City clock tower at twilight" width="215" height="102" loading="lazy" />
+                    <div className="prb-route-card-info features-browse-moved-route-info">
+                      <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Surat Thani City</span></span></h3>
+                      <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 9.5 hrs</span><strong>฿10,000</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                    </div>
+                  </button>
+                  <button type="button" className="prb-area-card features-browse-moved-card all-routes-northeast-route-card all-routes-south-route-card all-routes-south-donsak-card" aria-label="Bangkok to Donsak (Town &amp; Piers) (To Koh Samui, Koh Phangan)">
+                    <img src="/all-routes-assets/new-routes/ModernCatamaranatTropicalHarbor.webp" alt="Catamaran at a tropical harbor" width="215" height="102" loading="lazy" />
+                    <div className="prb-route-card-info features-browse-moved-route-info">
+                      <h3 className="prb-airport-heading all-routes-south-donsak-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Donsak (Town &amp; Piers)</span><span>(To Koh Samui, Koh Phangan)</span></span></h3>
+                      <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 11 hrs</span><strong>฿12,500</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                    </div>
+                  </button>
+                  <button type="button" className="prb-area-card features-browse-moved-card all-routes-northeast-route-card all-routes-south-route-card" aria-label="Bangkok to Khao Sok">
+                    <img src="/all-routes-assets/new-routes/TropicalResortAmidstMistyKarstMountains.webp" alt="Resort among the karst mountains of Khao Sok" width="215" height="102" loading="lazy" />
+                    <div className="prb-route-card-info features-browse-moved-route-info">
+                      <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Khao Sok</span></span></h3>
+                      <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 10.5 hrs</span><strong>฿11,500</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                    </div>
+                  </button>
+                  <button type="button" className="prb-area-card features-browse-moved-card all-routes-northeast-route-card all-routes-south-route-card" aria-label="Bangkok to Cheow Lan Lake (Pier)">
+                    <img src="/all-routes-assets/new-routes/CheowLanLakePierandKarstIslands.webp" alt="Cheow Lan Lake pier and limestone karst islands" width="215" height="102" loading="lazy" />
+                    <div className="prb-route-card-info features-browse-moved-route-info">
+                      <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Cheow Lan Lake (Pier)</span></span></h3>
+                      <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 11 hrs</span><strong>฿12,000</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                    </div>
+                  </button>
+                  <button type="button" className="prb-area-card features-browse-moved-card all-routes-northeast-route-card all-routes-south-route-card" aria-label="Bangkok to Phang Nga City">
+                    <img src="/all-routes-assets/new-routes/ThaiTownRoadBeneathLimestoneMountain.webp" alt="Phang Nga City street beneath a limestone mountain" width="215" height="102" loading="lazy" />
+                    <div className="prb-route-card-info features-browse-moved-route-info">
+                      <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Phang Nga City</span></span></h3>
+                      <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 10.5 hrs</span><strong>฿11,000</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                    </div>
+                  </button>
+                  <button type="button" className="prb-area-card features-browse-moved-card all-routes-northeast-route-card all-routes-south-route-card all-routes-south-surakul-card" aria-label="Bangkok to Surakul Pier (Phang Nga Bay) (Koh Panyee, Khao Tapu)">
+                    <img src="/all-routes-assets/new-routes/SurakulPierColorfulLongTailBoatWaterfront.webp" alt="Surakul Pier with a colorful long-tail boat on the waterfront" width="215" height="102" loading="lazy" />
+                    <div className="prb-route-card-info features-browse-moved-route-info">
+                      <h3 className="prb-airport-heading all-routes-south-surakul-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Surakul Pier (Phang Nga Bay)</span><span>(Koh Panyee, Khao Tapu)</span></span></h3>
+                      <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 10.5 hrs</span><strong>฿11,500</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </div>
           } />
           <div className="all-routes-body-offset">
             <FeaturesHomeCopy
@@ -588,6 +744,7 @@ const AllRoutes = () => {
               useAreaIcon
               showUtapaoCard
               hideRiverKwaiCard
+              hideHuaHinCard
             />
           </div>
           <div ref={searchEmptyRef} className="all-routes-search-empty" hidden>
@@ -597,14 +754,16 @@ const AllRoutes = () => {
           </div>
           <p ref={searchStatusRef} className="all-routes-search-status sr-only" role="status" />
         </section>
-        <About />
-        <Services />
-        <Features />
-        <Pricing selectedVehicle={selectedVehicle} onVehicleChange={setSelectedVehicle}>
-          <ImpressiveService titleOverride="Recommended Passenger & Luggage Capacity" descriptionOverride="Capacity shown is a recommendation, not a restriction or guarantee. Actual comfort and luggage capacity may vary depending on passenger size, age, seating arrangement, and luggage size." />
-          <Features compact vehicleType={selectedVehicle} />
-        </Pricing>
-        <BookingSection selectedVehicle={selectedVehicle} />
+        <div className="all-routes-premium-downstream">
+          <About />
+          <Services />
+          <Features />
+          <Pricing selectedVehicle={selectedVehicle} onVehicleChange={setSelectedVehicle}>
+            <ImpressiveService titleOverride="Recommended Passenger & Luggage Capacity" descriptionOverride="Capacity shown is a recommendation, not a restriction or guarantee. Actual comfort and luggage capacity may vary depending on passenger size, age, seating arrangement, and luggage size." />
+            <Features compact vehicleType={selectedVehicle} />
+          </Pricing>
+          <BookingSection selectedVehicle={selectedVehicle} />
+        </div>
       </main>
       <Footer />
     </div>
