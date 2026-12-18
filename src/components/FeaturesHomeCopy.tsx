@@ -29,6 +29,9 @@ interface FeaturesProps {
   showUtapaoCard?: boolean;
   hideRiverKwaiCard?: boolean;
   hideHuaHinCard?: boolean;
+  phuketCardImage?: string;
+  phuketCardAlt?: string;
+  phuketCardTitle?: string;
 }
 
 type VehicleCard = {
@@ -41,7 +44,7 @@ type VehicleCard = {
   alt: string;
 };
 
-const Features = ({ compact = false, vehicleType = "car", showAllRoutesButton = true, sectionTitle = "Popular Routes", sectionDescription = "Most requested routes with fixed prices.", useAreaIcon = false, showUtapaoCard = false, hideRiverKwaiCard = false, hideHuaHinCard = false }: FeaturesProps) => {
+const Features = ({ compact = false, vehicleType = "car", showAllRoutesButton = true, sectionTitle = "Popular Routes", sectionDescription = "Most requested routes with fixed prices.", useAreaIcon = false, showUtapaoCard = false, hideRiverKwaiCard = false, hideHuaHinCard = false, phuketCardImage, phuketCardAlt, phuketCardTitle }: FeaturesProps) => {
   const { t } = useLevel2Language();
   const navigate = useNavigate();
 
@@ -253,9 +256,14 @@ const Features = ({ compact = false, vehicleType = "car", showAllRoutesButton = 
               </div>
             </button>
             <button type="button" className="prb-area-card features-browse-moved-card">
-              <img src="/pricing-reference/phuket-home.webp" alt="Bangkok to Phuket Old Town" width="215" height="102" loading="lazy" />
+              <img src={phuketCardImage ?? "/pricing-reference/phuket-home.webp"} alt={phuketCardAlt ?? "Bangkok to Phuket Old Town"} width="215" height="102" loading="lazy" />
               <div className="prb-route-card-info features-browse-moved-route-info">
-                <h3 className="prb-pattaya-heading">Bangkok <span>⇄</span> Phuket</h3>
+                <h3 className={phuketCardTitle ? "prb-airport-heading" : "prb-pattaya-heading"}>
+                  {phuketCardTitle === "Patong / Karon / Kata Beach" ? <>
+                    <span className="prb-airport-origin">Bangkok ⇄</span>
+                    <span className="prb-airport-destinations"><span>Patong / Karon</span><span>Kata Beach</span></span>
+                  </> : <>Bangkok <span>⇄</span> {phuketCardTitle ?? "Phuket"}</>}
+                </h3>
                 <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 12 hrs</span><strong>{typeof phuketPrice === "number" ? `฿${phuketPrice.toLocaleString("en-US")}` : phuketPrice}</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
               </div>
             </button>

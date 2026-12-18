@@ -209,6 +209,12 @@
   transform: translateY(14px);
 }
 
+.all-routes-phuket-card .all-routes-phuket-beaches-title {
+  font-size: 13px;
+  gap: 4px;
+  white-space: nowrap;
+}
+
 .all-route-card .prb-route-card-bottom > strong {
   font-size: 20px;
 }

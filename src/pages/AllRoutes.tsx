@@ -41,7 +41,7 @@ function positionCentralCards(coverage: HTMLElement, grid: HTMLElement) {
   cards.forEach((card) => {
     const title = card.querySelector("h3")?.innerText.replace(/\s+/g, " ") ?? "";
     card.classList.toggle("all-routes-hua-hin-card", title.includes("Hua Hin"));
-    card.classList.toggle("all-routes-phuket-card", title.includes("Phuket"));
+    card.classList.toggle("all-routes-phuket-card", title.includes("Phuket") || title.includes("Patong / Karon"));
   });
   const hasHuaHinAndPhuket = cards.some((card) => card.classList.contains("all-routes-hua-hin-card"))
     && cards.some((card) => card.classList.contains("all-routes-phuket-card"));
@@ -291,6 +291,19 @@ function positionCentralCards(coverage: HTMLElement, grid: HTMLElement) {
       }
     }
 
+    const patongCard = cards.find((card) => card.classList.contains("all-routes-phuket-card"));
+    const sametCard = coverage.querySelector<HTMLElement>(".all-routes-south-samet-card");
+    if (patongCard && sametCard) {
+      const sametRect = sametCard.getBoundingClientRect();
+      patongCard.style.setProperty("translate", "none", "important");
+      patongCard.style.setProperty("transform", `scale(${scale})`, "important");
+      patongCard.style.setProperty("transform-origin", "top left", "important");
+      const baseRect = patongCard.getBoundingClientRect();
+      const targetLeft = sametRect.left;
+      const targetTop = sametRect.bottom + RESULT_GAP;
+      patongCard.style.setProperty("translate", `${targetLeft - baseRect.left}px ${targetTop - baseRect.top}px`, "important");
+    }
+
     const baseCoverageHeight = coverage.getBoundingClientRect().height;
     const panelReserve = Math.max(0, Math.ceil(panelTop + panelHeight + 20 - baseCoverageHeight));
     coverage.style.setProperty("--route-northeast-panel-reserve", `${panelReserve}px`);
@@ -404,6 +417,7 @@ function attachRouteSearch(coverage: HTMLElement, status: HTMLParagraphElement, 
     shown.forEach((card, i) => {
       card.dataset.allRoutesSearchResult = "";
       card.style.setProperty("--route-search-scale", String(targets[i].scale));
+      if (card.classList.contains("all-routes-phuket-card")) card.style.removeProperty("translate");
     });
     const current = shown.map((card) => card.getBoundingClientRect());
     shown.forEach((card, i) => {
@@ -732,6 +746,48 @@ const AllRoutes = () => {
                       <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 10.5 hrs</span><strong>฿11,500</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
                     </div>
                   </button>
+                  <button type="button" className="prb-area-card features-browse-moved-card all-routes-northeast-route-card all-routes-south-route-card all-routes-south-natai-card" aria-label="Bangkok to Natai Beach (Phang Nga)">
+                    <img src="/all-routes-assets/new-routes/NataiBeachPhangNga.webp" alt="Aerial view of Natai Beach in Phang Nga" width="215" height="102" loading="lazy" />
+                    <div className="prb-route-card-info features-browse-moved-route-info">
+                      <h3 className="prb-airport-heading all-routes-south-natai-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Natai Beach</span><span>(Phang Nga)</span></span></h3>
+                      <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 11 hrs</span><strong>฿12,000</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                    </div>
+                  </button>
+                  <button type="button" className="prb-area-card features-browse-moved-card all-routes-northeast-route-card all-routes-south-route-card all-routes-south-samet-card" aria-label="Bangkok to Samet Nangshe (Phang Nga)">
+                    <img src="/all-routes-assets/new-routes/SametNangshePhangNga.webp" alt="Panoramic view of Phang Nga Bay from Samet Nangshe viewpoint" width="215" height="102" loading="lazy" />
+                    <div className="prb-route-card-info features-browse-moved-route-info">
+                      <h3 className="prb-airport-heading all-routes-south-samet-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Samet Nangshe</span><span>(Phang Nga)</span></span></h3>
+                      <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 11 hrs</span><strong>฿12,500</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                    </div>
+                  </button>
+                  <button type="button" className="prb-area-card features-browse-moved-card all-routes-northeast-route-card all-routes-south-route-card all-routes-south-thap-lamu-card" aria-label="Bangkok to Thap Lamu Pier (Similan Islands)">
+                    <img src="/all-routes-assets/new-routes/ThapLamuPierSimilanIslands.webp" alt="Thap Lamu Pier waterfront and boats heading to the Similan Islands" width="215" height="102" loading="lazy" />
+                    <div className="prb-route-card-info features-browse-moved-route-info">
+                      <h3 className="prb-airport-heading all-routes-south-thap-lamu-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Thap Lamu Pier</span><span>(Similan Islands)</span></span></h3>
+                      <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 11 hrs</span><strong>฿13,000</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                    </div>
+                  </button>
+                  <button type="button" className="prb-area-card features-browse-moved-card all-routes-northeast-route-card all-routes-south-route-card" aria-label="Bangkok to Khao Lak">
+                    <img src="/all-routes-assets/new-routes/KhaoLakCoastalResortPanorama.webp" alt="Aerial view of the Khao Lak coastline and resort" width="215" height="102" loading="lazy" />
+                    <div className="prb-route-card-info features-browse-moved-route-info">
+                      <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Khao Lak</span></span></h3>
+                      <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 11 hrs</span><strong>฿12,500</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                    </div>
+                  </button>
+                  <button type="button" className="prb-area-card features-browse-moved-card all-routes-northeast-route-card all-routes-south-route-card all-routes-south-khura-buri-card" aria-label="Bangkok to Khura Buri Pier (Surin Islands)">
+                    <img src="/all-routes-assets/new-routes/KhuraBuriPierSurinIslands.webp" alt="Coastal harbor pier with passenger boats and green mountains" width="215" height="102" loading="lazy" />
+                    <div className="prb-route-card-info features-browse-moved-route-info">
+                      <h3 className="prb-airport-heading all-routes-south-khura-buri-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Khura Buri Pier</span><span>(Surin Islands)</span></span></h3>
+                      <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 11 hrs</span><strong>฿13,000</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                    </div>
+                  </button>
+                  <button type="button" className="prb-area-card features-browse-moved-card all-routes-northeast-route-card all-routes-south-route-card all-routes-south-rassada-pier-card" aria-label="Bangkok to Phuket Town or Rassada Pier (Phi Phi Islands)">
+                    <img src="/all-routes-assets/new-routes/PhuketTownRassadaPierPhiPhiIslands.webp" alt="Composite view of Phuket Old Town and Rassada Pier with passenger boats" width="215" height="102" loading="lazy" />
+                    <div className="prb-route-card-info features-browse-moved-route-info">
+                      <h3 className="prb-airport-heading all-routes-south-rassada-pier-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Phuket Town</span><span>Rassada Pier (Phi Phi Islands)</span></span></h3>
+                      <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 12 hrs</span><strong>฿13,500</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+                    </div>
+                  </button>
                 </div>
               </div>
             </div>
@@ -745,6 +801,9 @@ const AllRoutes = () => {
               showUtapaoCard
               hideRiverKwaiCard
               hideHuaHinCard
+              phuketCardImage="/all-routes-assets/new-routes/PatongKaronKataBeach.webp"
+              phuketCardAlt="Aerial panorama of Patong Beach and Phuket's western beachfront"
+              phuketCardTitle="Patong / Karon / Kata Beach"
             />
           </div>
           <div ref={searchEmptyRef} className="all-routes-search-empty" hidden>

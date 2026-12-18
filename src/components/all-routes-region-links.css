@@ -268,6 +268,54 @@
   transform: translateY(1.25px);
 }
 
+.all-routes-northeast-card-placement .all-routes-south-natai-card .all-routes-south-natai-heading {
+  transform: translateY(0px);
+}
+
+.all-routes-northeast-card-placement .all-routes-south-samet-card .all-routes-south-samet-heading {
+  transform: translateY(0px);
+}
+
+.all-routes-northeast-card-placement .all-routes-south-thap-lamu-card .all-routes-south-thap-lamu-heading {
+  transform: translateY(0px);
+}
+
+.all-routes-northeast-card-placement .all-routes-south-khura-buri-card .all-routes-south-khura-buri-heading {
+  transform: translateY(0px);
+}
+
+.all-routes-northeast-card-placement .all-routes-south-rassada-pier-card .prb-airport-heading {
+  display: grid !important;
+  grid-template-columns: max-content minmax(0, 1fr) !important;
+  grid-template-rows: repeat(3, 17px) !important;
+  align-items: center !important;
+  gap: 0 4px !important;
+  transform: translateY(-5px) !important;
+}
+
+.all-routes-northeast-card-placement .all-routes-south-rassada-pier-card .prb-airport-origin {
+  grid-area: 2 / 1 !important;
+  transform: translateY(5.35px) !important;
+}
+
+.all-routes-northeast-card-placement .all-routes-south-rassada-pier-card .prb-airport-destinations {
+  display: contents !important;
+}
+
+.all-routes-northeast-card-placement .all-routes-south-rassada-pier-card .prb-airport-destinations > span {
+  font-size: 15px;
+  transform: translateX(-34.421875px) !important;
+}
+
+.all-routes-northeast-card-placement .all-routes-south-rassada-pier-card .prb-airport-destinations > :first-child {
+  grid-area: 1 / 2 !important;
+}
+
+.all-routes-northeast-card-placement .all-routes-south-rassada-pier-card .prb-airport-destinations > :last-child {
+  grid-area: 3 / 2 !important;
+  transform: translate(-34.421875px, 7.9375px) !important;
+}
+
 .all-routes-northeast-card-placement .all-routes-northeast-route-card .prb-route-card-bottom {
   position: absolute;
   inset: auto 13px 1.625px;
@@ -453,6 +501,40 @@
   min-height: 100px;
   box-sizing: border-box;
   flex-direction: column;
+}
+
+.all-routes-phuket-card .prb-route-card-info {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100px;
+  min-height: 100px;
+  box-sizing: border-box;
+  flex-direction: column;
+}
+
+.all-routes-phuket-card .prb-route-card-bottom {
+  position: absolute;
+  inset: auto 13px 1.625px;
+  flex-wrap: nowrap;
+  gap: 9px;
+  transform: translateY(-2px);
+}
+
+.all-routes-phuket-card .prb-duration {
+  width: auto;
+  align-self: center;
+  transform: translateY(1.75px) !important;
+}
+
+.all-routes-phuket-card .prb-route-card-bottom > strong {
+  margin-left: auto;
+  transform: translateY(2px) !important;
+}
+
+.all-routes-phuket-card .prb-card-arrow {
+  margin-left: 0;
+  transform: none !important;
 }
 
 @media (max-width: 560px) {
