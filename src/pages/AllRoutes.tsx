@@ -304,6 +304,25 @@ function positionCentralCards(coverage: HTMLElement, grid: HTMLElement) {
       patongCard.style.setProperty("translate", `${targetLeft - baseRect.left}px ${targetTop - baseRect.top}px`, "important");
     }
 
+    const patongClonePlacement = coverage.querySelector<HTMLElement>(".all-routes-patong-clones-placement");
+    const patongClones = [...coverage.querySelectorAll<HTMLButtonElement>(".all-routes-patong-clone-card")];
+    if (patongCard && patongClonePlacement) {
+      const coverageRect = coverage.getBoundingClientRect();
+      const patongRect = patongCard.getBoundingClientRect();
+      patongClonePlacement.style.left = `${patongRect.left - coverageRect.left}px`;
+      patongClonePlacement.style.top = `${patongRect.top - coverageRect.top}px`;
+      patongClones.forEach((clone, index) => {
+        const slot = index + 1;
+        const column = slot % xPositions.length;
+        const row = Math.floor(slot / xPositions.length);
+        const targetLeft = xPositions[column] ?? xPositions[0] ?? patongRect.left;
+        clone.style.left = `${targetLeft - patongRect.left}px`;
+        clone.style.top = `${row * (referenceHeight + RESULT_GAP)}px`;
+        clone.style.setProperty("transform", `scale(${scale})`, "important");
+        clone.style.setProperty("transform-origin", "top left", "important");
+      });
+    }
+
     const baseCoverageHeight = coverage.getBoundingClientRect().height;
     const panelReserve = Math.max(0, Math.ceil(panelTop + panelHeight + 20 - baseCoverageHeight));
     coverage.style.setProperty("--route-northeast-panel-reserve", `${panelReserve}px`);
@@ -334,6 +353,7 @@ function attachRouteSearch(coverage: HTMLElement, status: HTMLParagraphElement, 
   const cards = [
     ...grid.querySelectorAll<HTMLButtonElement>(":scope > .features-browse-moved-card"),
     ...coverage.querySelectorAll<HTMLButtonElement>(".all-routes-bangkok-grid .features-browse-moved-card"),
+    ...coverage.querySelectorAll<HTMLButtonElement>(".all-routes-patong-clone-card"),
   ];
   const originalLabel = field.getAttribute("aria-label");
   const originalReadOnly = field.readOnly;
@@ -376,6 +396,7 @@ function attachRouteSearch(coverage: HTMLElement, status: HTMLParagraphElement, 
 
     const words = searchWords(query);
     const matching = cards.filter((card) => {
+      if (card.classList.contains("all-routes-phuket-card") && !card.classList.contains("all-routes-patong-clone-card")) return false;
       const titleWords = searchWords(card.querySelector("h3")?.innerText ?? "");
       return words.length > 0 && words.every((word) => titleWords.some((titleWord) => titleWord.startsWith(word)));
     });
@@ -421,8 +442,10 @@ function attachRouteSearch(coverage: HTMLElement, status: HTMLParagraphElement, 
     });
     const current = shown.map((card) => card.getBoundingClientRect());
     shown.forEach((card, i) => {
-      card.style.setProperty("--route-search-x", `${targets[i].x - current[i].left}px`);
-      card.style.setProperty("--route-search-y", `${targets[i].y - current[i].top}px`);
+      const translateX = targets[i].x - current[i].left;
+      const translateY = targets[i].y - current[i].top;
+      card.style.setProperty("--route-search-x", `${translateX}px`);
+      card.style.setProperty("--route-search-y", `${translateY}px`);
     });
   };
 
@@ -805,6 +828,47 @@ const AllRoutes = () => {
               phuketCardAlt="Aerial panorama of Patong Beach and Phuket's western beachfront"
               phuketCardTitle="Patong / Karon / Kata Beach"
             />
+          </div>
+          <div className="all-routes-patong-clones-placement" role="group" aria-label="Kamala, Chalong, Nakhon Si Thammarat, Khanom / Sichon, and Patong route cards">
+            <div className="features-home-copy-section pricing-reference-body all-routes-patong-clones-style-scope">
+            <div className="features-browse-comparison-grid all-routes-patong-clones-style-grid">
+            <button type="button" className="prb-area-card features-browse-moved-card all-routes-phuket-card all-routes-patong-clone-card">
+              <img src="/all-routes-assets/new-routes/KamalaSurinBangTaoBeach.jpg?v=kamala-1" alt="Tropical beach panorama for Kamala / Surin and Bang Tao Beach" width="215" height="102" loading="lazy" />
+              <div className="prb-route-card-info features-browse-moved-route-info">
+                <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Kamala / Surin</span><span>Bang Tao Beach</span></span></h3>
+                <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 12 hrs</span><strong>฿12,500</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+              </div>
+            </button>
+            <button type="button" className="prb-area-card features-browse-moved-card all-routes-phuket-card all-routes-patong-clone-card">
+              <img src="/all-routes-assets/new-routes/ChalongPierRawaiNaiHarn.jpg?v=chalong-2" alt="Aerial panorama of Chalong Pier and marina in Phuket" width="215" height="102" loading="lazy" />
+              <div className="prb-route-card-info features-browse-moved-route-info">
+                <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Chalong Pier</span><span>Rawai / Nai Harn</span></span></h3>
+                <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 12 hrs</span><strong>฿12,500</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+              </div>
+            </button>
+            <button type="button" className="prb-area-card features-browse-moved-card all-routes-phuket-card all-routes-patong-clone-card">
+              <img src="/all-routes-assets/new-routes/NakhonSiThammaratCitySunset.jpg?v=nakhon-2" alt="Aerial panorama of Wat Phra Mahathat at sunset in Nakhon Si Thammarat" width="215" height="102" loading="lazy" />
+              <div className="prb-route-card-info features-browse-moved-route-info">
+                <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Nakhon Si</span><span>Thammarat City</span></span></h3>
+                <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 12 hrs</span><strong>฿12,500</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+              </div>
+            </button>
+            <button type="button" className="prb-area-card features-browse-moved-card all-routes-phuket-card all-routes-patong-clone-card all-routes-khanom-sichon-card">
+              <img src="/all-routes-assets/new-routes/KhanomSichonBeachfrontResort.jpg?v=khanom-1" alt="Tropical beachfront resort in Khanom / Sichon" width="215" height="102" loading="lazy" />
+              <div className="prb-route-card-info features-browse-moved-route-info">
+                <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Khanom / Sichon</span></span></h3>
+                <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 12 hrs</span><strong>฿12,500</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+              </div>
+            </button>
+            <button type="button" className="prb-area-card features-browse-moved-card all-routes-phuket-card all-routes-patong-clone-card all-routes-krabi-card">
+              <img src="/all-routes-assets/new-routes/KrabiTownKlongJiladPier.jpg?v=krabi-1" alt="Klong Jilad Pier in Krabi" width="215" height="102" loading="lazy" />
+              <div className="prb-route-card-info features-browse-moved-route-info">
+                <h3 className="prb-airport-heading"><span className="prb-airport-origin">Bangkok ⇄</span><span className="prb-airport-destinations"><span>Krabi Town</span><span>Klong Jilad Pier</span></span></h3>
+                <div className="prb-route-card-bottom"><span className="prb-duration"><Clock3 size={14} />≈ 12 hrs</span><strong>฿12,500</strong><span className="prb-card-arrow"><ChevronRight size={20} /></span></div>
+              </div>
+            </button>
+              </div>
+            </div>
           </div>
           <div ref={searchEmptyRef} className="all-routes-search-empty" hidden>
             <MapPin size={28} aria-hidden="true" />

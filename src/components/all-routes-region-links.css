@@ -537,6 +537,64 @@
   transform: none !important;
 }
 
+.all-routes-coverage-section .all-routes-patong-clones-placement {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 32;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.all-routes-coverage-section .all-routes-patong-clones-style-scope {
+  position: static !important;
+  width: 0;
+  height: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible;
+}
+
+.all-routes-coverage-section .all-routes-patong-clones-style-grid {
+  position: static !important;
+  display: block !important;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.all-routes-coverage-section .all-routes-patong-clone-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 100px 100px;
+  width: 300px;
+  max-width: none;
+  height: 200px;
+  min-height: 200px;
+  margin: 0;
+  pointer-events: auto;
+}
+
+.all-routes-coverage-section .all-routes-patong-clone-card > img {
+  height: 100px;
+  aspect-ratio: auto;
+}
+
+.all-routes-coverage-section .all-routes-patong-clone-card.all-routes-khanom-sichon-card .prb-airport-heading {
+  transform: translateY(14px);
+}
+
+.all-routes-coverage-section .all-routes-patong-clone-card[data-all-routes-search-result] {
+  z-index: 32;
+  translate: var(--route-search-x, 0px) var(--route-search-y, 0px);
+  scale: var(--route-search-scale, 1);
+}
+
 @media (max-width: 560px) {
   .all-routes-region-links {
     width: min(320px, calc(100% - 32px));
