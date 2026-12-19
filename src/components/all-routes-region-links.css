@@ -488,6 +488,10 @@
   transform: translateY(-11px) !important;
 }
 
+.all-routes-north-card-placement .all-routes-north-route-card:not(:first-child).all-routes-north-route-card-fourteenth .prb-card-arrow {
+  transform: translateY(-9px) !important;
+}
+
 .all-routes-north-card-placement .all-routes-north-route-card > img {
   width: 100%;
   height: 100px !important;
